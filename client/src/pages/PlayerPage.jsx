@@ -16,6 +16,7 @@ import AutoContrastLogo from '../components/AutoContrastLogo';
 import { eraLogo } from '../utils/eraLogos';
 import { eraLogoByName, finalTeamName } from '../utils/teamEra';
 import stove2027 from '../data/lckStove2027.json';
+import tpr from '../data/lolTpr.json';
 
 const gprTeamMap = Object.fromEntries(gprTeamsData.teams.map((t) => [t.short, t]));
 // 같은 구단의 옛 이름은 한 팀으로 취급(예: SK Telecom T1 K·SK Telecom T1 → T1). 2군·아카데미는 별개.
@@ -141,6 +142,8 @@ for (const tm of stove2027.teams || []) for (const [role, v] of Object.entries(t
   CONTRACT_2027[pl.name.toLowerCase()] = tm.short;
   CONTRACT_INFO[pl.name.toLowerCase()] = { name: pl.name, role, note: '' };
 }
+// TPR(전 리그 2027 확정 로스터) 선수도 — 팀은 임시 페이지에서만 사용
+for (const tm of tpr.teams || []) for (const pl of tm.players || []) CONTRACT_INFO[pl.name.toLowerCase()] ??= { name: pl.name, role: { Bot: 'bottom', Support: 'support' }[pl.role] || pl.role.toLowerCase(), note: '', short: tm.short };
 // LoL Hall of Legends 헌액 선수(2024 Faker · 2025 Uzi · 2026 Caps)
 const HALL_OF_LEGENDS = new Set(['faker', 'uzi', 'caps']);
 // 선수 ID → { player, teamShort }
@@ -193,7 +196,7 @@ const PlayerPage = () => {
   // Worlds 우승 선수 → 우승 당시 팀의 배경(팀 페이지와 같은 이미지)
   const career = mergeCareer((playerCareers.players?.[playerId] || []).filter((c) => !NON_LEAGUE_KR(c.team)));
   // 2027 소속 확정: 같은 팀이면 현재 팀 기간을 2027까지, 다른 팀이면 별도 표시
-  const t27 = CONTRACT_2027[String(p.name || '').trim().toLowerCase()]; // 로스터 이름 끝 공백("Cloud ") 있음
+  const t27 = CONTRACT_2027[String(p.name || '').trim().toLowerCase()] || extra?.short; // 로스터 이름 끝 공백("Cloud ") 있음
   const stay27 = t27 && found && t27 === found.teamShort;
   if (stay27 && career.length) career[career.length - 1] = { ...career[career.length - 1], to: 2027 };
   // 다른 팀과 2027 계약이 확정됐으면 그 팀(2027)을 이적 목록 맨 위에 둔다

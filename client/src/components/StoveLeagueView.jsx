@@ -3,6 +3,7 @@ import React from 'react';
 import RoleIcon from './RoleIcon';
 import stove from '../data/lckStove2027.json';
 import rosters from '../data/lolRosters.json';
+import extraPlayers from '../data/lolExtraPlayers.json';
 import gprTeamsData from '../data/gprTeams.json';
 import standings from '../data/lolStandings.json';
 
@@ -13,7 +14,8 @@ const ROLES = ['top', 'jungle', 'mid', 'bottom', 'support'];
 const teamName = Object.fromEntries(gprTeamsData.teams.map((t) => [t.short, t.name]));
 // 선수 이름 → 2026 로스터 사진·ID(소문자 비교)
 const playerByName = {};
-for (const r of Object.values(rosters.rosters || {})) for (const p of r.players || []) playerByName[p.name.toLowerCase()] = p;
+for (const [id, p] of Object.entries(extraPlayers.players || {})) playerByName[p.name.toLowerCase()] = { ...p, id };
+for (const r of Object.values(rosters.rosters || {})) for (const p of r.players || []) playerByName[p.name.trim().toLowerCase()] = p; // 이름 끝 공백("Cloud ") 있음
 const BASIS = {
   계약: { label: '계약', color: '#34D399' },
   유력: { label: '유력', color: '#60A5FA' },
@@ -44,7 +46,7 @@ export default function StoveLeagueView({ logoOf, onTeamClick, onPlayerClick }) 
             <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
               {ROLES.map((role) => {
                 const s = t.players[role];
-                const p = s && playerByName[s.name.toLowerCase()];
+                const p = s && (playerByName[s.name.toLowerCase()] || (s.basis === '계약' ? { id: `n-${s.name.toLowerCase()}` } : null)); // 계약인데 ID 없으면 임시 페이지
                 const b = s && BASIS[s.basis];
                 return (
                   <div key={role}

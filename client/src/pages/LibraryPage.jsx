@@ -87,7 +87,10 @@ export default function LibraryPage() {
                 {players.map(([n, p]) => {
                   // Leaguepedia 동명이인 표기 "Doran (Choi Hyeon-joon)" → 닉네임만
                   const nick = n.replace(/\s*\(.*\)$/, '');
-                  const info = PLAYER_INFO[norm(nick)];
+                  // 동명이인: 괄호 속 실명의 성이 사이트 선수의 성과 다르면 다른 사람(예: 2014 Cloud Hu Zhen-Wei ≠ 현 Cloud 문현호) — 링크·사진 없음
+                  const fam = norm(n.match(/\((\S+)/)?.[1]);
+                  const cand = PLAYER_INFO[norm(nick)];
+                  const info = cand && (!fam || !(cand.firstName || cand.lastName) || [cand.firstName, cand.lastName].some((x) => norm(x) === fam)) ? cand : null;
                   return (
                     <Row key={n} to={info?.id && `/lol/prediction/player/${info.id}`}>
                       {info?.image ? <img src={info.image} alt="" className="w-8 h-8 rounded-full object-cover bg-white/10 shrink-0" /> : <span className="w-8 h-8 rounded-full bg-white/10 shrink-0" />}
@@ -104,7 +107,7 @@ export default function LibraryPage() {
         {champs.length > 0 && (
           <section className="flex flex-col gap-1">
             <div className="text-xs text-white/40 flex px-3 mb-1"><span className="font-black text-sm text-white/50">챔피언 {champs.length}</span><span className="ml-auto">승률 · 밴픽률 · 경기</span></div>
-            {champs.map(([n, e]) => {
+            {(k ? champs : champs.slice(0, 5)).map(([n, e]) => {
               const main = Object.entries(e.r).sort((a, b) => b[1][0] - a[1][0])[0]?.[0];
               return (
                 <Row key={n} to={champPath(n, year)}>
