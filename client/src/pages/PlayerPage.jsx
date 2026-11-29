@@ -80,6 +80,8 @@ const ACADEMY_BASE = {
   'Team Heretics': 'Team Heretics', DCG: 'Deep Cross Gaming', 'PSG Talon': 'PSG Talon', NASR: 'NASR', R7: 'Rainbow7', Rensga: 'Rensga Esports',
   'LØS': 'LØS', LOUD: 'LOUD', FURIA: 'FURIA', INTZ: 'INTZ', 'Beşiktaş': 'Beşiktaş Esports', 'Fenerbahçe': 'Fenerbahçe', S2V: 'S2V Esports',
 };
+// LCK·LCK CL에 없던 한국 팀(KeSPA컵 지역 대표·아마추어)은 경력에서 제외
+const NON_LEAGUE_KR = (name) => /^(Seoul|Busan|Daejeon|Gangwon|Gwangju|Gyeonggi|Gyeongnam|Incheon|Jeju|Jeonnam|Sejong|Ulsan|GC Busan Rising Star|Team GameUp Korean Edition|Game Coach Academy|Become a Pro Gamer|Shadow .+)$/.test(name) || /[가-힣]/.test(name);
 const isAcademy = (name) => ACADEMY_RE.test(name) || name in ACADEMY_OF;
 const baseOrg = (name) => {
   if (name in ACADEMY_OF) return orgOf(ACADEMY_OF[name]);
@@ -133,7 +135,12 @@ const pct = (x) => (x == null ? '-' : `${Math.round(x * 100)}%`);
 
 // 2027 계약 확정(basis '계약') 선수 → 팀 약칭 (스토브리그 데이터, LCK만)
 const CONTRACT_2027 = {};
-for (const tm of stove2027.teams || []) for (const pl of Object.values(tm.players || {})) if (pl?.basis === '계약' && pl.name) CONTRACT_2027[pl.name.toLowerCase()] = tm.short;
+// esports ID 없는 계약 선수용 임시 페이지(/player/n-이름) — ID가 생기면 로스터 쪽 링크가 자동으로 실제 ID로 바뀜
+const CONTRACT_INFO = {};
+for (const tm of stove2027.teams || []) for (const [role, v] of Object.entries(tm.players || {})) for (const pl of [].concat(v)) if (pl?.basis === '계약' && pl.name) {
+  CONTRACT_2027[pl.name.toLowerCase()] = tm.short;
+  CONTRACT_INFO[pl.name.toLowerCase()] = { name: pl.name, role, note: '' };
+}
 // LoL Hall of Legends 헌액 선수(2024 Faker · 2025 Uzi · 2026 Caps)
 const HALL_OF_LEGENDS = new Set(['faker', 'uzi', 'caps']);
 // 선수 ID → { player, teamShort }
@@ -167,7 +174,7 @@ const PlayerPage = () => {
   const found = findPlayer(playerId);
   const s = playerStats.players?.[playerId];
   // 로스터 밖 선수(복귀 예정·명예의 전당) — 경력만 표시
-  const extra = !found && !s ? extraPlayers.players?.[playerId] : null;
+  const extra = !found && !s ? extraPlayers.players?.[playerId] || (playerId.startsWith('n-') ? CONTRACT_INFO[playerId.slice(2)] : null) : null;
   if (!found && !s && !extra) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] flex items-center justify-center text-white">
@@ -184,7 +191,7 @@ const PlayerPage = () => {
   const teamLogo = team?.logo || found?.roster?.team?.image;
   const realName = [p.lastName, p.firstName].filter(Boolean).join(' ');
   // Worlds 우승 선수 → 우승 당시 팀의 배경(팀 페이지와 같은 이미지)
-  const career = mergeCareer(playerCareers.players?.[playerId] || []);
+  const career = mergeCareer((playerCareers.players?.[playerId] || []).filter((c) => !NON_LEAGUE_KR(c.team)));
   // 2027 소속 확정: 같은 팀이면 현재 팀 기간을 2027까지, 다른 팀이면 별도 표시
   const t27 = CONTRACT_2027[String(p.name || '').trim().toLowerCase()]; // 로스터 이름 끝 공백("Cloud ") 있음
   const stay27 = t27 && found && t27 === found.teamShort;

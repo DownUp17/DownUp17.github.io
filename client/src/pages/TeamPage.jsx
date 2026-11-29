@@ -44,7 +44,7 @@ export const contracted2027 = (short) => {
   return list.map((s) => {
     const own = rosters.rosters[short]?.players?.find((p) => p.name.trim().toLowerCase() === s.name.toLowerCase());
     const p = own || ALL_PLAYERS.find((x) => x.name.trim().toLowerCase() === s.name.toLowerCase());
-    return { ...(p || { name: s.name }), role: TPR_ROLE[s.role] || s.role, starter: true };
+    return { ...(p || { name: s.name, id: `n-${lc(s.name)}` }), role: TPR_ROLE[s.role] || s.role, starter: true };
   });
 };
 

@@ -40,8 +40,7 @@ const PatchChart = ({ rows, selected, onSelect, champ }) => {
   const byMajor = {};
   for (const r of rows) if (/^\d+\./.test(r[0])) byMajor[r[0].split('.')[0]] = (byMajor[r[0].split('.')[0]] || 0) + r[4];
   const major = Object.entries(byMajor).sort((a, b) => b[1] - a[1])[0]?.[0];
-  const pts = rows.filter((r) => r[4] > 0 && r[0].split('.')[0] === major).map(([k, n, w, b, g, lgs]) => [k, n / g, b / g, n, b, g, lgs, w]);
-  const max = 1; // 막대 최대 길이 = 100% (데이터 오류로 100% 넘는 값은 아래에서 잘림)
+  const pts = rows.filter((r) => r[4] > 0 && r[0].split('.')[0] === major).map(([k, n, w, b, g, lgs]) => [k, n / g, b / g, n, b, g, lgs, w]);  const max = 1; // 막대 최대 길이 = 100% (데이터 오류로 100% 넘는 값은 아래에서 잘림)
   const [hover, setHover] = useState(null);
   return pts.length > 0 && (
     <div>
@@ -61,7 +60,7 @@ const PatchChart = ({ rows, selected, onSelect, champ }) => {
                 <div className="font-black text-white">패치 {k} <span className="font-normal text-white/40">· {g}경기</span></div>
                 <div className="mt-1 pl-2 flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-[#5B8DEF]" />픽 <b className="text-white">{pct(n, g)}</b> <span className="text-white/45">({n})</span></div>
                 <div className="pl-2 flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-[#E8615A]" />밴 <b className="text-white">{pct(b, g)}</b> <span className="text-white/45">({b})</span></div>
-                <div className="pl-2 flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-[#E8C77E]" />승률 <b className="text-white">{pct(w, n)}</b></div>
+                <div className="pl-2 flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-[#E8C77E]" />승률 <b className="text-white">{pct(w, n)}</b> <span className="text-white/45">({n})</span></div>
               </div>
             )}
             <div className="flex items-end justify-center gap-0.5 h-28 w-full">

@@ -5,13 +5,19 @@ import React, { useEffect, useState } from 'react';
 const DD = 'https://ddragon.leagueoflegends.com';
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 // 스킬을 쓰고 그 스킬이 끝나기 전에 점멸이 가능한 스킬(점멸 후 위치에서 효과가 이어짐. 예: 아리 E 시전 모션 중 점멸) — 공식 데이터에 없어 수기 목록.
-// shortcut: 사용자 검토 전 초안 — 사이온 Q·라칸 W·갈리오 E는 불가로 확인돼 제외, 틀리거나 빠진 항목은 여기서 고침
+// shortcut: 사용자 검토 전 초안 — 사이온 Q·라칸 W·갈리오 E·렐 W는 불가로 확인돼 제외(2025.2 버그로 며칠간만 가능했음), 틀리거나 빠진 항목은 여기서 고침
 export const FLASH_SKILLS = {
-  Ahri: ['E'], LeeSin: ['R'], Gragas: ['E'], Rell: ['W'], Sejuani: ['Q'], JarvanIV: ['Q'],
-  Shen: ['E'], Vi: ['Q'], Riven: ['E'], Varus: ['Q'], Yasuo: ['Q'], Kennen: ['R'],
-  Galio: [['W', 2019]], // [키, 마지막 가능 연도] — 9.14(2019.7) 패치에서 W 충전 중 점멸 삭제
+  Ahri: ['Q', 'E'], LeeSin: ['R'], Gragas: ['E'], Sejuani: ['Q'], JarvanIV: ['Q'],
+  Shen: ['E'], Vi: ['Q'], Riven: ['E', 'R'], Jax: ['E'], Varus: ['Q', 'R'], Yasuo: ['Q'], Kennen: ['R'],
+  // LoL 위키 스킬 노트에 '시전·돌진 중 점멸 시 새 위치에서 효과 적용'이 명시된 스킬
+  Kassadin: ['E', 'R'], MissFortune: ['R'], Tryndamere: ['E'], Irelia: ['Q'], Vayne: ['E'],
+  Akali: ['E', 'R'], Samira: ['E'], Aatrox: ['Q'], Camille: ['E'],
+  // 나무위키 '점멸(리그 오브 레전드) > 스킬 콤보 활용' 예시 + 세라핀 R(사용자 확인). 바이 R은 제외, 세트 W·피즈 E는 위키와 달리 가능(사용자 확인)
+  Jayce: ['Q'], Alistar: ['Q'], Khazix: ['W'], Tristana: ['R'], Yone: ['Q'], Mordekaiser: ['Q'], Xerath: ['Q'],
+  Sett: ['W'], Fizz: ['E'], Darius: ['Q'], Neeko: ['R'], Ezreal: ['Q', 'R'], Fiddlesticks: ['W', 'R'], Graves: ['Q', 'R'], Lux: ['R'], Seraphine: ['R'], Ambessa: ['Q'], Akshan: ['E'], Azir: ['E'], Bard: ['Q'], Belveth: ['Q', 'W'], Briar: ['E'], Caitlyn: ['E'], Braum: ['Q'], Chogath: ['W'], Diana: ['Q'], Ekko: ['Q'], Draven: ['R'],
+  Galio: [['W', 2019]], Elise: [['E', Infinity, 2024]], // [키, 마지막 가능 연도, 첫 가능 연도] — 엘리스 E는 14.19(2024.9)부터 가능; — 9.14(2019.7) 패치에서 W 충전 중 점멸 삭제
 };
-const canFlash = (id, key, year) => (FLASH_SKILLS[id] || []).some((s) => (Array.isArray(s) ? s[0] === key && !(year > s[1]) : s === key));
+const canFlash = (id, key, year) => (FLASH_SKILLS[id] || []).some((s) => (Array.isArray(s) ? s[0] === key && !(year > s[1]) && !(year < s[2]) : s === key));
 let base; // 버전·이름→id 목록은 한 번만 받음
 const loadBase = () => (base ??= (async () => {
   const ver = (await fetch(`${DD}/api/versions.json`).then((r) => r.json()))[0];
