@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T15:19:57.262Z",
+  "generatedAt": "2026-11-29T02:33:44.745Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
@@ -49,10 +49,10 @@
       "short": "HLE",
       "name": "Hanwha Life Esports",
       "league": "LCK",
-      "tpr": 1573,
-      "complete": false,
-      "roles": 4,
-      "coverage": "4/4",
+      "tpr": 1544,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/5",
       "players": [
         {
           "role": "Top",
@@ -92,6 +92,16 @@
           "prevGpr": 1536,
           "games": 142,
           "teamGames": 142,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Career",
+          "prevTeam": "DK",
+          "prevYear": 2026,
+          "prevGpr": 1427,
+          "games": 153,
+          "teamGames": 153,
           "weight": 1
         }
       ]
@@ -583,8 +593,8 @@
       "league": "LCS",
       "tpr": 1315,
       "complete": false,
-      "roles": 3,
-      "coverage": "3/3",
+      "roles": 2,
+      "coverage": "2/2",
       "players": [
         {
           "role": "Jungle",
@@ -605,16 +615,6 @@
           "games": 41,
           "teamGames": 107,
           "weight": 0.383
-        },
-        {
-          "role": "Support",
-          "name": "Vulcan",
-          "prevTeam": "C9",
-          "prevYear": 2026,
-          "prevGpr": 1315,
-          "games": 107,
-          "teamGames": 107,
-          "weight": 1
         }
       ]
     },
@@ -1758,7 +1758,7 @@
     {
       "short": "DFM",
       "league": "LCP",
-      "filled": 4
+      "filled": 3
     },
     {
       "short": "DIG",
