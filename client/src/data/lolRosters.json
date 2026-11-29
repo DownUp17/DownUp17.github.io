@@ -770,21 +770,21 @@
           "starter": true
         },
         {
-          "id": "108205131858552538",
-          "name": "Vincenzo",
-          "firstName": "Seungmin",
-          "lastName": "Ha",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1778842840049_LCK_DRX_Vincenzo_F.PNG",
-          "starter": false
-        },
-        {
           "id": "107492072900515430",
           "name": "Winner",
           "firstName": "JOOSUNG",
           "lastName": "Woo",
           "role": "jungle",
           "image": "https://static.lolesports.com/players/1769088522766_image6-2026-01-22T142810.865.png",
+          "starter": false
+        },
+        {
+          "id": "108205131858552538",
+          "name": "Vincenzo",
+          "firstName": "Seungmin",
+          "lastName": "Ha",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/1778842840049_LCK_DRX_Vincenzo_F.PNG",
           "starter": false
         },
         {
@@ -1193,21 +1193,21 @@
           "starter": true
         },
         {
-          "id": "111521915459246530",
-          "name": "Quantum ",
-          "firstName": "Son",
-          "lastName": "Junghwan",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769088918397_image6-2026-01-22T143449.651.png",
-          "starter": false
-        },
-        {
           "id": "100205573444701958",
           "name": "Life",
           "firstName": "Jeongmin",
           "lastName": "Kim",
           "role": "support",
           "image": "https://static.lolesports.com/players/1769090753765_LCK_DNS_Life_F.PNG",
+          "starter": false
+        },
+        {
+          "id": "111521915459246530",
+          "name": "Quantum ",
+          "firstName": "Son",
+          "lastName": "Junghwan",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1769088918397_image6-2026-01-22T143449.651.png",
           "starter": false
         }
       ],
@@ -1238,21 +1238,21 @@
           "starter": true
         },
         {
-          "id": "99566404812254466",
-          "name": "Flandre",
-          "firstName": "Xuan-jun",
-          "lastName": "Li",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1768348080942_flandre.png",
-          "starter": false
-        },
-        {
           "id": "99566404805093717",
           "name": "Wenbo",
           "firstName": "Wenbo",
           "lastName": "Yang",
           "role": "top",
           "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": false
+        },
+        {
+          "id": "99566404812254466",
+          "name": "Flandre",
+          "firstName": "Xuan-jun",
+          "lastName": "Li",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/1768348080942_flandre.png",
           "starter": false
         },
         {
