@@ -33,9 +33,12 @@ const gpr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'client', 'src
 const gprCache = {};
 async function gprAt(year) {
   if (gprCache[year]) return gprCache[year];
-  const res = await fetch(`https://lolesports.com/ko-KR/gpr/${year}/worlds`, {
+  // 연결 끊김(ECONNRESET)이 간헐적으로 나서 3회까지 재시도
+  const get = () => fetch(`https://lolesports.com/ko-KR/gpr/${year}/worlds`, {
     headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36', 'Accept-Language': 'ko-KR,ko;q=0.9' },
   });
+  let res;
+  for (let i = 0; ; i++) { try { res = await get(); break; } catch (e) { if (i >= 2) throw e; await sleep(5000); } }
   if (!res.ok) throw new Error(`${year} GPR fetch 실패: HTTP ${res.status}`);
   const html = await res.text();
   const out = {};
@@ -55,8 +58,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function cargo(params) {
   for (let attempt = 0; attempt < 6; attempt++) {
     const url = 'https://lol.fandom.com/api.php?' + new URLSearchParams({ action: 'cargoquery', format: 'json', limit: '500', ...params });
-    const res = await fetch(url, { headers: { 'User-Agent': 'TotalDU-TPR/1.0 (totaldu.com)' } });
-    const j = await res.json();
+    let j;
+    try { j = await (await fetch(url, { headers: { 'User-Agent': 'TotalDU-TPR/1.0 (totaldu.com)' } })).json(); }
+    catch { await sleep(10000 * (attempt + 1)); continue; } // 연결 끊김(ECONNRESET 등)·비JSON 응답은 재시도
     if (j.error?.code === 'ratelimited') { await sleep(30000 * (attempt + 1)); continue; }
     if (j.error) throw new Error(`Cargo 오류: ${JSON.stringify(j.error)}`);
     await sleep(3000); // 연속 호출 간격(레이트 리밋 회피)
@@ -64,7 +68,7 @@ async function cargo(params) {
     if (rows.length >= 500) throw new Error('Cargo 결과 500행 도달 — 페이지네이션 필요');
     return rows;
   }
-  throw new Error('Cargo 레이트 리밋 재시도 초과');
+  throw new Error('Cargo 재시도 초과(레이트 리밋·네트워크)');
 }
 const inList = (arr) => arr.map((s) => JSON.stringify(s)).join(',');
 
@@ -162,15 +166,16 @@ for (const { ps } of drafts) for (const p of ps) {
   p.teamGames = g?.total ?? 0;
 }
 
-// 이전 팀에서 0경기(벤치·2군)면 마지막으로 출전한 시즌의 GPR 팀으로 대체 — 쉰 시즌 감쇠 동일 적용 (사용자: Calix는 2025 출전분 50%)
+// 이전 팀에서 0경기(벤치)거나 이전 팀이 GPR 없는 2군이면 마지막으로 출전한 시즌의 GPR 팀(1군 콜업 포함)으로 대체 — 쉰 시즌 감쇠 동일 적용
+//   (사용자: Calix는 2025 출전분 50%, Bluffing은 2026 HLE 1군 출전분 반영)
 const FIRST_GPR_YEAR = 2024; // lolesports /gpr/{연도}/worlds 존재 최초 연도
-const benched = drafts.flatMap((d) => d.ps).filter((p) => p.teamGames && !p.games);
+const benched = drafts.flatMap((d) => d.ps).filter((p) => (p.teamGames && !p.games) || (p.prevGpr == null && p.prevYear));
 if (benched.length) {
   const hist = await cargoBatched({ tables: 'ScoreboardPlayers=SP,PlayerRedirects=PR', join_on: 'SP.Link=PR.AllName',
     fields: 'PR.OverviewPage=OP,SP.Team=Team,YEAR(SP.DateTime_UTC)=Y,COUNT(*)=N', where: `SP.DateTime_UTC >= "${FIRST_GPR_YEAR}-01-01"` + noCup('SP.'),
     group_by: 'PR.OverviewPage,SP.Team,YEAR(SP.DateTime_UTC)' }, 'PR.OverviewPage', [...new Set(benched.map((p) => p.page))]);
   for (const p of benched) {
-    const last = hist.filter((h) => same(h.OP, p.page) && +h.Y < p.prevYear && byLp.has(lc(h.Team)))
+    const last = hist.filter((h) => same(h.OP, p.page) && +h.Y <= p.prevYear && byLp.has(lc(h.Team)))
       .sort((a, b) => b.Y - a.Y || b.N - a.N)[0];
     if (!last) continue;
     const [tot] = await cargo({ tables: 'ScoreboardPlayers', fields: 'COUNT(DISTINCT GameId)=N', where: `Team="${last.Team}" AND DateTime_UTC >= "${last.Y}-01-01" AND DateTime_UTC < "${+last.Y + 1}-01-01"` + noCup() });

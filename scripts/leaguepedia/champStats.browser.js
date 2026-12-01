@@ -16,6 +16,11 @@
     LG['World Championship'] = 'Worlds';
     const fix = (s) => String(s || '').replace(/&amp;/g, '&').trim();
     const W = (Y) => `T.Year="${Y}" AND T.TournamentLevel="Primary" AND T.League<>"Esports Nations Cup"`;
+    // 완성 아이템 판별·한글명(Data Dragon 최신) — 상위 아이템이 없는(into 없음) 900골드 이상 + 2단계 이상 신발만 '완성'으로 셈
+    // shortcut: 현재 아이템 목록 기준이라 삭제·개명된 옛 아이템은 빠짐, 옛 시즌 정확도가 필요하면 그 시즌 DDragon 버전으로 판별
+    const dv = (await fetch('https://ddragon.leagueoflegends.com/api/versions.json').then((r) => r.json()))[0];
+    const [ien, iko] = await Promise.all(['en_US', 'ko_KR'].map((lc) => fetch(`https://ddragon.leagueoflegends.com/cdn/${dv}/data/${lc}/item.json`).then((r) => r.json())));
+    const DONE = {}; for (const [id, it] of Object.entries(ien.data)) if ((!it.into || it.tags?.includes('Boots')) && it.gold?.total >= 900 && it.maps?.['11'] && id.length <= 4) DONE[it.name] ??= id + '|' + iko.data[id].name;
     const OUT = {};
     for (const Y of YEARS) {
       const gr = await all({ tables: 'ScoreboardGames=SG,Tournaments=T', join_on: 'SG.OverviewPage=T.OverviewPage', fields: 'SG.GameId=g,T.League=l,T.Name=n,T.IsQualifier=q,T.Region=rg,SG.Team1Bans=a,SG.Team2Bans=b', where: W(Y), order_by: 'SG.GameId' });
@@ -48,8 +53,8 @@
           const bl = ((B[c] ??= {})[l] ??= {}); bl[p] = (bl[p] || 0) + 1; bans[c] = (bans[c] || 0) + 1;
         }
       }
-      const rows = await all({ tables: 'ScoreboardPlayers=SP,Tournaments=T', join_on: 'SP.OverviewPage=T.OverviewPage', fields: 'SP.Champion=c,SP.Role=r,SP.PlayerWin=w,SP.Link=k,SP.Team=t,SP.GameId=g', where: W(Y), order_by: 'SP.GameId' });
-      const C = {}, CL = {}, G = {}, PR = {}, PRL = {}, PL = {}, TM = {}, MT = {}; // MT: 리그 → 챔피언 → 같은 팀 챔피언 [경기, 승]
+      const rows = await all({ tables: 'ScoreboardPlayers=SP,Tournaments=T', join_on: 'SP.OverviewPage=T.OverviewPage', fields: 'SP.Champion=c,SP.Role=r,SP.PlayerWin=w,SP.Link=k,SP.Team=t,SP.GameId=g,SP.Items=it', where: W(Y), order_by: 'SP.GameId' });
+      const C = {}, CL = {}, G = {}, PR = {}, PRL = {}, PL = {}, TM = {}, MT = {}, IT = {}; // IT: 리그 → 챔피언 → 포지션 → 완성 아이템(id|한글명) [경기, 승] // MT: 리그 → 챔피언 → 같은 팀 챔피언 [경기, 승]
       for (const x of rows) {
         const c = fix(x.c), w = x.w === 'Yes' ? 1 : 0, gi = GI[x.g] || { l: '?', p: '?' }; if (!c) continue;
         const e = (C[c] ??= { n: 0, w: 0, r: {} }); e.n++; e.w += w; (e.r[x.r] ??= [0, 0]); e.r[x.r][0]++; e.r[x.r][1] += w;
@@ -57,6 +62,7 @@
         for (const [o, key] of [[el.r, x.r], [el.p, gi.p]]) { const v = (o[key] ??= [0, 0]); v[0]++; v[1] += w; }
         const pl = (PL[x.k] ??= { t: x.t, n: 0, w: 0, c: {} }); pl.t = x.t; pl.n++; pl.w += w; pl.c[c] = (pl.c[c] || 0) + 1;
         (G[x.g + '|' + x.t] ??= { w, l: gi.l })[x.r] = c;
+        for (const it of new Set((Array.isArray(x.it) ? x.it : String(x.it || '').split(';;')).map(fix).map((n) => DONE[n]).filter(Boolean))) { const v = ((((IT[gi.l] ??= {})[c] ??= {})[x.r] ??= {})[it] ??= [0, 0]); v[0]++; v[1] += w; }
       }
       for (const [k, v] of Object.entries(G)) {
         const tm = k.split('|')[1]; const T = (TM[tm] ??= [0, 0]); T[0]++; T[1] += v.w;
@@ -66,8 +72,9 @@
       }
       // 용량 줄이기: 리그·챔피언마다 같은 팀 챔피언 상위 15개만
       for (const o of Object.values(MT)) for (const a of Object.keys(o)) o[a] = Object.fromEntries(Object.entries(o[a]).sort((x, y) => y[1][0] - x[1][0]).slice(0, 15));
+      for (const o of Object.values(IT)) for (const a of Object.values(o)) for (const r of Object.keys(a)) a[r] = Object.fromEntries(Object.entries(a[r]).sort((x, y) => y[1][0] - x[1][0]).slice(0, 15));
       for (const p of Object.values(PL)) p.c = Object.entries(p.c).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      OUT[Y] = { summary: { games: gr.length, champs: C, bans, pairs: PR, players: PL, teams: TM }, detail: { gLP, iP, champs: CL, bans: B, pairs: PRL, mates: MT } };
+      OUT[Y] = { summary: { games: gr.length, champs: C, bans, pairs: PR, players: PL, teams: TM }, detail: { gLP, iP, champs: CL, bans: B, pairs: PRL, mates: MT, items: IT, dd: dv } };
       window._st = 'Y' + Y + ' g' + gr.length;
     }
     const buf = new Uint8Array(await new Response(new Blob([JSON.stringify(OUT)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());

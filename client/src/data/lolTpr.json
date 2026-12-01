@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T02:33:44.745Z",
+  "generatedAt": "2026-12-01T06:16:43.460Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
@@ -232,10 +232,10 @@
       "short": "DK",
       "name": "Dplus KIA",
       "league": "LCK",
-      "tpr": 1478,
+      "tpr": 1488,
       "complete": true,
       "roles": 5,
-      "coverage": "6/6",
+      "coverage": "5/5",
       "players": [
         {
           "role": "Top",
@@ -256,16 +256,6 @@
           "games": 142,
           "teamGames": 142,
           "weight": 1
-        },
-        {
-          "role": "Jungle",
-          "name": "Lucid",
-          "prevTeam": "DK",
-          "prevYear": 2026,
-          "prevGpr": 1427,
-          "games": 150,
-          "teamGames": 153,
-          "weight": 0.98
         },
         {
           "role": "Mid",
@@ -296,37 +286,6 @@
           "games": 136,
           "teamGames": 142,
           "weight": 0.958
-        }
-      ]
-    },
-    {
-      "short": "G2",
-      "name": "G2 Esports",
-      "league": "LEC",
-      "tpr": 1451,
-      "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
-      "players": [
-        {
-          "role": "Mid",
-          "name": "Caps",
-          "prevTeam": "G2",
-          "prevYear": 2026,
-          "prevGpr": 1451,
-          "games": 136,
-          "teamGames": 136,
-          "weight": 1
-        },
-        {
-          "role": "Bot",
-          "name": "Hans Sama",
-          "prevTeam": "G2",
-          "prevYear": 2026,
-          "prevGpr": 1451,
-          "games": 136,
-          "teamGames": 136,
-          "weight": 1
         }
       ]
     },
@@ -685,19 +644,9 @@
       "league": "LCS",
       "tpr": 1307,
       "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
+      "roles": 1,
+      "coverage": "1/1",
       "players": [
-        {
-          "role": "Jungle",
-          "name": "Gryffinn",
-          "prevTeam": "FLY",
-          "prevYear": 2026,
-          "prevGpr": 1307,
-          "games": 100,
-          "teamGames": 100,
-          "weight": 1
-        },
         {
           "role": "Support",
           "name": "Cryogen",
@@ -778,6 +727,67 @@
           "prevGpr": 1297,
           "games": 151,
           "teamGames": 151,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "short": "G2",
+      "name": "G2 Esports",
+      "league": "LEC",
+      "tpr": 1279,
+      "complete": false,
+      "roles": 5,
+      "coverage": "5/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Rooster",
+          "prevTeam": "SHFT",
+          "prevYear": 2026,
+          "prevGpr": 1128,
+          "games": 61,
+          "teamGames": 61,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Lyncas",
+          "prevTeam": "VIT",
+          "prevYear": 2026,
+          "prevGpr": 1250,
+          "games": 96,
+          "teamGames": 96,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Caps",
+          "prevTeam": "G2",
+          "prevYear": 2026,
+          "prevGpr": 1451,
+          "games": 136,
+          "teamGames": 136,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Hans Sama",
+          "prevTeam": "G2",
+          "prevYear": 2026,
+          "prevGpr": 1451,
+          "games": 136,
+          "teamGames": 136,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Mikyx",
+          "prevTeam": "SK",
+          "prevYear": 2026,
+          "prevGpr": 1115,
+          "games": 58,
+          "teamGames": 58,
           "weight": 1
         }
       ]
@@ -1074,10 +1084,10 @@
       "short": "BRO",
       "name": "Hanjin BRION",
       "league": "LCK",
-      "tpr": 1210,
+      "tpr": 1214,
       "complete": true,
       "roles": 5,
-      "coverage": "5/6",
+      "coverage": "6/6",
       "players": [
         {
           "role": "Top",
@@ -1112,12 +1122,12 @@
         {
           "role": "Mid",
           "name": "SeTab",
-          "prevTeam": "Nongshim Esports Academy",
-          "prevYear": 2026,
-          "prevGpr": null,
-          "games": 0,
-          "teamGames": 0,
-          "weight": 1
+          "prevTeam": "TT",
+          "prevYear": 2025,
+          "prevGpr": 1258,
+          "games": 98,
+          "teamGames": 105,
+          "weight": 0.467
         },
         {
           "role": "Bot",
@@ -1142,34 +1152,13 @@
       ]
     },
     {
-      "short": "TT",
-      "name": "ThunderTalk Gaming",
-      "league": "LPL",
-      "tpr": 1208,
-      "complete": false,
-      "roles": 1,
-      "coverage": "1/1",
-      "players": [
-        {
-          "role": "Support",
-          "name": "Feather",
-          "prevTeam": "TT",
-          "prevYear": 2026,
-          "prevGpr": 1208,
-          "games": 81,
-          "teamGames": 81,
-          "weight": 1
-        }
-      ]
-    },
-    {
       "short": "DNS",
       "name": "DN SOOPers",
       "league": "LCK",
-      "tpr": 1207,
+      "tpr": 1211,
       "complete": true,
       "roles": 5,
-      "coverage": "4/5",
+      "coverage": "5/5",
       "players": [
         {
           "role": "Top",
@@ -1214,11 +1203,32 @@
         {
           "role": "Support",
           "name": "Bluffing",
-          "prevTeam": "Hanwha Life Esports Challengers",
+          "prevTeam": "HLE",
           "prevYear": 2026,
-          "prevGpr": null,
-          "games": 0,
-          "teamGames": 0,
+          "prevGpr": 1536,
+          "games": 6,
+          "teamGames": 142,
+          "weight": 0.042
+        }
+      ]
+    },
+    {
+      "short": "TT",
+      "name": "ThunderTalk Gaming",
+      "league": "LPL",
+      "tpr": 1208,
+      "complete": false,
+      "roles": 1,
+      "coverage": "1/1",
+      "players": [
+        {
+          "role": "Support",
+          "name": "Feather",
+          "prevTeam": "TT",
+          "prevYear": 2026,
+          "prevGpr": 1208,
+          "games": 81,
+          "teamGames": 81,
           "weight": 1
         }
       ]
@@ -1758,7 +1768,7 @@
     {
       "short": "DFM",
       "league": "LCP",
-      "filled": 3
+      "filled": 0
     },
     {
       "short": "DIG",

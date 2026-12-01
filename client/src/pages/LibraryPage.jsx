@@ -13,13 +13,13 @@ import RoleIcon from '../components/RoleIcon';
 import { YearDropdown } from './PredictionPage';
 
 export const YEARS = Object.keys(stats.years).sort((a, b) => b - a);
-const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+export const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
 const PLAYER_INFO = {}; // 이름 → { id, role, image }
 for (const r of Object.values(rosters.rosters)) for (const p of r.players) PLAYER_INFO[norm(p.name)] ??= p;
 for (const [id, p] of Object.entries(extraPlayers.players)) PLAYER_INFO[norm(p.name)] ??= { ...p, id };
 const TEAM_BY_NAME = Object.fromEntries(gprTeams.teams.map((t) => [norm(t.name), t]));
 // Leaguepedia 챔피언 이름 → CommunityDragon 키
-const CD_KEY = { nunuwillump: 'nunu', wukong: 'monkeyking', renataglasc: 'renata' };
+export const CD_KEY = { nunuwillump: 'nunu', wukong: 'monkeyking', renataglasc: 'renata' };
 const champIcon = (c) => `https://cdn.communitydragon.org/latest/champion/${CD_KEY[norm(c)] || norm(c)}/square`;
 // 챔피언 한글 이름(Data Dragon ko_KR) — 한글 검색·표시용
 export const koName = (c) => stats.koNames?.[norm(c)] || '';

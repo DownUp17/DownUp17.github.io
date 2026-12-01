@@ -11,7 +11,7 @@ import gpr from '../data/lolGpr.json';
 import leaguesData from '../data/lolLeagues.json';
 import ewcLogo from '../assets/ewc.svg'; // 대회진행 EWC 탭과 같은 삼각형 로고
 import { textOn } from '../utils/colorContrast';
-import { YEARS, koName, pct, ChampImg, champPath } from './LibraryPage';
+import { YEARS, koName, pct, ChampImg, champPath, norm, CD_KEY } from './LibraryPage';
 // 리그 페이지와 같은 연도 선택 UI
 import { YearDropdown } from './PredictionPage';
 
@@ -114,6 +114,13 @@ const lgName = (l) => LG_LABEL[l] || l;
 const LEAGUE_COLOR = Object.fromEntries(gpr.regions.map((r) => [r.key, r.color]));
 const mainRole = (e) => Object.entries(e?.r || {}).sort((a, b) => b[1][0] - a[1][0])[0]?.[0];
 
+// 2단계 이상 신발(Data Dragon 16.23 Boots 태그) — 완성 아이템과 따로 표시
+const BOOTS = new Set(['3006', '3008', '3009', '3010', '3013', '3020', '3047', '3111', '3117', '3158', '3168', '3170', '3171', '3173', '3174', '3175', '3172', '3176']);
+// 일반 신발 → 강화 신발(2026 신규). 통계는 합쳐서 일반 신발 기준으로 셈
+const BOOT_UP = { 3006: '3172|광전사의 질주', 3008: '3168|불멸의 길', 3009: '3170|신속행진', 3010: '3176|영원한 전진', 3020: '3175|주문투척자의 신발', 3047: '3174|무장 진격', 3111: '3173|사슬끈 분쇄자', 3158: '3171|핏빛 명석함' };
+const BOOT_NAME = { 3006: '광전사의 군화', 3008: '탐욕의 군화', 3009: '신속의 장화', 3010: '공생형 밑창', 3020: '마법사의 신발', 3047: '판금 장화', 3111: '헤르메스의 발걸음', 3158: '명석함의 아이오니아 장화' };
+const BOOT_BASE = { 3013: '3010', ...Object.fromEntries(Object.entries(BOOT_UP).map(([b, u]) => [u.split('|')[0], b])) };
+
 export default function ChampionPage() {
   const { name: raw } = useParams();
   const name = decodeURIComponent(raw);
@@ -123,6 +130,9 @@ export default function ChampionPage() {
   // 리그·패치별 기록은 용량이 커서 이 페이지에서만 따로 불러옴
   const [detail, setDetail] = useState(null);
   const [sel, setSel] = useState([]);
+  const [selRole, setSelRole] = useState(null); // 포지션 버튼으로 고른 포지션(없으면 주 포지션)
+  const [builds, setBuilds] = useState(null);
+  useEffect(() => { import('../data/lolChampBuilds.json').then((m) => setBuilds(m.default)).catch(() => {}); }, []);
   const [patch, setPatch] = useState([]); // 패치 막대를 눌러 고른 패치들(여러 개, 다시 누르면 해제)
   useEffect(() => { import('../data/lolChampDetail.json').then((m) => setDetail(m.default)); }, []);
   // 시즌별 기록 — 픽·밴이 하나라도 있는 연도만
@@ -174,6 +184,22 @@ export default function ChampionPage() {
   // 탑·정글·미드: 같은 팀에서 함께 쓰인 챔피언(포지션 무관) 상위 10
   const mates = {};
   if (dy) for (const l of Object.keys(dy.mates || {})) if (on(l)) for (const [k, v] of Object.entries(dy.mates[l][name] || {})) sum(mates, k, v);
+  // 고른 포지션의 완성 아이템·신발 채용률(최종 6칸 기준, 구매 순서 없음) — 키 'DDragon id|한글명'
+  //   신발은 강화·일반 합산, 2026 미드는 강화 신발 이름·그림으로 표시
+  const byRole = {};
+  if (dy) for (const l of Object.keys(dy.items || {})) if (on(l)) for (const [r, o] of Object.entries(dy.items[l][name] || {})) if (typeof o?.[0] !== 'number') for (const [k, v] of Object.entries(o)) sum((byRole[r] ??= {}), k.replace(/^\d{2}(\d{4})\|/, '$1|'), v); // 다른 모드용 6자리 ID(663146 등) → 협곡 ID
+  const curRole = e.r[selRole] ? selRole : role;
+  // 시작 아이템·1~3코어 순서(lolesports livestats, 2026만) — 챔피언 키는 Data Dragon ID, 포지션은 소문자
+  const bKey = builds && Object.keys(builds.champs).find((k) => k.toLowerCase() === (CD_KEY[norm(name)] || norm(name)));
+  const build = year === String(builds?.season) && bKey ? builds.champs[bKey][{ Bot: 'bottom' }[curRole] || String(curRole).toLowerCase()] : null;
+  const itemRoles = Object.entries(byRole).filter(([r]) => r === curRole).map(([r, o]) => {
+    const all = Object.entries(o).sort((a, b) => b[1][0] - a[1][0]);
+    const bootSum = {};
+    for (const [k, v] of all) { const id = k.split('|')[0]; if (!BOOTS.has(id)) continue; const bb = BOOT_BASE[id] || id; sum(bootSum, bb, v); if (bb === id) bootSum[bb].k = k; }
+    const up = r === 'Mid' && year === '2026';
+    const boots = Object.entries(bootSum).map(([bb, v]) => [up && BOOT_UP[bb] ? BOOT_UP[bb] : v.k || `${bb}|${BOOT_NAME[bb] || bb}`, [v[0], v[1]]]).sort((x, y) => y[1][0] - x[1][0]).slice(0, 5);
+    return [r, e.r[r]?.[0] || 0, all.filter(([k]) => !BOOTS.has(k.split('|')[0])).slice(0, 10), boots];
+  });
   const bottom = role === 'Bot' || role === 'Support';
   const partners = !bottom ? Object.entries(mates).sort((a, b) => b[1][0] - a[1][0]).slice(0, 10) : role === 'Bot' || role === 'Support'
     ? Object.entries(pairs).map(([k, v]) => { const [bot, sup] = k.split('|'); return role === 'Bot' && bot === name ? [sup, v] : role === 'Support' && sup === name ? [bot, v] : null; })
@@ -217,10 +243,11 @@ export default function ChampionPage() {
               ))}
             </div>
             <div>
-              <h3 className="text-xs font-black text-white/40 mb-2">포지션 비율{curPatch && <span className="font-normal text-white/30"> (시즌 기준)</span>}</h3>
+              <h3 className="text-xs font-black text-white/40 mb-2">포지션{curPatch && <span className="font-normal text-white/30"> (시즌 기준)</span>}</h3>
+              {/* 누르면 아래 아이템 통계가 그 포지션 기준으로 바뀜 */}
               <div className="flex flex-wrap gap-2 text-xs">
                 {Object.entries(e.r).sort((a, b) => b[1][0] - a[1][0]).map(([r, [n]]) => (
-                  <span key={r} className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/5 text-white/70"><RoleIcon role={r} size={14} /> <b className="text-white/90">{pct(n, e.n)}</b> <span className="text-white/45">({n}경기)</span></span>
+                  <button key={r} onClick={() => setSelRole(r)} aria-pressed={r === curRole} className={`inline-flex items-center gap-1 px-2 py-1 rounded text-white/70 ${r === curRole ? 'bg-white/15 ring-1 ring-[#E8C77E]/60' : 'bg-white/5 hover:bg-white/10'}`}><RoleIcon role={r} size={14} /> <b className="text-white/90">{pct(n, e.n)}</b> <span className="text-white/45">({n}경기)</span></button>
                 ))}
                 {!e.n && <span className="text-white/40">픽 기록 없음</span>}
               </div>
@@ -277,6 +304,49 @@ export default function ChampionPage() {
               </div>
             </section>
           )}
+          {build && (
+            <section>
+              <h2 className="flex items-center gap-1 text-xs font-black text-white/30 uppercase tracking-widest mb-3"><RoleIcon role={curRole} size={14} /> 시작 아이템 · 코어 순서 <span className="normal-case font-normal">({build.n}경기 · lolesports 기록)</span></h2>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                {[['시작 아이템', build.start], ...build.core.map((l, i) => [`${i + 1}코어`, l])].map(([title, list]) => (
+                  <div key={title}>
+                    <div className="px-2 pb-1 mb-1 text-[11px] font-bold text-white/35 border-b border-white/10">{title}</div>
+                    {list.map(([k, n]) => (
+                      <div key={k} className="flex items-center gap-2 px-2 py-1.5 text-sm text-white/80">
+                        {k.split('+').map((x, j) => <img key={j} src={`https://ddragon.leagueoflegends.com/cdn/${builds.dd}/img/item/${x.split('|')[0]}.png`} alt={x.split('|')[1]} title={x.split('|')[1]} width={24} height={24} className="rounded bg-white/10" />)}
+                        <span className="flex-1 truncate text-xs">{k.split('+').length === 1 && k.split('|')[1]}</span>
+                        <span className="text-xs font-mono">{pct(n, build.n)}</span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+          {itemRoles.flatMap(([r, rn, items, boots]) => [['완성 아이템', items], ['신발', boots]].map(([title, list]) => [r, rn, title, list])).map(([r, rn, title, list]) => list.length > 0 && (
+            <section key={r + title}>
+              <h2 className="flex items-center gap-1 text-xs font-black text-white/30 uppercase tracking-widest mb-3"><RoleIcon role={r} size={14} /> {title}</h2>
+              {/* 경기 종료 시 6칸에 있던 완성 아이템. 채용률 = 이 챔피언 경기 중 그 아이템을 가진 비율 */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+                {[list.slice(0, 5), list.slice(5, 10)].filter((col) => col.length).map((col, ci) => (
+                  <div key={ci}>
+                    <div className="flex items-center gap-2 px-2 pb-1 mb-1 text-[11px] font-bold text-white/35 border-b border-white/10">
+                      <span className="w-5 text-center">#</span><span className="flex-1">아이템</span><span className="w-24 text-right">채용률(경기)</span><span className="w-10 text-right">승률</span>
+                    </div>
+                    {col.map(([k, [n, w]], i) => { const [id, ko] = k.split('|'); return (
+                      <div key={k} className="flex items-center gap-2 px-2 py-1.5 text-sm text-white/80">
+                        <span className="w-5 text-center text-xs text-white/40 font-mono">{ci * 5 + i + 1}</span>
+                        <img src={`https://ddragon.leagueoflegends.com/cdn/${dy.dd}/img/item/${id}.png`} alt="" width={24} height={24} className="rounded bg-white/10" />
+                        <span className="flex-1 truncate">{ko}</span>
+                        <span className="w-24 text-right text-xs font-mono">{pct(n, rn)} <span className="text-white/40">({n})</span></span>
+                        <span className="w-10 text-right text-xs font-mono text-white/60">{pct(w, n)}</span>
+                      </div>
+                    ); })}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
         <p className="text-[11px] text-white/30">출처 {stats.source} · 갱신 {stats.updatedAt}</p>
       </div>
     </div>
