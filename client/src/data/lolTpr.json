@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:16:43.460Z",
+  "generatedAt": "2026-12-02T05:16:16.395Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
@@ -526,6 +526,67 @@
       ]
     },
     {
+      "short": "C9",
+      "name": "Cloud9 Kia",
+      "league": "LCS",
+      "tpr": 1326,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Frog",
+          "prevTeam": "KRX",
+          "prevYear": 2026,
+          "prevGpr": 1164,
+          "games": 19,
+          "teamGames": 66,
+          "weight": 0.288
+        },
+        {
+          "role": "Jungle",
+          "name": "Blaber",
+          "prevTeam": "C9",
+          "prevYear": 2026,
+          "prevGpr": 1315,
+          "games": 107,
+          "teamGames": 107,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Loki",
+          "prevTeam": "C9",
+          "prevYear": 2026,
+          "prevGpr": 1315,
+          "games": 41,
+          "teamGames": 107,
+          "weight": 0.383
+        },
+        {
+          "role": "Bot",
+          "name": "Yeon",
+          "prevTeam": "TLAW",
+          "prevYear": 2026,
+          "prevGpr": 1357,
+          "games": 108,
+          "teamGames": 108,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "CoreJJ",
+          "prevTeam": "TLAW",
+          "prevYear": 2026,
+          "prevGpr": 1357,
+          "games": 108,
+          "teamGames": 108,
+          "weight": 1
+        }
+      ]
+    },
+    {
       "short": "JDG",
       "name": "Beijing JDG Esports",
       "league": "LPL",
@@ -547,33 +608,63 @@
       ]
     },
     {
-      "short": "C9",
-      "name": "Cloud9 Kia",
-      "league": "LCS",
-      "tpr": 1315,
-      "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
+      "short": "MKOI",
+      "name": "Movistar KOI",
+      "league": "LEC",
+      "tpr": 1322,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/5",
       "players": [
         {
-          "role": "Jungle",
-          "name": "Blaber",
-          "prevTeam": "C9",
+          "role": "Top",
+          "name": "BrokenBlade",
+          "prevTeam": "G2",
           "prevYear": 2026,
-          "prevGpr": 1315,
-          "games": 107,
-          "teamGames": 107,
+          "prevGpr": 1451,
+          "games": 136,
+          "teamGames": 136,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Elyoya",
+          "prevTeam": "MKOI",
+          "prevYear": 2026,
+          "prevGpr": 1303,
+          "games": 119,
+          "teamGames": 119,
           "weight": 1
         },
         {
           "role": "Mid",
-          "name": "Loki",
-          "prevTeam": "C9",
+          "name": "Jojopyun",
+          "prevTeam": "MKOI",
           "prevYear": 2026,
-          "prevGpr": 1315,
-          "games": 41,
-          "teamGames": 107,
-          "weight": 0.383
+          "prevGpr": 1303,
+          "games": 119,
+          "teamGames": 119,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Carzzy",
+          "prevTeam": "VIT",
+          "prevYear": 2026,
+          "prevGpr": 1250,
+          "games": 96,
+          "teamGames": 96,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Alvaro",
+          "prevTeam": "MKOI",
+          "prevYear": 2026,
+          "prevGpr": 1303,
+          "games": 119,
+          "teamGames": 119,
+          "weight": 1
         }
       ]
     },
@@ -655,37 +746,6 @@
           "prevGpr": 1307,
           "games": 100,
           "teamGames": 100,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "short": "MKOI",
-      "name": "Movistar KOI",
-      "league": "LEC",
-      "tpr": 1303,
-      "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
-      "players": [
-        {
-          "role": "Jungle",
-          "name": "Elyoya",
-          "prevTeam": "MKOI",
-          "prevYear": 2026,
-          "prevGpr": 1303,
-          "games": 119,
-          "teamGames": 119,
-          "weight": 1
-        },
-        {
-          "role": "Support",
-          "name": "Alvaro",
-          "prevTeam": "MKOI",
-          "prevYear": 2026,
-          "prevGpr": 1303,
-          "games": 119,
-          "teamGames": 119,
           "weight": 1
         }
       ]
@@ -911,9 +971,19 @@
       "league": "LCP",
       "tpr": 1258,
       "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
+      "roles": 4,
+      "coverage": "4/4",
       "players": [
+        {
+          "role": "Top",
+          "name": "Kiaya",
+          "prevTeam": "GAM",
+          "prevYear": 2026,
+          "prevGpr": 1258,
+          "games": 102,
+          "teamGames": 102,
+          "weight": 1
+        },
         {
           "role": "Mid",
           "name": "Gloryy",
@@ -923,6 +993,16 @@
           "games": 41,
           "teamGames": 102,
           "weight": 0.402
+        },
+        {
+          "role": "Bot",
+          "name": "Artemis",
+          "prevTeam": "GAM",
+          "prevYear": 2026,
+          "prevGpr": 1258,
+          "games": 102,
+          "teamGames": 102,
+          "weight": 1
         },
         {
           "role": "Support",
