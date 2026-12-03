@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T05:16:16.395Z",
+  "generatedAt": "2026-12-03T15:26:04.728Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
@@ -444,47 +444,6 @@
       ]
     },
     {
-      "short": "TLAW",
-      "name": "Team Liquid Alienware",
-      "league": "LCS",
-      "tpr": 1357,
-      "complete": false,
-      "roles": 3,
-      "coverage": "3/3",
-      "players": [
-        {
-          "role": "Top",
-          "name": "Morgan",
-          "prevTeam": "TLAW",
-          "prevYear": 2026,
-          "prevGpr": 1357,
-          "games": 108,
-          "teamGames": 108,
-          "weight": 1
-        },
-        {
-          "role": "Jungle",
-          "name": "Josedeodo",
-          "prevTeam": "TLAW",
-          "prevYear": 2026,
-          "prevGpr": 1357,
-          "games": 108,
-          "teamGames": 108,
-          "weight": 1
-        },
-        {
-          "role": "Mid",
-          "name": "Quid",
-          "prevTeam": "TLAW",
-          "prevYear": 2026,
-          "prevGpr": 1357,
-          "games": 108,
-          "teamGames": 108,
-          "weight": 1
-        }
-      ]
-    },
-    {
       "short": "TSW",
       "name": "Team Secret Whales",
       "league": "LCP",
@@ -751,6 +710,67 @@
       ]
     },
     {
+      "short": "SR",
+      "name": "Shopify Rebellion",
+      "league": "LCS",
+      "tpr": 1298,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Clear",
+          "prevTeam": "BFX",
+          "prevYear": 2026,
+          "prevGpr": 1255,
+          "games": 146,
+          "teamGames": 146,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Gryffinn",
+          "prevTeam": "FLY",
+          "prevYear": 2026,
+          "prevGpr": 1307,
+          "games": 100,
+          "teamGames": 100,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Quad",
+          "prevTeam": "FLY",
+          "prevYear": 2026,
+          "prevGpr": 1307,
+          "games": 100,
+          "teamGames": 100,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Massu",
+          "prevTeam": "FLY",
+          "prevYear": 2026,
+          "prevGpr": 1307,
+          "games": 100,
+          "teamGames": 100,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Vulcan",
+          "prevTeam": "C9",
+          "prevYear": 2026,
+          "prevGpr": 1315,
+          "games": 107,
+          "teamGames": 107,
+          "weight": 1
+        }
+      ]
+    },
+    {
       "short": "WE",
       "name": "Xi'an Team WE",
       "league": "LPL",
@@ -787,6 +807,67 @@
           "prevGpr": 1297,
           "games": 151,
           "teamGames": 151,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "short": "TLAW",
+      "name": "Team Liquid Alienware",
+      "league": "LCS",
+      "tpr": 1291,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Morgan",
+          "prevTeam": "TLAW",
+          "prevYear": 2026,
+          "prevGpr": 1357,
+          "games": 108,
+          "teamGames": 108,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Josedeodo",
+          "prevTeam": "TLAW",
+          "prevYear": 2026,
+          "prevGpr": 1357,
+          "games": 108,
+          "teamGames": 108,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Quid",
+          "prevTeam": "TLAW",
+          "prevYear": 2026,
+          "prevGpr": 1357,
+          "games": 108,
+          "teamGames": 108,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "FBI",
+          "prevTeam": "DIG",
+          "prevYear": 2026,
+          "prevGpr": 1101,
+          "games": 43,
+          "teamGames": 45,
+          "weight": 0.956
+        },
+        {
+          "role": "Support",
+          "name": "Ackerman",
+          "prevTeam": "LOS",
+          "prevYear": 2026,
+          "prevGpr": 1273,
+          "games": 120,
+          "teamGames": 120,
           "weight": 1
         }
       ]
@@ -918,10 +999,10 @@
       "short": "BFX",
       "name": "BNK FEARX",
       "league": "LCK",
-      "tpr": 1266,
-      "complete": false,
-      "roles": 4,
-      "coverage": "3/4",
+      "tpr": 1262,
+      "complete": true,
+      "roles": 5,
+      "coverage": "4/5",
       "players": [
         {
           "role": "Top",
@@ -962,6 +1043,16 @@
           "games": 58,
           "teamGames": 91,
           "weight": 0.637
+        },
+        {
+          "role": "Support",
+          "name": "Quantum",
+          "prevTeam": "DNS",
+          "prevYear": 2026,
+          "prevGpr": 1140,
+          "games": 8,
+          "teamGames": 95,
+          "weight": 0.084
         }
       ]
     },
@@ -971,8 +1062,8 @@
       "league": "LCP",
       "tpr": 1258,
       "complete": false,
-      "roles": 4,
-      "coverage": "4/4",
+      "roles": 3,
+      "coverage": "3/3",
       "players": [
         {
           "role": "Top",
@@ -983,16 +1074,6 @@
           "games": 102,
           "teamGames": 102,
           "weight": 1
-        },
-        {
-          "role": "Mid",
-          "name": "Gloryy",
-          "prevTeam": "GAM",
-          "prevYear": 2026,
-          "prevGpr": 1258,
-          "games": 41,
-          "teamGames": 102,
-          "weight": 0.402
         },
         {
           "role": "Bot",
@@ -1074,27 +1155,6 @@
           "games": 75,
           "teamGames": 94,
           "weight": 0.798
-        }
-      ]
-    },
-    {
-      "short": "VIT",
-      "name": "Team Vitality",
-      "league": "LEC",
-      "tpr": 1250,
-      "complete": false,
-      "roles": 1,
-      "coverage": "1/1",
-      "players": [
-        {
-          "role": "Top",
-          "name": "Naak Nako",
-          "prevTeam": "VIT",
-          "prevYear": 2026,
-          "prevGpr": 1250,
-          "games": 96,
-          "teamGames": 96,
-          "weight": 1
         }
       ]
     },
@@ -1544,8 +1604,8 @@
       "league": "CBLOL",
       "tpr": 1189,
       "complete": false,
-      "roles": 4,
-      "coverage": "4/4",
+      "roles": 3,
+      "coverage": "3/3",
       "players": [
         {
           "role": "Jungle",
@@ -1560,16 +1620,6 @@
         {
           "role": "Mid",
           "name": "Kaze",
-          "prevTeam": "LOUD",
-          "prevYear": 2026,
-          "prevGpr": 1189,
-          "games": 27,
-          "teamGames": 91,
-          "weight": 0.297
-        },
-        {
-          "role": "Bot",
-          "name": "Rabelo",
           "prevTeam": "LOUD",
           "prevYear": 2026,
           "prevGpr": 1189,
@@ -1804,6 +1854,11 @@
       "filled": 0
     },
     {
+      "short": "VIT",
+      "league": "LEC",
+      "filled": 0
+    },
+    {
       "short": "FNC",
       "league": "LEC",
       "filled": 2
@@ -1822,11 +1877,6 @@
       "short": "SHFT",
       "league": "LEC",
       "filled": 2
-    },
-    {
-      "short": "SR",
-      "league": "LCS",
-      "filled": 0
     },
     {
       "short": "DSG",
@@ -1863,7 +1913,6 @@
         "Zothve",
         "Peach",
         "cody",
-        "Hauz",
         "BAO",
         "Momochi"
       ]
