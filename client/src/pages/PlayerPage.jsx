@@ -17,12 +17,15 @@ import { eraLogo } from '../utils/eraLogos';
 import { eraLogoByName, finalTeamName } from '../utils/teamEra';
 import stove2027 from '../data/lckStove2027.json';
 import tpr from '../data/lolTpr.json';
+import samsungBlueLogo from '../assets/samsung-blue.webp';
+import samsungWhiteLogo from '../assets/samsung-white.webp';
+import samsungOzoneLogo from '../assets/samsung-ozone.webp';
 
 const gprTeamMap = Object.fromEntries(gprTeamsData.teams.map((t) => [t.short, t]));
 // 같은 구단의 옛 이름은 한 팀으로 취급(예: SK Telecom T1 K·SK Telecom T1 → T1). 2군·아카데미는 별개.
 const ORG_ALIASES = [
   [/^(SK Telecom T1( K| S| 1| 2)?|T1)$/i, 'T1'],
-  [/^(Samsung (Galaxy|White|Blue|Ozone)|KSV|GEN|Gen\.G( Esports)?)$/i, 'GEN'],
+  [/^(Samsung (Galaxy|White|Blue|Ozone)|Samsung Galaxy (White|Blue|Ozone)|MVP (Blue|Ozone)|KSV|GEN|Gen\.G( Esports)?)$/i, 'GEN'],
   [/^(KOO Tigers|GE Tigers|ROX Tigers|HLE|Hanwha Life( Esports)?)$/i, 'HLE'],
   [/^(Incredible Miracle|Longzhu( Gaming)?|Kingzone DragonX|DragonX|DRX|DRX Shinhan Bank|Kiwoom DRX)$/i, 'DRX'],
   [/^(DAMWON( Gaming| Game)?|DWG KIA|DK|Dplus KIA)$/i, 'DK'], // 'DAMWON Game Academy'(2021 2군) 표기 포함
@@ -47,7 +50,10 @@ const ORG_SHORT = { T1: 'T1', GEN: 'GEN', HLE: 'HLE', DRX: 'KRX', DK: 'DK', KT: 
 const logoByName = {};
 for (const t of gprTeamsData.teams) if (t.logo) logoByName[t.name.toLowerCase()] = t.logo;
 for (const r of Object.values(rosters.rosters || {})) if (r.team?.image && r.team?.name) logoByName[r.team.name.toLowerCase()] ??= r.team.image;
+// 같은 구단으로 묶이지만 로고가 따로 있던 자매팀 — 구단(GEN) 로고 대신 자기 로고
+const SISTER_LOGO = { 'samsung blue': samsungBlueLogo, 'samsung galaxy blue': samsungBlueLogo, 'samsung white': samsungWhiteLogo, 'samsung galaxy white': samsungWhiteLogo, 'samsung ozone': samsungOzoneLogo, 'samsung galaxy ozone': samsungOzoneLogo };
 const logoOfTeam = (name, year) => {
+  if (SISTER_LOGO[name.trim().toLowerCase()]) return SISTER_LOGO[name.trim().toLowerCase()];
   const k = ORG_ALIASES.find(([re]) => re.test(name.trim()))?.[1];
   const era = k && year && eraLogo(k, year);
   if (era) return era;
@@ -251,7 +257,7 @@ const PlayerPage = () => {
                   {next27 ? <span className="font-normal text-white/45">(2027)</span> : career.length > 0 && <span className="font-normal text-white/45">({fmtYears(career[career.length - 1])})</span>}
                 </button>
               )}
-              {p.starter === false && <span className="text-[11px] font-bold text-white/40 border border-white/15 rounded px-1">후보</span>}
+              {p.starter === false && !next27 && <span className="text-[11px] font-bold text-white/40 border border-white/15 rounded px-1">후보</span>}
             </div>
             {/* 역대 팀 — 팀 이름(입단 시즌 - 마지막 활동 시즌), 1시즌이면 팀 이름(시즌). 출처 Leaguepedia */}
             {(career.length > 1 || next27 || extra) && (
