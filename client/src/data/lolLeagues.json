@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "leagues": [
     {
       "id": "98767975604431411",
@@ -191,12 +191,21 @@
       "status": "not_selected"
     },
     {
+      "id": "117723763662804343",
+      "slug": "solstice_league",
+      "name": "Solstice League",
+      "region": "EMEA",
+      "image": "https://static.lolesports.com/leagues/1796322068526_SolsticeLeagueLogoWhite1.png",
+      "priority": 15,
+      "status": "not_selected"
+    },
+    {
       "id": "105266103462388553",
       "slug": "lfl",
       "name": "La Ligue Française",
       "region": "EMEA",
       "image": "https://static.lolesports.com/leagues/LFL_Logo_2020_black1.png",
-      "priority": 15,
+      "priority": 16,
       "status": "not_selected"
     },
     {
@@ -205,7 +214,7 @@
       "name": "Liga Portuguesa",
       "region": "EMEA",
       "image": "https://static.lolesports.com/leagues/1649884876085_LPLOL_2021_ISO_G-c389e9ae85c243e4f76a8028bbd9ca1609c2d12bc47c3709a9250d1b3ca43f58.png",
-      "priority": 16,
+      "priority": 17,
       "status": "not_selected"
     },
     {
@@ -214,7 +223,7 @@
       "name": "Prime League",
       "region": "EMEA",
       "image": "https://static.lolesports.com/leagues/PrimeLeagueResized.png",
-      "priority": 17,
+      "priority": 18,
       "status": "not_selected"
     },
     {
@@ -223,7 +232,7 @@
       "name": "LES",
       "region": "EMEA",
       "image": "https://static.lolesports.com/leagues/1769592521710_estrella-rojo.png",
-      "priority": 18,
+      "priority": 19,
       "status": "not_selected"
     },
     {
@@ -232,7 +241,7 @@
       "name": "Rift Legends",
       "region": "EMEA",
       "image": "https://static.lolesports.com/leagues/1736963779891_Logo_short_lightRL__.png",
-      "priority": 19,
+      "priority": 20,
       "status": "not_selected"
     },
     {
@@ -241,7 +250,7 @@
       "name": "Arabian League",
       "region": "EMEA",
       "image": "https://static.lolesports.com/leagues/1738573749768_GoldAL.png",
-      "priority": 20,
+      "priority": 21,
       "status": "not_selected"
     },
     {
@@ -250,7 +259,7 @@
       "name": "TCL",
       "region": "EMEA",
       "image": "https://static.lolesports.com/leagues/1738338347640_ampiyonlukLigi-AMBLEM.png",
-      "priority": 21,
+      "priority": 22,
       "status": "not_selected"
     },
     {
@@ -259,7 +268,7 @@
       "name": "PCS",
       "region": "홍콩, 마카오, 대만",
       "image": "https://static.lolesports.com/leagues/1592515942679_PCS-01-FullonDark.png",
-      "priority": 22,
+      "priority": 23,
       "status": "not_selected"
     },
     {
@@ -268,7 +277,7 @@
       "name": "Esports World Cup",
       "region": "국제 대회",
       "image": "https://static.lolesports.com/leagues/1782814488205_EWC26_PRIMARY_ABBREVIATED_LOGO_WHITE.png",
-      "priority": 23,
+      "priority": 24,
       "status": "not_selected"
     },
     {
@@ -277,7 +286,7 @@
       "name": "KeSPA Cup",
       "region": "한국",
       "image": "https://static.lolesports.com/leagues/1784195628750_original1.png",
-      "priority": 24,
+      "priority": 25,
       "status": "not_selected"
     },
     {
@@ -286,7 +295,7 @@
       "name": "TFT Esports ",
       "region": "국제 대회",
       "image": "https://static.lolesports.com/leagues/1723029828764_TFT_GRADIENT_2.png",
-      "priority": 25,
+      "priority": 26,
       "status": "not_selected"
     },
     {
@@ -439,7 +448,7 @@
       "name": "LCS Promotion",
       "region": "북미",
       "image": "https://static.lolesports.com/leagues/1790925122018_LCS_2024.png",
-      "priority": 1000,
+      "priority": 79,
       "status": "hidden"
     },
     {
@@ -448,7 +457,7 @@
       "name": "CBLOL Promotion",
       "region": "브라질",
       "image": "https://static.lolesports.com/leagues/1790925246191_600px-CBLOL_2021_darkmode1.png",
-      "priority": 1000,
+      "priority": 80,
       "status": "hidden"
     },
     {
@@ -457,7 +466,7 @@
       "name": "LCP P&R",
       "region": "퍼시픽",
       "image": "https://static.lolesports.com/leagues/1791280620794_image1.png",
-      "priority": 1000,
+      "priority": 81,
       "status": "hidden"
     }
   ]
