@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T15:26:04.728Z",
+  "generatedAt": "2026-12-04T02:25:11.526Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
@@ -286,6 +286,72 @@
           "games": 136,
           "teamGames": 142,
           "weight": 0.958
+        }
+      ]
+    },
+    {
+      "short": "KRX",
+      "name": "KIWOOM DRX",
+      "league": "LCK",
+      "tpr": 1466,
+      "complete": true,
+      "predicted": true,
+      "roles": 5,
+      "coverage": "4/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Haetae",
+          "prevTeam": "T1 Esports Academy",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "predicted": true,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Lucid",
+          "prevTeam": "DK",
+          "prevYear": 2026,
+          "prevGpr": 1427,
+          "predicted": true,
+          "games": 150,
+          "teamGames": 153,
+          "weight": 0.98
+        },
+        {
+          "role": "Mid",
+          "name": "Scout",
+          "prevTeam": "NS",
+          "prevYear": 2026,
+          "prevGpr": 1216,
+          "predicted": true,
+          "games": 95,
+          "teamGames": 95,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Viper",
+          "prevTeam": "BLG",
+          "prevYear": 2026,
+          "prevGpr": 1611,
+          "games": 196,
+          "teamGames": 196,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Duro",
+          "prevTeam": "GEN",
+          "prevYear": 2026,
+          "prevGpr": 1610,
+          "predicted": true,
+          "games": 134,
+          "teamGames": 134,
+          "weight": 1
         }
       ]
     },
@@ -1862,11 +1928,6 @@
       "short": "FNC",
       "league": "LEC",
       "filled": 2
-    },
-    {
-      "short": "KRX",
-      "league": "LCK",
-      "filled": 0
     },
     {
       "short": "GX",

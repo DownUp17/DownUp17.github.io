@@ -3144,6 +3144,32 @@ const stageMatchesDone = (data) => {
   asiangames: '그룹 스테이지',
 };
 
+// 2027 LPL 진행 방식 — LPL 공식 발표 화면 정리(에펨코리아 2026-12-04 글). 일정·대진은 미발표
+// shortcut: 글 요약을 그대로 적은 안내 카드, 일정·팀 배정이 나오면 시뮬레이션 대회로 전환
+const LPL_2027_STEPS = [
+  ['시즌 구성', '스플릿 1·2·3 → 리그컵 · 스프링 · 서머. 연간 순서: 리그컵 → First Stand → 스프링 → MSI → 서머 → 데마시아컵 → Worlds'],
+  ['리그컵', '상하이·베이징·쑤저우·시안 4개 권역 그룹(배정 방식 미발표). LPL 팀 + 아마추어 대회 우승팀 참가. 그룹마다 자기 권역 경기장에서 풀리그, 1·2위 통과'],
+  ['리그컵 본선', '8강: 홈·어웨이 Bo5 2경기, 합산 동점이면 블라인드 Bo1 · 4강부터 더블 엘리미네이션으로 결승까지'],
+  ['스프링·서머 정규', '4개 그룹을 2개씩 묶어 풀리그 → 1·2위 등봉조, 3·4위 풍기조, 5·6위 기사조'],
+  ['플레이오프', '등봉조 1·2위: 승자조 2라운드 · 등봉조 3·4위 + 풍기조 1·2위: 승자조 1라운드 · 풍기조 3·4위 + 기사조 1·2위: 패자조 · 기사조 3·4위: 탈락'],
+  ['잔류전', '스프링 정규 최하위 2팀 + 아마추어 우승 2팀 → 1·2위만 서머 진출, 3·4위 시즌 종료'],
+  ['Worlds 진출', '데마시아컵 성적 반영 여부 논의 중(추후 발표)'],
+];
+const Lpl2027Format = () => (
+  <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
+    <h3 className="text-lg font-black text-white mb-1">2027 LPL 진행 방식</h3>
+    <p className="text-xs text-white/40 mb-4">LPL 발표 내용 정리 · 일정과 팀 배정은 확정되면 게재합니다.</p>
+    <dl className="flex flex-col gap-3">
+      {LPL_2027_STEPS.map(([k, v]) => (
+        <div key={k} className="grid grid-cols-1 sm:grid-cols-[7rem_1fr] gap-1 sm:gap-3 text-sm">
+          <dt className="font-black text-[#E8C77E]">{k}</dt>
+          <dd className="text-white/75 leading-relaxed">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+);
+
 // ── 대회 연도(에디션) 선택 ─────────────────────────────────────────────
 // 현재 시즌 연도. lolSim.json 의 대회명에 이 연도가 들어있다(예: "2026 LCK").
 const CURRENT_YEAR = 2026;
@@ -3935,6 +3961,8 @@ const PredictionPage = () => {
               ) : !isCurrentYear ? (
                 pastFull ? (
                   <PastSplitView comp={comp} data={pastData} stage={activeStage} onTeamClick={handleTeamClick} teamOverride={pastTeamOverride} />
+                ) : comp.key === 'lpl' && activeYear === 2027 ? (
+                  <Lpl2027Format />
                 ) : (
                   <div className="py-16 text-center border-2 border-dashed border-white/10 rounded-3xl">
                     <Hourglass size={28} className="mx-auto text-white/30 mb-3" />

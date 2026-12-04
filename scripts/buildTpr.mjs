@@ -80,10 +80,19 @@ const unknown = lpNames.filter((n) => !known.has(n.toLowerCase()));
 if (unknown.length) throw new Error(`Leaguepedia에 없는 팀명(ALIAS 보완 필요): ${unknown.join(', ')}`);
 
 // 2) 현 소속 선수(비교체) → 5포지션이 모두 채워진 팀만 확정
-const players = await cargo({
+// 공식 발표됐지만 Leaguepedia에 아직 반영 안 된 계약 (사용자 지정). Leaguepedia가 따라오면 해당 항목 삭제.
+const MANUAL = [
+  { ID: 'Viper', OverviewPage: 'Viper (Park Do-hyeon)', Team: 'Kiwoom DRX', Role: 'Bot' }, // 2026-12-04 KRX 공식 발표
+  // KRX만 예외: 스토브리그 '유력' 선수로 예측 (사용자 지정 2026-12-04, lckStove2027.json 기준) — 발표되면 위 계약 항목으로 옮길 것
+  { ID: 'Haetae', OverviewPage: 'Haetae', Team: 'Kiwoom DRX', Role: 'Top', predicted: true },
+  { ID: 'Lucid', OverviewPage: 'Lucid (Choi Yong-hyeok)', Team: 'Kiwoom DRX', Role: 'Jungle', predicted: true },
+  { ID: 'Scout', OverviewPage: 'Scout', Team: 'Kiwoom DRX', Role: 'Mid', predicted: true },
+  { ID: 'Duro', OverviewPage: 'Duro', Team: 'Kiwoom DRX', Role: 'Support', predicted: true },
+];
+const players = [...MANUAL, ...(await cargo({
   tables: 'Players', fields: 'ID,OverviewPage,Team,Role,IsSubstitute',
   where: `Team IN (${inList(lpNames)}) AND Role IN (${inList(ROLES)}) AND (IsSubstitute IS NULL OR IsSubstitute=0) AND (IsRetired IS NULL OR IsRetired=0)`,
-});
+}))].filter((p, i, arr) => arr.findIndex((q) => q.OverviewPage === p.OverviewPage) === i); // 수동 항목 우선
 const roster = new Map(); // short → {role: [player]}
 for (const p of players) {
   const t = byLp.get(p.Team.toLowerCase());
@@ -110,7 +119,7 @@ const same = (a, b) => (a || '').toLowerCase() === (b || '').toLowerCase();
 // 2027 시즌 확정 = 월즈 이후 현 팀 입단·재계약 발표(RosterChanges Join) 또는 2027 시즌을 덮는 계약 잔여.
 //   재계약은 Tenures 계약 종료일이 갱신되지 않고 RosterChanges에만 Leave+Join으로 남아 둘 다 본다.
 const CONTRACT_COVERS_2027 = '2027-11-01';
-const committed = (p) => joins.some((j) => same(j.Player, p.OverviewPage) && same(j.Team, p.Team))
+const committed = (p) => MANUAL.includes(p) || joins.some((j) => same(j.Player, p.OverviewPage) && same(j.Team, p.Team))
   || tenures.some((x) => same(x.Player, p.OverviewPage) && same(x.Team, p.Team) && x.IsCurrent === '1'
     && ((x.DateJoin || '') > REF_DATE || (x.ContractEnd || '') >= CONTRACT_COVERS_2027));
 const confirmed = filled.filter((t) => ROLES.every((role) => roster.get(t.short)[role].every(committed)));
@@ -138,7 +147,7 @@ for (const t of gpr) {
     const score = prev.team && prev.year ? (await gprAt(prev.year))[prev.team.short] ?? null : null;
     // 쉰 시즌 1개당 반영 비율 50% (사용자 지정: 2024 KT→2시즌 공백인 Deft는 25%)
     const rest = prev.year ? 0.5 ** (Number(REF_DATE.slice(0, 4)) - prev.year) : 1;
-    ps.push({ role, name: p.ID, page: p.OverviewPage, lpTeam: prev.name, prevTeam: prev.team?.short ?? prev.name, prevYear: prev.year, prevGpr: score, rest });
+    ps.push({ role, name: p.ID, page: p.OverviewPage, lpTeam: prev.name, prevTeam: prev.team?.short ?? prev.name, prevYear: prev.year, prevGpr: score, rest, ...(p.predicted && { predicted: true }) });
   }
   drafts.push({ t, ps });
 }
@@ -199,7 +208,7 @@ for (const { t, ps } of drafts) {
   const tpr = known.length ? Math.round(known.reduce((s, p) => s + p.prevGpr * p.weight, 0) / wSum) : null;
   if (tpr == null) continue; // 계약 확정 선수가 없거나 전원 GPR 없음·미출전 → pending
   const roles = ROLES.filter((role) => ps.some((p) => p.role === role)).length;
-  teams.push({ short: t.short, name: t.name, league: t.league, tpr, complete: confirmed.includes(t), roles, coverage: `${known.length}/${ps.length}`, players: ps });
+  teams.push({ short: t.short, name: t.name, league: t.league, tpr, complete: confirmed.includes(t), ...(ps.some((p) => p.predicted) && { predicted: true }), roles, coverage: `${known.length}/${ps.length}`, players: ps });
 }
 teams.sort((a, b) => (b.tpr ?? -1) - (a.tpr ?? -1));
 

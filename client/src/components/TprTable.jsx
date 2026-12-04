@@ -14,7 +14,7 @@ const minScore = Math.min(...ranked.map((t) => t.tpr)); // 최저 팀 = 막대 0
 const rankOf = {};
 ranked.forEach((t, i) => { rankOf[t.short] = i > 0 && ranked[i - 1].tpr === t.tpr ? rankOf[ranked[i - 1].short] : i + 1; });
 const leagues = [...gpr.regions].sort((a, b) => b.score - a.score).filter((r) => ranked.some((t) => t.league === r.key));
-const rosterText = (t) => t.players.map((p) => `${ROLE_KO[p.role] || p.role} ${p.name}${p.prevGpr != null ? ` (${p.prevTeam} ${p.prevYear} ${p.prevGpr}${p.teamGames ? ` · ${p.games}/${p.teamGames}경기` : ''}${p.weight < 1 ? ` · 반영 ${Math.round(p.weight * 100)}%` : ''})` : ' (GPR 없음)'}`).join('\n');
+const rosterText = (t) => t.players.map((p) => `${ROLE_KO[p.role] || p.role} ${p.name}${p.prevGpr != null ? `${p.predicted ? ' [예측]' : ''} (${p.prevTeam} ${p.prevYear} ${p.prevGpr}${p.teamGames ? ` · ${p.games}/${p.teamGames}경기` : ''}${p.weight < 1 ? ` · 반영 ${Math.round(p.weight * 100)}%` : ''})` : ' (GPR 없음)'}`).join('\n');
 
 export default function TprTable({ logoOf, selectedTeam, onTeamClick }) {
   const [selected, setSelected] = useState([]);
@@ -74,7 +74,7 @@ export default function TprTable({ logoOf, selectedTeam, onTeamClick }) {
                     </div>
                   </td>
                   <td className="py-2 px-2 text-center text-white/50 font-mono whitespace-nowrap">
-                    {t.coverage}{!t.complete && <span className="ml-1.5 text-[10px] font-sans font-bold text-amber-300/70" title="로스터 미확정 — 계약 확정 선수만 반영한 잠정값">잠정 {t.roles}/5</span>}
+                    {t.coverage}{t.predicted ? <span className="ml-1.5 text-[10px] font-sans font-bold text-sky-300/70" title="계약 발표 전 — 스토브리그 유력 선수로 예측한 값">예측</span> : !t.complete && <span className="ml-1.5 text-[10px] font-sans font-bold text-amber-300/70" title="로스터 미확정 — 계약 확정 선수만 반영한 잠정값">잠정 {t.roles}/5</span>}
                   </td>
                 </tr>
               );
