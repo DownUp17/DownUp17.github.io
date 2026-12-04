@@ -1121,7 +1121,7 @@ const StandingsTable = ({ rows, color, hasDiff, cols, onTeamClick, teamOverride,
             const elim = !!(t.short && elimSet?.has(t.short)); // 탈락 팀 회색 처리
             return (
               <tr
-                key={t.short || `pending-${ri}`}
+                key={t.short && t.short !== "TBD" ? t.short : `pending-${ri}`}
                 className={`border-b border-white/5 transition-colors ${pending ? 'opacity-60' : clickable ? 'cursor-pointer hover:bg-white/5' : ''}`}
                 onClick={() => clickable && onTeamClick(t.short)}
               >
@@ -2825,7 +2825,7 @@ const PastSplitView = ({ comp, data, stage, onTeamClick, teamOverride: teamOverr
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
-        <span className="text-white/50">형식: <strong className="text-white/80">{data.name} · {data.finished === false ? '진행중' : '종료'}</strong></span>
+        <span className="text-white/50">형식: <strong className="text-white/80">{data.name} · {data.upcoming ? '예정' : data.finished === false ? '진행중' : '종료'}</strong></span>
       </div>
 
       {stage === '최종 순위' && data.finalStandings?.length > 0 && (
@@ -2924,7 +2924,7 @@ const PastSplitView = ({ comp, data, stage, onTeamClick, teamOverride: teamOverr
         <section>
           <div className="flex items-baseline gap-2 flex-wrap mb-4">
             <h3 className="text-sm font-black text-[#E8C77E] uppercase tracking-wider">{bracketForStage.label || bracketForStage.name}</h3>
-            <span className="text-xs text-white/40">실제 경기 결과</span>
+            <span className="text-xs text-white/40">{data.upcoming ? "팀·일정 미발표" : "실제 경기 결과"}</span>
           </div>
           {/swiss|스위스/i.test(bracketForStage.slug || bracketForStage.name) ? (
             <SwissBracket swiss={bracketForStage.bracket} onTeamClick={onTeamClick} teamOverride={teamOverride} />
@@ -3144,32 +3144,6 @@ const stageMatchesDone = (data) => {
   asiangames: '그룹 스테이지',
 };
 
-// 2027 LPL 진행 방식 — LPL 공식 발표 화면 정리(에펨코리아 2026-12-04 글). 일정·대진은 미발표
-// shortcut: 글 요약을 그대로 적은 안내 카드, 일정·팀 배정이 나오면 시뮬레이션 대회로 전환
-const LPL_2027_STEPS = [
-  ['시즌 구성', '스플릿 1·2·3 → 리그컵 · 스프링 · 서머. 연간 순서: 리그컵 → First Stand → 스프링 → MSI → 서머 → 데마시아컵 → Worlds'],
-  ['리그컵', '상하이·베이징·쑤저우·시안 4개 권역 그룹(배정 방식 미발표). LPL 팀 + 아마추어 대회 우승팀 참가. 그룹마다 자기 권역 경기장에서 풀리그, 1·2위 통과'],
-  ['리그컵 본선', '8강: 홈·어웨이 Bo5 2경기, 합산 동점이면 블라인드 Bo1 · 4강부터 더블 엘리미네이션으로 결승까지'],
-  ['스프링·서머 정규', '4개 그룹을 2개씩 묶어 풀리그 → 1·2위 등봉조, 3·4위 풍기조, 5·6위 기사조'],
-  ['플레이오프', '등봉조 1·2위: 승자조 2라운드 · 등봉조 3·4위 + 풍기조 1·2위: 승자조 1라운드 · 풍기조 3·4위 + 기사조 1·2위: 패자조 · 기사조 3·4위: 탈락'],
-  ['잔류전', '스프링 정규 최하위 2팀 + 아마추어 우승 2팀 → 1·2위만 서머 진출, 3·4위 시즌 종료'],
-  ['Worlds 진출', '데마시아컵 성적 반영 여부 논의 중(추후 발표)'],
-];
-const Lpl2027Format = () => (
-  <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
-    <h3 className="text-lg font-black text-white mb-1">2027 LPL 진행 방식</h3>
-    <p className="text-xs text-white/40 mb-4">LPL 발표 내용 정리 · 일정과 팀 배정은 확정되면 게재합니다.</p>
-    <dl className="flex flex-col gap-3">
-      {LPL_2027_STEPS.map(([k, v]) => (
-        <div key={k} className="grid grid-cols-1 sm:grid-cols-[7rem_1fr] gap-1 sm:gap-3 text-sm">
-          <dt className="font-black text-[#E8C77E]">{k}</dt>
-          <dd className="text-white/75 leading-relaxed">{v}</dd>
-        </div>
-      ))}
-    </dl>
-  </div>
-);
-
 // ── 대회 연도(에디션) 선택 ─────────────────────────────────────────────
 // 현재 시즌 연도. lolSim.json 의 대회명에 이 연도가 들어있다(예: "2026 LCK").
 const CURRENT_YEAR = 2026;
@@ -3203,7 +3177,50 @@ const editionYears = (key) => {
 // 과거 연도 전체 데이터(순위표·대진·최종순위) — lolPastEditions.json(API로 생성).
 // 연도 → 리그 → (서브탭 있으면) 서브탭별 데이터 / (없으면) 단일 데이터.
 const PAST_STANDINGS = pastEditionsData.standings || {};
+// 2027 LPL — 발표된 진행 방식만으로 만든 빈 대진(팀·일정 미발표라 전부 TBD). 출처: LPL 발표 화면 정리(에펨코리아 2026-12-04)
+// shortcut: 대진 짝·잔류전 방식은 미발표라 슬롯만 표시, 일정·배정이 나오면 실제 대진으로 교체
+const tbd27 = (seed) => ({ seed, label: 'TBD' });
+const m27 = (title, a, b, startRow) => ({ title, a: tbd27(a), b: tbd27(b), startRow });
+const LPL27_CUP = {
+  name: '리그컵 · 4개 권역 그룹(베이징·상하이·쑤저우·시안) 풀리그(홈 경기장), 조 1·2위 진출 → 8강 권역 교차 홈·어웨이 → 4강부터 더블 엘리', upcoming: true,
+  regLabel: '그룹 스테이지', parallelGroups: true,
+  rows: ['베이징', '상하이', '쑤저우', '시안'].flatMap((g) => [[1, '8강 진출'], [2, '8강 진출'], ['3~', '탈락']].map(([rank, remark]) => ({ rank, team: 'TBD', remark, group: `${g} 그룹` }))),
+  brackets: [
+    { label: '8강', bracket: { totalRows: 8, rounds: [{ title: '홈·어웨이 Bo5 2경기 (세트 합산 동점 시 블라인드 Bo1)', matches: [['상하이 1위', '쑤저우 2위'], ['베이징 1위', '시안 2위'], ['쑤저우 1위', '베이징 2위'], ['시안 1위', '상하이 2위']].map(([a, b], i) => m27('8강', a, b, i * 2)) }], connectors: [] } },
+    { label: '4강 이후', bracket: { totalRows: 4, rounds: [
+      { title: '승자조 4강', matches: [m27('M1', '8강 승자', '8강 승자', 0), m27('M2', '8강 승자', '8강 승자', 2)] },
+      { title: '', matches: [m27('M4 승자조 결승', 'M1 승자', 'M2 승자', 1), m27('M3 패자조 1R', 'M1 패자', 'M2 패자', 3)] },
+      { title: '', matches: [m27('M5 패자조 결승', 'M4 패자', 'M3 승자', 3)] },
+      { title: '', matches: [m27('결승 (은룡봉망 트로피)', 'M4 승자', 'M5 승자', 1)] },
+    ], connectors: [[0, 0, 'mid', 1, 0, 'a'], [0, 1, 'mid', 1, 0, 'b'], [1, 1, 'mid', 2, 0, 'b'], [1, 0, 'mid', 3, 0, 'a'], [2, 0, 'mid', 3, 0, 'b']] } },
+  ],
+};
+// 정규시즌 → 1·2위 등봉조 · 3·4위 풍기조 · 5·6위 기사조 순위결정전(落位赛) → 플레이오프 (fmkorea 글 이미지 기준)
+const lpl27League = (season, relegation) => ({
+  name: `${season} · 권역을 남북으로 묶은 2개 조(베이징·상하이 / 쑤저우·시안) 풀리그 → 등봉조·풍기조·기사조 순위결정전 → 더블 엘리 플레이오프`, upcoming: true,
+  regLabel: '정규시즌', parallelGroups: true,
+  rows: ['베이징·상하이 조', '쑤저우·시안 조'].flatMap((g) => [[1, '등봉조'], [2, '등봉조'], [3, '풍기조'], [4, '풍기조'], [5, '기사조'], [6, '기사조'], ['7~', ''], ['최하위', relegation ? '열반조(잔류전)' : '']].map(([rank, remark]) => ({ rank, team: 'TBD', remark, group: g }))),
+  brackets: [
+    { label: '순위결정전', bracket: { totalRows: 6, rounds: [{ title: '등봉조 1·2위 승자조 2R · 3·4위 1R | 풍기조 1·2위 승자조 1R · 3·4위 패자조 | 기사조 1·2위 패자조 · 3·4위 탈락', matches: [m27('등봉조', '정규 1·2위', '정규 1·2위', 0), m27('풍기조', '정규 3·4위', '정규 3·4위', 2), m27('기사조', '정규 5·6위', '정규 5·6위', 4)] }], connectors: [] } },
+    { label: '승자조', bracket: { totalRows: 4, rounds: [
+      { title: '승자조 1R', matches: [m27('M1', '등봉조 4위', '풍기조 1위', 0), m27('M2', '등봉조 3위', '풍기조 2위', 2)] },
+      { title: '승자조 2R', matches: [m27('M5', '등봉조 1위', 'M1 승자', 0), m27('M6', '등봉조 2위', 'M2 승자', 2)] },
+      { title: '승자조 결승', matches: [m27('M11', 'M5 승자', 'M6 승자', 1)] },
+    ], connectors: [[0, 0, 'mid', 1, 0, 'b'], [0, 1, 'mid', 1, 1, 'b'], [1, 0, 'mid', 2, 0, 'a'], [1, 1, 'mid', 2, 0, 'b']] } },
+    { label: '패자조 · 결승', bracket: { totalRows: 4, rounds: [
+      { title: '패자조 1R', matches: [m27('M3', '풍기조 4위', '기사조 1위', 0), m27('M4', '풍기조 3위', '기사조 2위', 2)] },
+      { title: '패자조 2R', matches: [m27('M7', 'M1 패자', 'M3 승자', 0), m27('M8', 'M2 패자', 'M4 승자', 2)] },
+      { title: '패자조 3R', matches: [m27('M9', 'M6 패자', 'M7 승자', 0), m27('M10', 'M5 패자', 'M8 승자', 2)] },
+      { title: '패자조 준결승', matches: [m27('M12', 'M9 승자', 'M10 승자', 1)] },
+      { title: '패자조 결승', matches: [m27('M13', 'M11 패자', 'M12 승자', 1)] },
+      { title: '최종 결승', matches: [m27('결승', 'M11 승자', 'M13 승자', 1)] },
+    ], connectors: [[0, 0, 'mid', 1, 0, 'b'], [0, 1, 'mid', 1, 1, 'b'], [1, 0, 'mid', 2, 0, 'b'], [1, 1, 'mid', 2, 1, 'b'], [2, 0, 'mid', 3, 0, 'a'], [2, 1, 'mid', 3, 0, 'b'], [3, 0, 'mid', 4, 0, 'b'], [4, 0, 'mid', 5, 0, 'b']] } },
+    ...(relegation ? [{ label: '열반조 (잔류전)', bracket: { totalRows: 2, rounds: [{ title: `4팀 · 1·2위 ${season === '스프링' ? '서머' : '다음 시즌'} 잔류 · 3·4위 참가 자격 상실`, matches: [m27('열반조', '두 조 최하위', '도시영웅쟁패전 도전자 2팀', 0)] }], connectors: [] } }] : []),
+  ],
+});
+(PAST_STANDINGS['2027'] ??= {}).lpl ??= { 리그컵: LPL27_CUP, 스프링: lpl27League('스프링', true), 서머: lpl27League('서머', true) };
 const PAST_SUBTABS = pastEditionsData.subtabs || {};
+(PAST_SUBTABS['2027'] ??= {}).lpl ??= ['리그컵', '스프링', '서머'];
 // 과거 연도의 리그 서브탭 목록(없으면 단일 대회).
 // 대회 선택형(예: 2024 LCP=PCS/VCS)은 이벤트별 서브탭 목록({ev:[...]}) → 선택된 이벤트 기준.
 const pastSubTabs = (key, year, ev) => {
@@ -3961,8 +3978,6 @@ const PredictionPage = () => {
               ) : !isCurrentYear ? (
                 pastFull ? (
                   <PastSplitView comp={comp} data={pastData} stage={activeStage} onTeamClick={handleTeamClick} teamOverride={pastTeamOverride} />
-                ) : comp.key === 'lpl' && activeYear === 2027 ? (
-                  <Lpl2027Format />
                 ) : (
                   <div className="py-16 text-center border-2 border-dashed border-white/10 rounded-3xl">
                     <Hourglass size={28} className="mx-auto text-white/30 mb-3" />
