@@ -41,11 +41,6 @@ const GprTable = ({ showIntro = true, selectedTeam, onTeamClick }) => {
 
   return (
   <div className="flex flex-col gap-4">
-    {showIntro && (
-      <p className="text-sm text-white/50">
-        lolesports GPR 팀별 점수(레이팅) 전체 랭킹입니다. 이 점수가 시뮬레이션 승률 산출의 기준입니다.
-      </p>
-    )}
     <div className="flex flex-wrap gap-2">
       {[...gpr.regions].sort((a, b) => b.score - a.score).map((r) => {
         const on = selected.includes(r.key);

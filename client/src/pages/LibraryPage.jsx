@@ -9,6 +9,8 @@ import gprTeams from '../data/gprTeams.json';
 import extraPlayers from '../data/lolExtraPlayers.json';
 import stove2027 from '../data/lckStove2027.json';
 import stats from '../data/lolChampStats.json';
+import playerStats from '../data/lolPlayerStats.json';
+import { stripTag } from '../utils/stripTag';
 import { TeamLogo } from '../components/GprTable';
 import RoleIcon from '../components/RoleIcon';
 import { YearDropdown } from './PredictionPage';
@@ -20,6 +22,8 @@ for (const r of Object.values(rosters.rosters)) for (const p of r.players) PLAYE
 for (const [id, p] of Object.entries(extraPlayers.players)) PLAYER_INFO[norm(p.name)] ??= { ...p, id };
 // 2027 계약 선수(esports ID 없음, 예: Deft) — 임시 선수 페이지 /player/n-이름 (PlayerPage CONTRACT_INFO와 같은 규칙)
 for (const tm of stove2027.teams || []) for (const v of Object.values(tm.players || {})) for (const p of [].concat(v)) if (p?.basis === '계약' && p.name) PLAYER_INFO[norm(p.name)] ??= { name: p.name.trim(), id: `n-${p.name.trim().toLowerCase()}` };
+// 로스터 밖 선수(예: OMG Juhan) — 올해 경기 기록(lolesports) 선수 ID로 연결
+for (const [id, p] of Object.entries(playerStats.players || {})) PLAYER_INFO[norm(stripTag(p.name))] ??= { name: stripTag(p.name), id, role: p.role };
 const TEAM_BY_NAME = Object.fromEntries(gprTeams.teams.map((t) => [norm(t.name), t]));
 // Leaguepedia 챔피언 이름 → CommunityDragon 키
 export const CD_KEY = { nunuwillump: 'nunu', wukong: 'monkeyking', renataglasc: 'renata' };

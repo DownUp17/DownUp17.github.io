@@ -4,6 +4,7 @@ import krxBg from '../assets/champion-bg/krx.webp';
 import edgBg from '../assets/champion-bg/edg.webp';
 import dkBg from '../assets/champion-bg/dk.webp';
 import igBg from '../assets/champion-bg/ig.webp';
+import igWideBg from '../assets/champion-bg/ig-wide.webp'; // 원본 그대로 + 양옆 수묵 산수 안개를 생성해 16:9로 확장(PC 전용)
 import genBg from '../assets/champion-bg/gen.webp';
 import fncBg from '../assets/champion-bg/fnc.webp';
 import fpx2019Bg from '../assets/champion-bg/fpx2019.webp';
@@ -22,6 +23,8 @@ export const CHAMPION_BG = { T1: t1Bg, KRX: krxBg, EDG: edgBg, DK: dkBg, IG: igB
   FAKER: `${import.meta.env.BASE_URL}champion-bg/faker.mp4` };
 // 세로로 긴 이미지 — 그림 전체를 가운데에 표시하고 양옆은 같은 이미지를 흐리게 채운다.
 export const CHAMPION_BG_CONTAIN = new Set(['IG']);
+// PC 전용 와이드 버전(모바일은 위 원본 + contain)
+export const CHAMPION_BG_WIDE = { IG: igWideBg };
 
 // 배경 이미지가 나타내는 우승 로스터의 선수(소문자 닉네임) → 배경 키. 이미지의 우승 연도 멤버만 적용.
 //   T1 2025 / DRX(KRX) 2022 / EDG 2021 / DK(담원) 2020 / FPX 2019 / IG 2018 / 삼성(젠지) 2017 — 다른 연도 우승(예: 제우스 T1 2023·2024)은 해당 이미지 없음

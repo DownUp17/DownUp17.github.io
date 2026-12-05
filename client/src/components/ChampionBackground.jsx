@@ -2,10 +2,13 @@
 //   화면에 고정(스크롤해도 따라옴). 메뉴(sticky header) 바로 아래부터 하단 흰색 바(footer) 위까지 채우고,
 //   화면보다 큰 이미지는 스크롤 진행도에 맞춰 보이는 영역을 이동(맨 위 = 이미지 상단, 맨 아래 = 이미지 하단).
 import React, { useEffect, useState } from 'react';
-import { CHAMPION_BG, CHAMPION_BG_CONTAIN } from '../utils/championBg';
+import { CHAMPION_BG, CHAMPION_BG_CONTAIN, CHAMPION_BG_WIDE } from '../utils/championBg';
 
 export default function ChampionBackground({ bgKey, resetKey }) {
-  const bg = bgKey && CHAMPION_BG[bgKey];
+  // PC(가로 1024px 이상)는 양옆을 채운 와이드 이미지가 있으면 그것을 cover로 사용 (창 크기 변경 시 아래 resize 리스너가 다시 그림)
+  const wide = typeof window !== 'undefined' && window.innerWidth >= 1024 && CHAMPION_BG_WIDE[bgKey];
+  const bg = wide || (bgKey && CHAMPION_BG[bgKey]);
+  const containKey = !wide && CHAMPION_BG_CONTAIN.has(bgKey);
   // 고정 배경의 시작 위치 = 사이트 상단 메뉴 높이 — 메뉴에 가려 이미지 상단이 잘리지 않도록.
   const [headerH, setHeaderH] = useState(0);
   useEffect(() => {
@@ -45,7 +48,7 @@ export default function ChampionBackground({ bgKey, resetKey }) {
   }, [headerH]);
   if (!bg) return null;
   const isVideo = /\.mp4$/.test(bg);
-  const contain = CHAMPION_BG_CONTAIN.has(bgKey) || (ratio && areaRatio < ratio);
+  const contain = containKey || (ratio && areaRatio < ratio);
   const media = (cls, style) => (isVideo
     ? <video src={bg} autoPlay muted loop playsInline className={cls} style={style} onLoadedMetadata={(e) => setRatio(e.currentTarget.videoWidth / e.currentTarget.videoHeight)} />
     : <img src={bg} alt="" className={cls} style={style} onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} />);
@@ -59,7 +62,7 @@ export default function ChampionBackground({ bgKey, resetKey }) {
           </>
         ) : isVideo ? (
           media('absolute inset-x-0 block w-full object-cover', { top: -footerGap, height: `calc(100vh - ${headerH}px)`, objectPosition: `center ${scrollPct}%` })
-        ) : CHAMPION_BG_CONTAIN.has(bgKey) ? (
+        ) : containKey ? (
           <>
             <img src={bg} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'blur(24px)', transform: 'scale(1.1)' }} />
             {/* 메인 이미지 — (화면 - 메뉴) 높이로 고정, 흰색 바가 보이는 동안엔 바와 함께 위로 밀림. */}

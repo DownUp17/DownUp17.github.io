@@ -177,7 +177,7 @@ import mibrLosEwcLogo from '../assets/mibr-los-ewc.webp';
 import frkLogo from '../assets/frk.webp';
 import TprTable from '../components/TprTable';
 import tprData from '../data/lolTpr.json';
-import { eraLogoByName, splitOf } from '../utils/teamEra';
+import { eraLogoByName, eraTeamName, splitOf } from '../utils/teamEra';
 // 2026 LCS 승강전 2부 팀(API에서 사라질 수 있어 로컬 저장)
 import lcspMuLogo from '../assets/lcsp-mu.png';
 import lcspZ5Logo from '../assets/lcsp-z5.png';
@@ -3295,7 +3295,9 @@ const buildLck27 = (R) => {
         new Set(p.rounds.flatMap((r) => r.matches.flatMap((m) => [m.a.short, m.b.short])).filter(Boolean)).forEach((t) => cnt[t].po++);
         const fo = elimOrder([p]); fo.slice(0, 3).forEach((t) => cnt[t].worlds++); cnt[fo[0]].champ++;
       }
-      const reg = order.map((team) => ({ rank: 1, team, prob: Object.fromEntries(KEYS.map((k) => [k, (cnt[team][k] / N) * 100])) }));
+      // 대회 시작 전 표시 순서 = 2026 LCK 최종 순위(없는 팀은 뒤에 TPR 순)
+      const last = lck26.LCK.finalStandings.map((f) => f.team), li = (t) => (last.includes(t) ? last.indexOf(t) : 99);
+      const reg = order.slice().sort((a, b) => li(a) - li(b)).map((team) => ({ rank: 1, team, prob: Object.fromEntries(KEYS.map((k) => [k, (cnt[team][k] / N) * 100])) }));
       const split = reg.every((r) => (r.w || 0) + (r.l || 0) >= 18);
       const rows = split
         ? reg.map((r, i) => ({ ...r, rank: (i % 5) + 1, group: i < 5 ? '레전드 그룹' : '라이즈 그룹', remark: ['플레이오프 2R', '플레이오프 2R', '플레이오프 1R', '플레이오프 1R', '플레이-인', '플레이-인', '플레이-인', '플레이-인', '탈락', '탈락'][i] }))
@@ -3799,7 +3801,11 @@ const PredictionPage = () => {
     if (comp?.key === 'lcp' && activeYear === 2024) ov.ANCX = { tag: 'ANC', name: 'Antic Esports', logo: anticEsportsLogo };
     // 위 수기 규칙에 로고가 없는 팀은 Leaguepedia 로고 이력에서 그 해의 옛 로고를 찾아 적용(현재와 같은 로고면 그대로 둔다)
     for (const sh of Object.keys(nameByShort)) {
-      if (ov[sh]?.logo) continue;
+      // 수기 규칙에 이름이 없으면 Leaguepedia 개명 이력에서 그 시즌 당시 이름(예: 2012 Team WE, 2018 Kingzone DragonX)
+      const en = !ov[sh]?.name && eraTeamName(nameByShort[sh], activeYear, splitOf(activeSub));
+      if (en) ov[sh] = { ...(ov[sh] || {}), name: en, ...(ov[sh]?.logo ? {} : { logo: eraLogoByName(en, activeYear, { split: splitOf(activeSub) }) || undefined }) };
+      // 2016 이전은 수기 로고(대개 2020년대 기준 범위 지정)보다 Leaguepedia 그 시즌 로고가 더 정확 — 이력에 옛 로고가 있을 때만 덮어씀
+      if (ov[sh]?.logo && activeYear > 2016) continue;
       const lg = eraLogoByName(ov[sh]?.name || nameByShort[sh], activeYear, { split: splitOf(activeSub), latest: false });
       if (lg) ov[sh] = { ...(ov[sh] || {}), logo: lg };
     }

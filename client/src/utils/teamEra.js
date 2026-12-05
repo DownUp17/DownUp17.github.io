@@ -10,15 +10,16 @@ export const splitOf = (sub) => {
   return 3;
 };
 
+const LOWER = Object.fromEntries(Object.keys(data.logos || {}).map((k) => [k.toLowerCase(), k]));
 const url = (u) => u.replace(/^~/, data.prefix).replace(/\/revision\/(latest|\d+)$/, '/revision/$1/scale-to-width-down/64');
 
 // 그 시즌(연도·스플릿)에 쓰던 로고. latest=false면 현재 로고와 다를 때만 돌려준다(현재 로고는 사이트 자체 이미지 사용).
 export const eraLogoByName = (name, year, { split = 3, latest = true } = {}) => {
-  const vs = data.logos?.[name?.trim()];
+  const vs = data.logos?.[name?.trim()] || data.logos?.[LOWER[name?.trim().toLowerCase()]]; // 표기 대소문자 차이(Edward ↔ EDward) 허용
   if (!vs?.length || !year) return null;
   const key = `${year}.${split}`;
   const i = vs.findIndex(([s]) => s <= key); // vs는 최신순
-  if (i < 0) return latest ? url(vs[vs.length - 1][1]) : null; // 그 시즌보다 늦게 올라온 로고뿐이면 가장 오래된 것
+  if (i < 0) return latest || vs.length > 1 ? url(vs[vs.length - 1][1]) : null; // 그 시즌보다 늦게 올라온 로고뿐이면 가장 오래된 것(현재와 다를 때)
   if (!latest && i === 0) return null;
   return url(vs[i][1]);
 };
@@ -28,4 +29,15 @@ export const finalTeamName = (name) => {
   let n = name?.trim();
   for (let i = 0; i < 10 && data.renames?.[n]; i++) n = data.renames[n];
   return n;
+};
+
+// 그 시즌(연도·스플릿) 당시 팀 이름 — Leaguepedia TeamRenames를 거꾸로 따라감. eraNames: 현재 이름 → [[개명일, 이전 이름], …](최신순)
+const SPLIT_DATE = { 1: '-01-15', 2: '-05-15', 3: '-10-01' }; // 스플릿 시작 무렵
+export const eraTeamName = (name, year, split = 3) => {
+  const hs = data.eraNames?.[name?.trim()];
+  if (!hs || !year) return null;
+  const at = `${year}${SPLIT_DATE[split] || SPLIT_DATE[3]}`;
+  let out = null;
+  for (const [d, old] of hs) { if (d > at) out = old; else break; }
+  return out;
 };

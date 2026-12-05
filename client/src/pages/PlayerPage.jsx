@@ -9,6 +9,7 @@ import RoleIcon, { ROLE_KO } from '../components/RoleIcon';
 import rosters from '../data/lolRosters.json';
 import gprTeamsData from '../data/gprTeams.json';
 import playerStats from '../data/lolPlayerStats.json';
+import { stripTag } from '../utils/stripTag';
 import playerCareers from '../data/lolPlayerCareers.json';
 import extraPlayers from '../data/lolExtraPlayers.json';
 import { PLAYER_WORLDS_TEAM } from '../utils/championBg';
@@ -138,6 +139,9 @@ const mergeCareer = (list0) => {
   return out;
 };
 // 활동 시즌 표기: 2015-2019 / 1시즌이면 2020
+// 경력 표시 이름 — Leaguepedia는 현재 구단명 하나로 기록하므로 그 시즌 공식 명칭으로(승부예측 페이지 과거 연도 표기와 같은 기준)
+const ERA_CAREER_NAME = { 'JD Gaming': (y) => (y >= 2024 ? 'JDG Intel Esports' : 'JDG Intel Esports Club') };
+const careerName = (c) => ERA_CAREER_NAME[c.team]?.(c.nameTo ?? c.to) || c.team;
 const fmtYears = (c) => (c.from === c.to ? String(c.from) : `${c.from}-${c.to}`);
 const pct = (x) => (x == null ? '-' : `${Math.round(x * 100)}%`);
 
@@ -196,7 +200,8 @@ const PlayerPage = () => {
     );
   }
   // 로스터 밖 선수(2군 등)는 경기 데이터 이름에 팀 약칭이 붙어 있음("T1A Cloud") → 닉네임만
-  const p = found?.player || extra || { name: s.name.split(' ').pop(), role: s.role };
+  // 경기 데이터 이름은 팀 약칭이 붙어 있음("T1A Cloud", 띄어쓰기 없는 "OMGJuhan") → 닉네임만
+  const p = found?.player || extra || { name: stripTag(s.name), role: s.role };
   const team = found ? gprTeamMap[found.teamShort] : null;
   const teamLogo = team?.logo || found?.roster?.team?.image;
   const realName = [p.lastName, p.firstName].filter(Boolean).join(' ');
@@ -220,18 +225,21 @@ const PlayerPage = () => {
     const teams = rawCareer.filter((c) => c.from <= y && y <= c.to).map((c) => orgOf(c.team.replace(ACADEMY_RE, '')));
     const mine = rawCareer.length ? list.filter((e) => teams.includes(orgOf(e[0].replace(ACADEMY_RE, '')))) : [list.slice().sort((a, b) => b[2] - a[2])[0]];
     if (!mine.length) return null;
-    const v = Array(11).fill(0); const ch = {};
-    for (const e of mine) { e.slice(2, 13).forEach((x, i) => (v[i] += x)); for (const [c, n] of e[13]) ch[c] = (ch[c] || 0) + n; }
+    const v = Array(11).fill(0); const ch = {}; let vs = 0, vsMin = 0;
+    for (const e of mine) { e.slice(2, 13).forEach((x, i) => (v[i] += x)); for (const [c, n] of e[13]) ch[c] = (ch[c] || 0) + n; vs += e[14] || 0; vsMin += e[15] || 0; }
     const [g, , K, D, A, cs, go, min, dm, tdm, tk] = v;
     const r1 = (x) => Math.round(x * 10) / 10;
     return { games: g, k: r1(K / g), d: r1(D / g), a: r1(A / g), kda: Math.round(((K + A) / Math.max(D, 1)) * 100) / 100,
-      csm: min ? r1(cs / min) : '-', gpm: min && go / g > 8000 ? Math.round(go / min) : '-', // shortcut: 옛 경기는 골드 기록이 일부 빠져 있음(경기당 8천 미만이면 미표시), 정확히 하려면 골드 있는 경기 시간만 따로 수집 dmgShare: tdm ? dm / tdm : null, kp: tk ? (K + A) / tk : null,
+      // shortcut: 옛 경기는 골드 기록이 일부 빠져 있음(경기당 8천 미만이면 미표시), 정확히 하려면 골드 있는 경기 시간만 따로 수집
+      csm: min ? r1(cs / min) : '-', gpm: min && go / g > 8000 ? Math.round(go / min) : '-', dmgShare: tdm ? dm / tdm : null, kp: tk ? (K + A) / tk : null,
+      vspm: vsMin ? Math.round((vs / vsMin) * 100) / 100 : '-', // 시야점수/분 — 시야점수 기록이 있는 경기(대략 2017~)만
       champions: Object.entries(ch).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c, n]) => [c.replace(/^Wukong$/, 'MonkeyKing').replace(/ &.*$/, '').replace(/^Renata Glasc$/, 'Renata').replace(/[^A-Za-z]/g, ''), n]) };
   };
   const cur = String(playerStats.season);
   const years = [...(s ? [cur] : []), ...Object.keys(py?.years || {}).filter((y) => y !== cur && pastOf(+y)).sort((a, b) => b - a)];
   const sel = year && years.includes(year) ? year : years[0];
-  const st = sel === cur ? s : sel && pastOf(+sel);
+  // 올해 기록(lolesports)엔 시야점수가 없어 Leaguepedia 올해 기록에서 가져옴
+  const st = sel === cur ? s && { ...s, vspm: pastOf(+cur)?.vspm ?? '-' } : sel && pastOf(+sel);
   const bgKey = PLAYER_WORLDS_TEAM[String(p.name || '').split(' ').pop().toLowerCase()];
 
   return (
@@ -272,7 +280,7 @@ const PlayerPage = () => {
                   return (
                     <li key={i} className="flex items-center gap-1.5">
                       {lg ? <AutoContrastLogo src={lg} className="w-4 h-4 object-contain shrink-0" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} /> : <span className="w-4 h-4 shrink-0" />}
-                      <span>{c.team}({fmtYears(c)})</span>
+                      <span>{careerName(c)}({fmtYears(c)})</span>
                     </li>
                   );
                 })}
@@ -291,6 +299,7 @@ const PlayerPage = () => {
               <Stat label="KDA" value={st.kda} sub={`${st.k} / ${st.d} / ${st.a}`} cto={st.cto?.kda} />
               <Stat label="CS/분" value={st.csm} cto={st.cto?.csm} />
               <Stat label="골드/분" value={st.gpm} cto={st.cto?.gpm} />
+              <Stat label="시야점수/분" value={st.vspm ?? '-'} />
               <Stat label="DMG 비중" value={pct(st.dmgShare)} />
               <Stat label="킬 관여" value={pct(st.kp)} />
             </div>
