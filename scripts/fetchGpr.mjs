@@ -126,6 +126,7 @@ if (simLeagues.length) {
   if (bracketChangedLeagues.length) parts.push(`브래킷 변화 [${bracketChangedLeagues.join(', ')}]`);
   console.log(`— ${parts.join(' + ')} → 시뮬 재실행 [${simLeagues.join(', ')}] —`);
   execFileSync('node', [path.join(__dirname, 'simulateLol.mjs'), ...simLeagues], { stdio: 'inherit' });
+  execFileSync('node', [path.join(__dirname, 'simulateLol.mjs'), ...simLeagues], { stdio: 'inherit', env: { ...process.env, SIM_RATING: 'tpr' } }); // TPR 버전(lolSimTpr.json)
 } else {
   console.log('— GPR·브래킷 변화 없음 → 시뮬레이션 생략 —');
 }

@@ -12,7 +12,17 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(__dirname, '..', 'client', 'src', 'data');
 
 const gpr = JSON.parse(fs.readFileSync(path.join(dataDir, 'gprTeams.json'), 'utf8'));
-const sim = JSON.parse(fs.readFileSync(path.join(dataDir, 'lolSim.json'), 'utf8'));
+// 2026-12-04~ 시뮬 레이팅은 TPR(lolTpr.json) 우선, TPR 없는 팀만 GPR (사용자 지정)
+const tprOf = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(dataDir, 'lolTpr.json'), 'utf8')).teams.map((t) => [t.short, t.tpr]));
+for (const t of gpr.teams) if (tprOf[t.short] != null) t.score = tprOf[t.short];
+// SIM_RATING=tpr → TPR(lolTpr.json) 레이팅으로 돌려 lolSimTpr.json에 기록 (TPR 없는 팀은 GPR). 기본은 GPR → lolSim.json
+const USE_TPR = process.env.SIM_RATING === 'tpr';
+const SIM_FILE = USE_TPR && fs.existsSync(path.join(dataDir, 'lolSimTpr.json')) ? 'lolSimTpr.json' : 'lolSim.json';
+if (USE_TPR) {
+  const tprOf = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(dataDir, 'lolTpr.json'), 'utf8')).teams.map((t) => [t.short, t.tpr]));
+  for (const t of gpr.teams) if (tprOf[t.short] != null) t.score = tprOf[t.short];
+}
+const sim = JSON.parse(fs.readFileSync(path.join(dataDir, SIM_FILE), 'utf8'));
 const standingsData = JSON.parse(fs.readFileSync(path.join(dataDir, 'lolStandings.json'), 'utf8'));
 
 const ITER = 100000;
@@ -1297,5 +1307,5 @@ sim.bracketSigs = computeBracketSigs(standingsData.standings);
 delete sim.msiBracketSig; // 이전 형식(단일 문자열) 제거
 
 sim.updatedAt = new Date().toISOString(); // 시간까지 포함(페이지에서 KST로 표시)
-fs.writeFileSync(path.join(dataDir, 'lolSim.json'), JSON.stringify(sim, null, 2) + '\n');
+fs.writeFileSync(path.join(dataDir, USE_TPR ? 'lolSimTpr.json' : 'lolSim.json'), JSON.stringify(sim, null, 2) + '\n');
 console.log('lolSim.json 갱신 완료');

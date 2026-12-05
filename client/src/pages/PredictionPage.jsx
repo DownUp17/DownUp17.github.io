@@ -15,6 +15,7 @@ import React, { useMemo, useEffect, useLayoutEffect, useRef, useState } from 're
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { Target, Trophy, ExternalLink, Crown, Hourglass, ChevronDown } from 'lucide-react';
 import sim from '../data/lolSim.json';
+import simTpr from '../data/lolSimTpr.json'; // 같은 시뮬을 TPR 레이팅으로 돌린 결과 (?rank=tpr)
 import gpr from '../data/lolGpr.json';
 import gprTeams from '../data/gprTeams.json';
 import officialStandings from '../data/lolStandings.json';
@@ -174,8 +175,8 @@ import savingOceLogo from '../assets/saving-oce.webp';
 import agalEwcLogo from '../assets/agal-ewc.webp';
 import mibrLosEwcLogo from '../assets/mibr-los-ewc.webp';
 import frkLogo from '../assets/frk.webp';
-import StoveLeagueView from '../components/StoveLeagueView';
 import TprTable from '../components/TprTable';
+import tprData from '../data/lolTpr.json';
 import { eraLogoByName, splitOf } from '../utils/teamEra';
 // 2026 LCS 승강전 2부 팀(API에서 사라질 수 있어 로컬 저장)
 import lcspMuLogo from '../assets/lcsp-mu.png';
@@ -344,7 +345,7 @@ const matchPrediction = (a, b) => {
   if (!a?.short || !b?.short) return null;
   const played = a.score != null || b.score != null || a.win || a.elim || a.msi || b.win || b.elim || b.msi;
   if (played) return null;
-  const ra = gprScoreByShort[a.short], rb = gprScoreByShort[b.short];
+  const ra = a.rating ?? gprScoreByShort[a.short], rb = b.rating ?? gprScoreByShort[b.short]; // rating 있으면(2027 TPR 예측) 그 값 우선
   if (ra == null || rb == null) return null;
   const pA = Math.round(bracketBo5Prob(bracketGameProb(ra, rb)) * 100);
   return { pA, pB: 100 - pA };
@@ -2924,7 +2925,7 @@ const PastSplitView = ({ comp, data, stage, onTeamClick, teamOverride: teamOverr
         <section>
           <div className="flex items-baseline gap-2 flex-wrap mb-4">
             <h3 className="text-sm font-black text-[#E8C77E] uppercase tracking-wider">{bracketForStage.label || bracketForStage.name}</h3>
-            <span className="text-xs text-white/40">{data.upcoming ? "팀·일정 미발표" : "실제 경기 결과"}</span>
+            <span className="text-xs text-white/40">{data.predicted ? "TPR 예측 · 일정 미발표" : data.upcoming ? "팀·일정 미발표" : "실제 경기 결과"}</span>
           </div>
           {/swiss|스위스/i.test(bracketForStage.slug || bracketForStage.name) ? (
             <SwissBracket swiss={bracketForStage.bracket} onTeamClick={onTeamClick} teamOverride={teamOverride} />
@@ -3199,7 +3200,7 @@ const LPL27_CUP = {
 const lpl27League = (season, relegation) => ({
   name: `${season} · 권역을 남북으로 묶은 2개 조(베이징·상하이 / 쑤저우·시안) 풀리그 → 등봉조·풍기조·기사조 순위결정전 → 더블 엘리 플레이오프`, upcoming: true,
   regLabel: '정규시즌', parallelGroups: true,
-  rows: ['베이징·상하이 조', '쑤저우·시안 조'].flatMap((g) => [[1, '등봉조'], [2, '등봉조'], [3, '풍기조'], [4, '풍기조'], [5, '기사조'], [6, '기사조'], ['7~', ''], ['최하위', relegation ? '열반조(잔류전)' : '']].map(([rank, remark]) => ({ rank, team: 'TBD', remark, group: g }))),
+  rows: ['베이징·상하이 조', '쑤저우·시안 조'].flatMap((g) => [[1, '등봉조'], [2, '등봉조'], [3, '풍기조'], [4, '풍기조'], [5, '기사조'], [6, '기사조'], ['7~', ''], ...(relegation ? [['최하위', '잔류전']] : [])].map(([rank, remark]) => ({ rank, team: 'TBD', remark, group: g }))),
   brackets: [
     { label: '순위결정전', bracket: { totalRows: 6, rounds: [{ title: '등봉조 1·2위 승자조 2R · 3·4위 1R | 풍기조 1·2위 승자조 1R · 3·4위 패자조 | 기사조 1·2위 패자조 · 3·4위 탈락', matches: [m27('등봉조', '정규 1·2위', '정규 1·2위', 0), m27('풍기조', '정규 3·4위', '정규 3·4위', 2), m27('기사조', '정규 5·6위', '정규 5·6위', 4)] }], connectors: [] } },
     { label: '승자조', bracket: { totalRows: 4, rounds: [
@@ -3215,12 +3216,61 @@ const lpl27League = (season, relegation) => ({
       { title: '패자조 결승', matches: [m27('M13', 'M11 패자', 'M12 승자', 1)] },
       { title: '최종 결승', matches: [m27('결승', 'M11 승자', 'M13 승자', 1)] },
     ], connectors: [[0, 0, 'mid', 1, 0, 'b'], [0, 1, 'mid', 1, 1, 'b'], [1, 0, 'mid', 2, 0, 'b'], [1, 1, 'mid', 2, 1, 'b'], [2, 0, 'mid', 3, 0, 'a'], [2, 1, 'mid', 3, 0, 'b'], [3, 0, 'mid', 4, 0, 'b'], [4, 0, 'mid', 5, 0, 'b']] } },
-    ...(relegation ? [{ label: '열반조 (잔류전)', bracket: { totalRows: 2, rounds: [{ title: `4팀 · 1·2위 ${season === '스프링' ? '서머' : '다음 시즌'} 잔류 · 3·4위 참가 자격 상실`, matches: [m27('열반조', '두 조 최하위', '도시영웅쟁패전 도전자 2팀', 0)] }], connectors: [] } }] : []),
   ],
 });
-(PAST_STANDINGS['2027'] ??= {}).lpl ??= { 리그컵: LPL27_CUP, 스프링: lpl27League('스프링', true), 서머: lpl27League('서머', true) };
+(PAST_STANDINGS['2027'] ??= {}).lpl ??= { 리그컵: LPL27_CUP, 스프링: lpl27League('스프링', true),
+  // 스프링과 서머 사이 열반조(잔류전) — 4팀, 1·2위 서머 정규시즌 잔류 · 3·4위 서머 참가 자격 상실
+  잔류전: { name: '열반조 · 스프링 두 조 최하위 2팀 + 도시영웅쟁패전 도전자 2팀 → 1·2위 서머 잔류 · 3·4위 서머 참가 자격 상실', upcoming: true,
+    brackets: [{ label: '열반조', bracket: { totalRows: 4, rounds: [{ title: '4팀 · 세부 방식 미발표', matches: [m27('열반조', '베이징·상하이 조 최하위', '도시영웅쟁패전 도전자 1', 0), m27('열반조', '쑤저우·시안 조 최하위', '도시영웅쟁패전 도전자 2', 2)] }], connectors: [] } }] },
+  서머: lpl27League('서머', false) };
+// 2027 LCK — 2026과 같은 방식, 정규시즌만 2025처럼 5R(1·2R → MSI로 가는 길 → 그룹 분할 3~5R). 대진 틀은 2026 실제 대진(lolStandings) 재사용.
+//   팀은 TPR 예측: 정규 순위 = TPR 순, 각 경기 승자 = TPR 높은 팀. 대진 칸 이름('UB R1 승자' 등)을 경기 제목 앞부분과 맞춰 순서대로 채움.
+// shortcut: LCK CUP 조 편성(드래프트)은 예측하지 않고 TBD, 조 편성 발표 후 rows에 넣을 것
+const TPR27 = Object.fromEntries(tprData.teams.filter((t) => t.league === 'LCK').map((t) => [t.short, t.tpr]));
+const LCK27_ORDER = Object.keys(TPR27).sort((a, b) => TPR27[b] - TPR27[a]);
+const predictBracket27 = (br, seedTeam) => {
+  const q = {}; // '경기 제목 승자/패자' → 결과 팀 대기열
+  const take = (seed) => {
+    const m = /^(.*) (승자|패자)$/.exec(seed || '');
+    const k = m && Object.keys(q).find((t) => t.startsWith(m[1] === '결승 진출전' ? 'Lower Finals' : m[1]) && q[t][m[2]]?.length);
+    return k ? q[k][m[2]].shift() : seedTeam(seed);
+  };
+  const slot = (seed, short) => (short ? { seed, short, rating: TPR27[short] } : { seed, label: 'TBD' });
+  return { ...br, rounds: br.rounds.map((r) => ({ ...r, matches: r.matches.map((m) => {
+    const a = take(m.a.seed), b = take(m.b.seed);
+    if (a && b) { const [w, l] = TPR27[a] >= TPR27[b] ? [a, b] : [b, a]; const e = (q[m.title] ??= { 승자: [], 패자: [] }); e.승자.push(w); e.패자.push(l); }
+    return { title: m.title, startRow: m.startRow, a: slot(m.a.seed, a), b: slot(m.b.seed, b) };
+  }) })) };
+};
+const lck26 = officialStandings.standings.lck;
+const LCK27 = {
+  'LCK CUP': {
+    name: 'LCK CUP 2027 · 10팀 · 2개조 그룹 스테이지 → 플레이-인 → 플레이오프', upcoming: true, parallelGroups: true, regLabel: '그룹 스테이지',
+    rows: ['바론 그룹', '장로 그룹'].flatMap((group) => [1, 2, 3, 4, 5].map((rank) => ({ rank, team: 'TBD', group }))),
+    brackets: [{ label: '플레이-인', bracket: predictBracket27(lck26['LCK CUP'].playin, () => null) }, { label: '플레이오프', bracket: predictBracket27(lck26['LCK CUP'].playoffs, () => null) }],
+  },
+  'Road to MSI': {
+    name: '2027 스플릿 2 · 정규시즌 1·2R(Bo3) → 상위 6팀 MSI로 가는 길(Bo5) · TPR 예측', upcoming: true, predicted: true, regLabel: '정규시즌 1·2R',
+    rows: LCK27_ORDER.map((team, i) => ({ rank: i + 1, team, remark: i < 6 ? 'MSI로 가는 길' : '' })),
+    brackets: [{ label: 'MSI로 가는 길', bracket: predictBracket27(lck26['Road to MSI'].bracket, (s) => LCK27_ORDER[+(/^(\d+)위$/.exec(s)?.[1]) - 1]) }],
+  },
+  LCK: {
+    name: '2027 스플릿 3 · 1·2R 순위로 레전드·라이즈 그룹 분할 → 정규시즌 3~5R(Bo3) → 플레이-인 → 플레이오프(Bo5) · TPR 예측', upcoming: true, predicted: true, regLabel: '정규시즌 3~5R',
+    rows: LCK27_ORDER.map((team, i) => ({ rank: (i % 5) + 1, team, group: i < 5 ? '레전드 그룹' : '라이즈 그룹', remark: ['플레이오프 2R', '플레이오프 2R', '플레이오프 1R', '플레이오프 1R', '플레이-인', '플레이-인', '플레이-인', '플레이-인', '탈락', '탈락'][i] })),
+    brackets: (() => {
+      const seed = (s) => { const m = /^(레전드|라이즈) (\d)위$/.exec(s || ''); return m ? LCK27_ORDER[(m[1] === '라이즈' ? 5 : 0) + +m[2] - 1] : null; };
+      const pin = predictBracket27(lck26.LCK.playin, seed);
+      const pinWin = pin.rounds.at(-1).matches[0]; const pins = [pin.rounds[0].matches[0], pinWin].map((m) => [m.a.short, m.b.short]);
+      // 플레이-인 진출 2팀 = 1라운드 승자·파이널 라운드 승자
+      const piq = [pins[0], pins[1]].map(([a, b]) => (a && b ? (TPR27[a] >= TPR27[b] ? a : b) : null));
+      return [{ label: '플레이-인', bracket: pin }, { label: '플레이오프', bracket: predictBracket27(lck26.LCK.playoffs, (s) => (s === '플레이-인 진출' ? piq.shift() : seed(s))) }];
+    })(),
+  },
+};
+(PAST_STANDINGS['2027'] ??= {}).lck ??= LCK27;
 const PAST_SUBTABS = pastEditionsData.subtabs || {};
-(PAST_SUBTABS['2027'] ??= {}).lpl ??= ['리그컵', '스프링', '서머'];
+(PAST_SUBTABS['2027'] ??= {}).lpl ??= ['리그컵', '스프링', '잔류전', '서머'];
+PAST_SUBTABS['2027'].lck ??= ['LCK CUP', 'LCK', 'Road to MSI']; // 2025 표기 순서와 같게
 // 과거 연도의 리그 서브탭 목록(없으면 단일 대회).
 // 대회 선택형(예: 2024 LCP=PCS/VCS)은 이벤트별 서브탭 목록({ev:[...]}) → 선택된 이벤트 기준.
 const pastSubTabs = (key, year, ev) => {
@@ -3298,14 +3348,15 @@ const REGION_RANK = Object.fromEntries(REGIONS_BY_SCORE.map((r, i) => [r.key.toL
 const sortLeagues = (cs) => { const lg = cs.filter((c) => c.key in REGION_RANK).sort((x, y) => REGION_RANK[x.key] - REGION_RANK[y.key]); let i = 0; return cs.map((c) => (c.key in REGION_RANK ? lg[i++] : c)); };
 
 const PredictionPage = () => {
-  const comps = useMemo(() => sortLeagues(sim.competitions), []);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rankTpr = searchParams.get('rank') === 'tpr'; // GPR 순위 탭·리그 탭 공용 GPR ⇄ TPR 전환
+  const comps = useMemo(() => sortLeagues((rankTpr ? simTpr : sim).competitions), [rankTpr]);
   const tabs = [GPR_TAB, ...comps];
   const validKeys = useMemo(() => [GPR_TAB.key, ...comps.map((c) => c.key)], [comps]);
 
   // 탭 = URL 경로(/lol/prediction/:tab), 세부 대회 = 쿼리(?sub=) → 새로고침해도 유지
   const { tab } = useParams();
   const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
   const [selectedTeam, setSelectedTeam] = useState(null);
   const [selectedRaw, setSelectedRaw] = useState(null);
   const handleTeamClick = (rawShort) => {
@@ -3328,7 +3379,7 @@ const PredictionPage = () => {
   const setActiveKey = (key) => navigate(`/lol/prediction/${key}`);
 
   const isGpr = activeKey === 'gpr';
-  const isTpr = isGpr && searchParams.get('rank') === 'tpr';
+  const isTpr = isGpr && rankTpr;
   const comp = useMemo(() => comps.find((c) => c.key === activeKey), [comps, activeKey]);
   // 대회 연도(에디션) 선택 — 서브탭/데이터 해석보다 먼저 필요. `?year=` 로 유지(현재 연도는 생략)
   const years = comp ? editionYears(comp.key) : [CURRENT_YEAR];
@@ -3355,8 +3406,7 @@ const PredictionPage = () => {
   const setActiveEvent = (e) => setSearchParams((p) => { const n = new URLSearchParams(p); n.set('event', e); return n; }, { replace: true });
 
   // 서브탭 — 연도별. 현재 연도는 SUBTABS, 과거 연도는 생성된 목록(없으면 단일 대회).
-  const isStove = !!(comp?.key === 'lck' && activeYear === 2027);
-  const subTabs = comp ? (isCurrentYear ? SUBTABS[comp.key] : isStove ? ['스토브리그'] : pastSubTabs(comp.key, activeYear, activeEvent)) : null;
+  const subTabs = comp ? (isCurrentYear ? SUBTABS[comp.key] : pastSubTabs(comp.key, activeYear, activeEvent)) : null;
   const subParam = searchParams.get('sub');
   const defaultSub = comp && subTabs ? (isCurrentYear ? (SUBTAB_DEFAULT[comp.key] || subTabs[0]) : subTabs[0]) : null;
   const activeSub = subTabs ? (subParam && subTabs.includes(subParam) ? subParam : defaultSub) : null;
@@ -3798,7 +3848,7 @@ const PredictionPage = () => {
   // LIVE 세트 스코어가 대진표 데이터에 반영되면 다시 그리기 위한 카운터
   const [, setLiveTick] = useState(0);
   // 과거 연도는 이미 종료된 대회이므로 상태 배지를 '종료'로 표기
-  const stDisplay = isStove || activeYear > CURRENT_YEAR ? statusMeta.upcoming : !isCurrentYear ? statusMeta.finished : st;
+  const stDisplay = activeYear > CURRENT_YEAR ? statusMeta.upcoming : !isCurrentYear ? statusMeta.finished : st;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-4 md:p-6 text-white">
@@ -3928,9 +3978,17 @@ const PredictionPage = () => {
                     <YearDropdown years={subEvents} value={activeEvent} onChange={setActiveEvent} ariaLabel="세부 대회 선택" />
                   )}
                 </div>
-                <span className="px-3 py-1 rounded-lg text-xs font-black" style={{ color: stDisplay.color, backgroundColor: stDisplay.bg }}>
-                  {stDisplay.label}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="px-3 py-1 rounded-lg text-xs font-black" style={{ color: stDisplay.color, backgroundColor: stDisplay.bg }}>
+                    {stDisplay.label}
+                  </span>
+                  {/* 시뮬 레이팅 GPR ↔ TPR 전환 — GPR 순위 탭과 같은 ?rank=tpr */}
+                  <button onClick={() => setSearchParams((p) => { const q = new URLSearchParams(p); if (rankTpr) q.delete('rank'); else q.set('rank', 'tpr'); return q; }, { replace: true })}
+                    title={`시뮬레이션 레이팅을 ${rankTpr ? 'GPR' : 'TPR'}로 전환`}
+                    className="px-3 py-1 rounded-lg bg-[#C8963E] text-[#1e2328] text-xs font-black hover:opacity-85">
+                    {rankTpr ? 'TPR' : 'GPR'} ⇄
+                  </button>
+                </div>
               </div>
 
               {/* 세부 대회(서브탭) 선택 — 현재·과거 연도 모두 */}
@@ -3973,9 +4031,7 @@ const PredictionPage = () => {
                 </div>
               )}
 
-              {isStove ? (
-                <StoveLeagueView logoOf={(s) => logoByShort[s]} onTeamClick={handleTeamClick} onPlayerClick={(id) => navigate(`/lol/prediction/player/${id}`)} />
-              ) : !isCurrentYear ? (
+              {!isCurrentYear ? (
                 pastFull ? (
                   <PastSplitView comp={comp} data={pastData} stage={activeStage} onTeamClick={handleTeamClick} teamOverride={pastTeamOverride} />
                 ) : (
@@ -4039,7 +4095,7 @@ const PredictionPage = () => {
             rel="noopener noreferrer"
             className="text-white/40 text-xs hover:text-[#E8C77E] inline-flex items-center gap-1"
           >
-            레이팅 출처: lolesports.com Global Power Rankings <ExternalLink size={11} /> · 갱신 {fmtUpdated(sim.updatedAt)}
+            레이팅 출처: {rankTpr ? 'TotalDU TPR (TPR 없는 팀은 GPR) · ' : ''}lolesports.com Global Power Rankings <ExternalLink size={11} /> · 갱신 {fmtUpdated((rankTpr ? simTpr : sim).updatedAt)}
           </a>
           <p className="text-white/30 text-[11px] mt-2">
             TotalDU은 라이엇 게임즈의 "지식재산 이용 정책"에 따라 라이엇 게임즈 소유의 자산을 이용하여 제작되었습니다. 라이엇 게임즈는 이 프로젝트를 지지하거나 후원하지 않습니다.
