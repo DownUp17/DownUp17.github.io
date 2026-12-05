@@ -7,6 +7,7 @@ import { Search } from 'lucide-react';
 import rosters from '../data/lolRosters.json';
 import gprTeams from '../data/gprTeams.json';
 import extraPlayers from '../data/lolExtraPlayers.json';
+import stove2027 from '../data/lckStove2027.json';
 import stats from '../data/lolChampStats.json';
 import { TeamLogo } from '../components/GprTable';
 import RoleIcon from '../components/RoleIcon';
@@ -17,6 +18,8 @@ export const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9가-�
 const PLAYER_INFO = {}; // 이름 → { id, role, image }
 for (const r of Object.values(rosters.rosters)) for (const p of r.players) PLAYER_INFO[norm(p.name)] ??= p;
 for (const [id, p] of Object.entries(extraPlayers.players)) PLAYER_INFO[norm(p.name)] ??= { ...p, id };
+// 2027 계약 선수(esports ID 없음, 예: Deft) — 임시 선수 페이지 /player/n-이름 (PlayerPage CONTRACT_INFO와 같은 규칙)
+for (const tm of stove2027.teams || []) for (const v of Object.values(tm.players || {})) for (const p of [].concat(v)) if (p?.basis === '계약' && p.name) PLAYER_INFO[norm(p.name)] ??= { name: p.name.trim(), id: `n-${p.name.trim().toLowerCase()}` };
 const TEAM_BY_NAME = Object.fromEntries(gprTeams.teams.map((t) => [norm(t.name), t]));
 // Leaguepedia 챔피언 이름 → CommunityDragon 키
 export const CD_KEY = { nunuwillump: 'nunu', wukong: 'monkeyking', renataglasc: 'renata' };
@@ -41,7 +44,13 @@ export default function LibraryPage() {
   const [year, setYear] = useState(YEARS[0]);
   const data = stats.years[year];
   const k = norm(q);
-  const players = useMemo(() => (k ? Object.entries(data.players).filter(([n]) => norm(n).includes(k)).sort((a, b) => b[1].n - a[1].n) : []), [k, data]);
+  // 최신 시즌은 경기 기록이 없는 로스터·계약 선수(예: Carim)도 검색되게 0경기로 포함
+  const players = useMemo(() => {
+    if (!k) return [];
+    const have = new Set(Object.keys(data.players).map((n) => norm(n.replace(/\s*\(.*\)$/, ''))));
+    const extra = year === YEARS[0] ? Object.values(PLAYER_INFO).filter((p) => !have.has(norm(p.name))).map((p) => [p.name.trim(), { n: 0, w: 0, c: [], t: '' }]) : [];
+    return [...Object.entries(data.players), ...extra].filter(([n]) => norm(n).includes(k)).sort((a, b) => b[1].n - a[1].n);
+  }, [k, data, year]);
   const teams = useMemo(() => (k ? Object.entries(data.teams).filter(([n]) => norm(n).includes(k) || norm(TEAM_BY_NAME[norm(n)]?.short) === k).sort((a, b) => b[1][0] - a[1][0]) : []), [k, data]);
   // 밴만 되고 픽되지 않은 챔피언도 목록에 포함
   const champs = useMemo(() => [...Object.entries(data.champs), ...Object.keys(data.bans || {}).filter((c) => !data.champs[c]).map((c) => [c, { n: 0, w: 0, r: {} }]),
@@ -98,7 +107,7 @@ export default function LibraryPage() {
                       {info?.role && <RoleIcon role={info.role} size={14} className="opacity-60" />}
                       <span className="text-xs text-white/40 truncate">{p.t}</span>
                       <span className="ml-auto flex items-center gap-1">{p.c.slice(0, 3).map(([c]) => <ChampImg key={c} c={c} size={20} />)}</span>
-                      <span className="text-xs text-white/50 font-mono w-28 text-right shrink-0">{p.n}경기 · {pct(p.w, p.n)}</span>
+                      <span className="text-xs text-white/50 font-mono w-28 text-right shrink-0">{p.n ? `${p.n}경기 · ${pct(p.w, p.n)}` : '기록 없음'}</span>
                     </Row>
                   );
                 })}

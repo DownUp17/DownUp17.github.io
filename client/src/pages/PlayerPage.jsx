@@ -1,6 +1,7 @@
 // client/src/pages/PlayerPage.jsx
 // 선수 상세 — 로스터(lolRosters.json)와 시즌 기록(lolPlayerStats.json)을 esports 선수 ID로 연결해 표시.
 import React, { useEffect, useState } from 'react';
+import { kespaOnly } from '../utils/kespaOnly';
 import { YearDropdown } from './PredictionPage';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
@@ -207,6 +208,10 @@ const PlayerPage = () => {
   if (stay27 && career.length) career[career.length - 1] = { ...career[career.length - 1], to: 2027 };
   // 다른 팀과 2027 계약이 확정됐으면 그 팀(2027)을 이적 목록 맨 위에 둔다
   const next27 = t27 && !stay27 && (found || extra || s) ? { team: gprTeamMap[t27]?.name || t27, from: 2027, to: 2027 } : null;
+  // 1군 로스터(lolesports)에 있어도 1군 출전이 KeSPA CUP뿐이면(예: Haetae — KeSPA CUP만 T1, 나머지 T1A) 1군 선수로 치지 않고 경력상 마지막 팀을 소속으로 표시, 후보 표시 없음
+  const rawCareer0 = playerCareers.players?.[playerId] || [];
+  const acadNow = !!(found && !next27 && kespaOnly(playerId));
+  const acadC = acadNow && rawCareer0[rawCareer0.length - 1]; // 2군 이름 그대로(1군과 합쳐지기 전)
   // 연도별 기록: 올해는 lolesports(CtO 포함), 지난 시즌은 Leaguepedia. 동명이인은 그 해 경력 팀(같은 구단)으로 구분
   const rawCareer = playerCareers.players?.[playerId] || [];
   const pastOf = (y) => {
@@ -252,12 +257,12 @@ const PlayerPage = () => {
               {extra && !next27 && <span className="text-[11px] font-bold text-white/40">{extra.note}</span>}
               {(found || next27) && (
                 <button onClick={() => navigate(`/lol/prediction/team/${next27 ? t27 : found.teamShort}`)} className="inline-flex items-center gap-1.5 font-bold text-white/80 hover:text-white">
-                  <AutoContrastLogo src={next27 ? gprTeamMap[t27]?.logo : teamLogo} className="w-5 h-5 object-contain" />
-                  {next27 ? next27.team : (team?.name || found.teamShort)}
-                  {next27 ? <span className="font-normal text-white/45">(2027)</span> : career.length > 0 && <span className="font-normal text-white/45">({fmtYears(career[career.length - 1])})</span>}
+                  <AutoContrastLogo src={next27 ? gprTeamMap[t27]?.logo : acadNow ? logoOfTeam(acadC.team, acadC.to) : teamLogo} className="w-5 h-5 object-contain" />
+                  {next27 ? next27.team : acadNow ? acadC.team : (team?.name || found.teamShort)}
+                  {next27 ? <span className="font-normal text-white/45">(2027)</span> : acadNow ? <span className="font-normal text-white/45">({fmtYears(acadC)})</span> : career.length > 0 && <span className="font-normal text-white/45">({fmtYears(career[career.length - 1])})</span>}
                 </button>
               )}
-              {p.starter === false && !next27 && <span className="text-[11px] font-bold text-white/40 border border-white/15 rounded px-1">후보</span>}
+              {p.starter === false && !next27 && !acadNow && <span className="text-[11px] font-bold text-white/40 border border-white/15 rounded px-1">후보</span>}
             </div>
             {/* 역대 팀 — 팀 이름(입단 시즌 - 마지막 활동 시즌), 1시즌이면 팀 이름(시즌). 출처 Leaguepedia */}
             {(career.length > 1 || next27 || extra) && (

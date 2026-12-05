@@ -1,5 +1,6 @@
 // client/src/components/TeamPanel.jsx
 import React, { useEffect } from 'react';
+import { kespaOnly } from '../utils/kespaOnly';
 import RoleIcon from './RoleIcon';
 import { X, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -30,7 +31,7 @@ const TeamPanel = ({ teamShort, onClose, onNavigate }) => {
   if (!team) return null;
 
   const c27 = contracted2027(teamShort);
-  const list = c27 || roster?.players || [];
+  const list = c27 || (roster?.players || []).filter((x) => !kespaOnly(x.id));
   const playersByRole = {};
   for (const p of list) {
     if (!playersByRole[p.role]) playersByRole[p.role] = [];
@@ -80,7 +81,6 @@ const TeamPanel = ({ teamShort, onClose, onNavigate }) => {
         <div className="flex-1 overflow-y-auto p-4">
           {list.length > 0 ? (
             <div className="flex flex-col gap-4">
-              {c27 && <p className="text-[11px] font-black text-white/40 text-center">2027 계약 확정 로스터</p>}
               {ROLE_ORDER.map(role => {
                 const players = playersByRole[role];
                 if (!players?.length) return null;
@@ -121,7 +121,7 @@ const TeamPanel = ({ teamShort, onClose, onNavigate }) => {
               })}
             </div>
           ) : (
-            <p className="text-white/30 text-sm text-center py-12">{c27 ? '2027 계약 확정 선수 없음' : '선수 정보 없음'}</p>
+            <p className="text-white/30 text-sm text-center py-12">선수 정보 없음</p>
           )}
         </div>
 

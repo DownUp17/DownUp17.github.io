@@ -1,5 +1,6 @@
 // client/src/components/TeamModal.jsx
 import React, { useEffect } from 'react';
+import { kespaOnly } from '../utils/kespaOnly';
 import RoleIcon from './RoleIcon';
 import { X } from 'lucide-react';
 import rosters from '../data/lolRosters.json';
@@ -58,7 +59,7 @@ const TeamModal = ({ teamShort, onClose }) => {
 
   const playersByRole = {};
   if (roster?.players) {
-    for (const p of roster.players) {
+    for (const p of roster.players.filter((x) => !kespaOnly(x.id))) {
       if (!playersByRole[p.role]) playersByRole[p.role] = [];
       playersByRole[p.role].push(p);
     }

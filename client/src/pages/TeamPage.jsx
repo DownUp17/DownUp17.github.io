@@ -1,5 +1,6 @@
 // client/src/pages/TeamPage.jsx
 import React, { useEffect, useState } from 'react';
+import { kespaOnly } from '../utils/kespaOnly';
 import RoleIcon from '../components/RoleIcon';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
@@ -69,7 +70,7 @@ const TeamPage = () => {
 
   // 포지션별 열 — 한 포지션에 여러 명이면 주전 먼저, 후보까지 모두.
   const c27 = contracted2027(teamShort);
-  const columns = ROLE_ORDER.map((role) => (c27 || roster?.players || [])
+  const columns = ROLE_ORDER.map((role) => (c27 || (roster?.players || []).filter((x) => !kespaOnly(x.id)))
     .filter((p) => p.role === role).sort((x, y) => (x.starter === false) - (y.starter === false)));
   const starters = columns.flat();
   // 우승 경력 — API에 없어 수기 관리(lolTitles.json). 팀 약칭 → [{ name, detail }].
