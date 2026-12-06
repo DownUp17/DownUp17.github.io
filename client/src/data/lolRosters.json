@@ -158,21 +158,21 @@
           "starter": true
         },
         {
-          "id": "108205131230834705",
-          "name": "Carim",
-          "firstName": "Jaeseung",
-          "lastName": "Oh",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/default-headshot.png",
-          "starter": false
-        },
-        {
           "id": "115643633228772231",
           "name": "Painter",
           "firstName": "Eunhu",
           "lastName": "Kim",
           "role": "jungle",
           "image": "https://static.lolesports.com/players/1769084021546_image6-2026-01-22T131032.591.png",
+          "starter": false
+        },
+        {
+          "id": "108205131230834705",
+          "name": "Carim",
+          "firstName": "Jaeseung",
+          "lastName": "Oh",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
           "starter": false
         },
         {
@@ -932,21 +932,21 @@
           "starter": true
         },
         {
-          "id": "108284732073917232",
-          "name": "Tempester",
-          "firstName": "Yeongwoong",
-          "lastName": "Oh",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1769089985671_image6-2026-01-22T145216.586.png",
-          "starter": false
-        },
-        {
           "id": "111521549237485643",
           "name": "Pungyeon",
           "firstName": "Lee",
           "lastName": "Jonghyuk",
           "role": "mid",
           "image": "https://static.lolesports.com/players/1769232251135_Pungyeon.png",
+          "starter": false
+        },
+        {
+          "id": "108284732073917232",
+          "name": "Tempester",
+          "firstName": "Yeongwoong",
+          "lastName": "Oh",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1769089985671_image6-2026-01-22T145216.586.png",
           "starter": false
         },
         {
