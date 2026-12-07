@@ -5,40 +5,22 @@
       "id": "100205573495116443",
       "players": [
         {
-          "id": "99566404532924465",
-          "name": "Kiin",
-          "firstName": "Kiin",
-          "lastName": "Kim",
+          "id": "111658292064356964",
+          "name": "Siwoo",
+          "firstName": "Jeon",
+          "lastName": "Siwoo",
           "role": "top",
-          "image": "https://static.lolesports.com/players/1778842963805_LCK_GEN_Kiin_F.PNG",
+          "image": "https://static.lolesports.com/players/1778842731846_LCK_DK_Siwoo_F.PNG",
           "starter": true
         },
         {
-          "id": "115740909072304963",
-          "name": "Ripple",
-          "firstName": "Jongmin",
-          "lastName": "Byeon",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1769087975904_image6-2026-01-22T141912.328.png",
-          "starter": false
-        },
-        {
-          "id": "100725844994345151",
-          "name": "Canyon",
-          "firstName": "Gunbu",
-          "lastName": "Kim",
+          "id": "111658291900451423",
+          "name": "Sharvel",
+          "firstName": "Kim",
+          "lastName": "Danwoo",
           "role": "jungle",
-          "image": "https://static.lolesports.com/players/1778842984822_LCK_GEN_Canyon_F.PNG",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
           "starter": true
-        },
-        {
-          "id": "108366460978884097",
-          "name": "Courage",
-          "firstName": "Hyunmin",
-          "lastName": "Jeon",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769088040791_image6-2026-01-22T142015.564.png",
-          "starter": false
         },
         {
           "id": "99871276342168416",
@@ -50,15 +32,6 @@
           "starter": true
         },
         {
-          "id": "113560610683314243",
-          "name": "Kemish",
-          "firstName": "Sihun",
-          "lastName": "Kim",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1769088100524_image6-2026-01-22T142115.940.png",
-          "starter": false
-        },
-        {
           "id": "98767975906852059",
           "name": "Ruler",
           "firstName": "Jaehyeok",
@@ -68,40 +41,13 @@
           "starter": true
         },
         {
-          "id": "115740899235923933",
-          "name": "MUDAI",
-          "firstName": "SUNGYU",
-          "lastName": "LEE",
-          "role": "bottom",
-          "image": "https://static.lolesports.com/players/1769088228177_image6-2026-01-22T142317.010.png",
-          "starter": false
-        },
-        {
-          "id": "107454956790371682",
-          "name": "Duro",
-          "firstName": "Mingyu",
-          "lastName": "Ju",
+          "id": "111658337799244461",
+          "name": "Cloud ",
+          "firstName": "Moon",
+          "lastName": "Hyunho",
           "role": "support",
-          "image": "https://static.lolesports.com/players/1778842969792_LCK_GEN_Duro_F.PNG",
+          "image": "https://static.lolesports.com/players/1769083077918_image6144.png",
           "starter": true
-        },
-        {
-          "id": "113740943728096233",
-          "name": "SIRIUSS",
-          "firstName": "Kun",
-          "lastName": "Ko",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769087912320_image6-2026-01-22T141807.421.png",
-          "starter": false
-        },
-        {
-          "id": "115740899326939236",
-          "name": "Lumos",
-          "firstName": "JAEMIN",
-          "lastName": "KIM",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769088159344_image6-2026-01-22T142218.990.png",
-          "starter": false
         }
       ],
       "team": {
@@ -122,15 +68,6 @@
       "id": "98767991853197861",
       "players": [
         {
-          "id": "102186485482484390",
-          "name": "Doran",
-          "firstName": "Hyeonjun",
-          "lastName": "Choi",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1769087520664_LCK_T1_Doran_F.PNG",
-          "starter": true
-        },
-        {
           "id": "115643633313408264",
           "name": "Guardian",
           "firstName": "Taehyo",
@@ -140,12 +77,12 @@
           "starter": false
         },
         {
-          "id": "113560604011392262",
-          "name": "Haetae",
-          "firstName": "Suhyeon",
-          "lastName": "Sim",
+          "id": "105320680474347057",
+          "name": "Zeus",
+          "firstName": "Wooje",
+          "lastName": "Choi",
           "role": "top",
-          "image": "https://static.lolesports.com/players/1769083792191_image6-2026-01-22T130909.603.png",
+          "image": "https://static.lolesports.com/players/1769089435131_LCK_HLE_Zeus_F.PNG",
           "starter": false
         },
         {
@@ -167,15 +104,6 @@
           "starter": false
         },
         {
-          "id": "108205131230834705",
-          "name": "Carim",
-          "firstName": "Jaeseung",
-          "lastName": "Oh",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/default-headshot.png",
-          "starter": false
-        },
-        {
           "id": "98767991747728851",
           "name": "Faker",
           "firstName": "Sanghyeok",
@@ -183,15 +111,6 @@
           "role": "mid",
           "image": "https://static.lolesports.com/players/1769087499078_LCK_T1_Faker_F.PNG",
           "starter": true
-        },
-        {
-          "id": "109523134874809981",
-          "name": "Guti",
-          "firstName": "Moon",
-          "lastName": "Jeonghwan",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1769083583495_image6-2026-01-22T130511.010.png",
-          "starter": false
         },
         {
           "id": "117723962879409394",
@@ -230,28 +149,10 @@
           "starter": true
         },
         {
-          "id": "108205155000821521",
-          "name": "Cypher",
-          "firstName": "Yoojun",
-          "lastName": "Kim",
-          "role": "bottom",
-          "image": "https://static.lolesports.com/players/1769083165855_image6-2026-01-22T125855.379.png",
-          "starter": false
-        },
-        {
           "id": "116884197729505782",
           "name": "Eclipse",
           "firstName": "Minjun",
           "lastName": "Kim",
-          "role": "bottom",
-          "image": "https://static.lolesports.com/players/default-headshot.png",
-          "starter": false
-        },
-        {
-          "id": "111658292000001586",
-          "name": "Jinbeom",
-          "firstName": "Jinbeom",
-          "lastName": "Cheon",
           "role": "bottom",
           "image": "https://static.lolesports.com/players/default-headshot.png",
           "starter": false
@@ -264,15 +165,6 @@
           "role": "support",
           "image": "https://static.lolesports.com/players/1769087515444_LCK_T1_Keria_F.PNG",
           "starter": true
-        },
-        {
-          "id": "111658337799244461",
-          "name": "Cloud ",
-          "firstName": "Moon",
-          "lastName": "Hyunho",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769083077918_image6144.png",
-          "starter": false
         }
       ],
       "team": {
@@ -293,12 +185,12 @@
       "id": "100205573496804586",
       "players": [
         {
-          "id": "105320680474347057",
-          "name": "Zeus",
-          "firstName": "Wooje",
-          "lastName": "Choi",
+          "id": "99566404532924465",
+          "name": "Kiin",
+          "firstName": "Kiin",
+          "lastName": "Kim",
           "role": "top",
-          "image": "https://static.lolesports.com/players/1769089435131_LCK_HLE_Zeus_F.PNG",
+          "image": "https://static.lolesports.com/players/1778842963805_LCK_GEN_Kiin_F.PNG",
           "starter": true
         },
         {
@@ -311,12 +203,12 @@
           "starter": false
         },
         {
-          "id": "101671284628761661",
-          "name": "Kanavi",
-          "firstName": "Jinhhyeok ",
-          "lastName": "Seo",
+          "id": "100725844994345151",
+          "name": "Canyon",
+          "firstName": "Gunbu",
+          "lastName": "Kim",
           "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769089425886_LCK_HLE_Kanavi_F.PNG",
+          "image": "https://static.lolesports.com/players/1778842984822_LCK_GEN_Canyon_F.PNG",
           "starter": true
         },
         {
@@ -329,40 +221,22 @@
           "starter": false
         },
         {
+          "id": "115887485373399750",
+          "name": "Heru",
+          "firstName": "MINSEONG",
+          "lastName": "KIM",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1768348275758_heru.png",
+          "starter": true
+        },
+        {
           "id": "103478281361900912",
           "name": "Zeka",
           "firstName": "Geon-Woo",
           "lastName": "Kim",
           "role": "mid",
           "image": "https://static.lolesports.com/players/1769089430303_LCK_HLE_Zeka_F.PNG",
-          "starter": true
-        },
-        {
-          "id": "115740899104327635",
-          "name": "Cracker",
-          "firstName": "Jeongwook",
-          "lastName": "Lee",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1769086419226_image6-2026-01-22T135315.938.png",
           "starter": false
-        },
-        {
-          "id": "115740899171305432",
-          "name": "Valiant",
-          "firstName": "Ganghyeon",
-          "lastName": "Han",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1769086142550_image6-2026-01-22T134839.572.png",
-          "starter": false
-        },
-        {
-          "id": "103495716775975785",
-          "name": "Gumayusi",
-          "firstName": "Minhyung",
-          "lastName": "Lee",
-          "role": "bottom",
-          "image": "https://static.lolesports.com/players/1769089421483_LCK_HLE_Gumayusi_F.PNG",
-          "starter": true
         },
         {
           "id": "113740949736514801",
@@ -371,24 +245,42 @@
           "lastName": "Pyeon",
           "role": "bottom",
           "image": "https://static.lolesports.com/players/1769086215440_image6-2026-01-22T134944.828.png",
-          "starter": false
-        },
-        {
-          "id": "105501709748188393",
-          "name": "Delight",
-          "firstName": "Hwanjung",
-          "lastName": "Yu",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769089417110_LCK_HLE_Delight_F.PNG",
           "starter": true
         },
         {
-          "id": "113740952132760566",
-          "name": "Bluffing",
-          "firstName": "Gyuyong",
+          "id": "103495716775975785",
+          "name": "Gumayusi",
+          "firstName": "Minhyung",
+          "lastName": "Lee",
+          "role": "bottom",
+          "image": "https://static.lolesports.com/players/1769089421483_LCK_HLE_Gumayusi_F.PNG",
+          "starter": false
+        },
+        {
+          "id": "108284721867904137",
+          "name": "Career",
+          "firstName": "HyungSuk",
+          "lastName": "Oh",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1778842708132_LCK_DK_Career_F.PNG",
+          "starter": true
+        },
+        {
+          "id": "107492119089043087",
+          "name": "Way",
+          "firstName": "Han",
+          "lastName": "Kil",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1784888696000_Way-01.png",
+          "starter": false
+        },
+        {
+          "id": "117745419047278151",
+          "name": "Hailstone",
+          "firstName": "Jaewoo",
           "lastName": "Park",
           "role": "support",
-          "image": "https://static.lolesports.com/players/1769086484481_image6-2026-01-22T135420.093.png",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
           "starter": false
         }
       ],
@@ -410,48 +302,30 @@
       "id": "99566404579461230",
       "players": [
         {
-          "id": "107492121209956865",
-          "name": "PerfecT",
-          "firstName": "Seungmin",
-          "lastName": "Lee",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1769088904650_LCK_KT_PerfecT_F.png",
-          "starter": true
-        },
-        {
           "id": "113740958697763850",
           "name": "Sero",
           "firstName": "Hyochan",
           "lastName": "Ahn",
           "role": "top",
           "image": "https://static.lolesports.com/players/1769085767741_image6-2026-01-22T134220.704.png",
-          "starter": false
-        },
-        {
-          "id": "98767975940969117",
-          "name": "Cuzz",
-          "firstName": "Uchan",
-          "lastName": "Mun",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769088880566_LCK_KT_Cuzz_F.PNG",
           "starter": true
         },
         {
-          "id": "105501846040405864",
-          "name": "Sylvie",
-          "firstName": "Seungbok",
+          "id": "107492121209956865",
+          "name": "PerfecT",
+          "firstName": "Seungmin",
           "lastName": "Lee",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769085457796_image6-2026-01-22T133710.328.png",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/1769088904650_LCK_KT_PerfecT_F.png",
           "starter": false
         },
         {
-          "id": "98767975949926165",
-          "name": "Bdd",
-          "firstName": " Bo seong",
-          "lastName": "Gwak",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1769088894551_LCK_KT_Bdd_F.PNG",
+          "id": "107492130895812257",
+          "name": "Raptor",
+          "firstName": "Eojin",
+          "lastName": "Jeon",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/1769091440054_LCK_BFX_Raptor_F.PNG",
           "starter": true
         },
         {
@@ -461,16 +335,16 @@
           "lastName": "Jeong",
           "role": "mid",
           "image": "https://static.lolesports.com/players/1769085699169_image6-2026-01-22T134118.726.png",
-          "starter": false
+          "starter": true
         },
         {
-          "id": "108205131402932252",
-          "name": "Jiwoo",
-          "firstName": "Jiwoo",
-          "lastName": "Jung",
-          "role": "bottom",
-          "image": "https://static.lolesports.com/players/1778842819812_LCK_DRX_Jiwoo_F.PNG",
-          "starter": true
+          "id": "98767975949926165",
+          "name": "Bdd",
+          "firstName": " Bo seong",
+          "lastName": "Gwak",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1769088894551_LCK_KT_Bdd_F.PNG",
+          "starter": false
         },
         {
           "id": "115609835794891478",
@@ -479,34 +353,25 @@
           "lastName": "Park",
           "role": "bottom",
           "image": "https://static.lolesports.com/players/1769085625159_image6-2026-01-22T133959.277.png",
-          "starter": false
-        },
-        {
-          "id": "99566404535234175",
-          "name": "Effort",
-          "firstName": "Sangho",
-          "lastName": "Lee",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769085556949_image6-2026-01-22T133848.159.png",
           "starter": true
         },
         {
-          "id": "99566404556524630",
-          "name": "Ghost",
-          "firstName": "Yongjun",
-          "lastName": "Jang",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769088899654_LCK_KT_Ghost_F.PNG",
+          "id": "105501797931408936",
+          "name": "Taeyoon",
+          "firstName": "Taeyun",
+          "lastName": "Kim",
+          "role": "bottom",
+          "image": "https://static.lolesports.com/players/1778842617008_LCK_BFX_Taeyoon_F.PNG",
           "starter": false
         },
         {
-          "id": "108284723448093299",
-          "name": "Pollu",
-          "firstName": "DongGyu",
-          "lastName": "Oh",
+          "id": "101388913291808185",
+          "name": "Kelin",
+          "firstName": "Hyeonggyu",
+          "lastName": "Kim",
           "role": "support",
-          "image": "https://static.lolesports.com/players/1769088909540_LCK_KT_Pollu_F.png",
-          "starter": false
+          "image": "https://static.lolesports.com/players/1769091436066_LCK_BFX_Kellin_F.PNG",
+          "starter": true
         }
       ],
       "team": {
@@ -527,49 +392,22 @@
       "id": "100725845018863243",
       "players": [
         {
-          "id": "111658292064356964",
-          "name": "Siwoo",
-          "firstName": "Jeon",
-          "lastName": "Siwoo",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1778842731846_LCK_DK_Siwoo_F.PNG",
-          "starter": true
-        },
-        {
-          "id": "114697949393287385",
-          "name": "Nevid",
-          "firstName": "Minwoo",
-          "lastName": "Park",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1769089783078_image6-2026-01-22T144919.671.png",
-          "starter": false
-        },
-        {
-          "id": "113543956179181753",
-          "name": "Jaehyuk",
-          "firstName": "Jaehyuk",
-          "lastName": "Kwon",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1769089631457_image6-2026-01-22T144643.456.png",
-          "starter": false
-        },
-        {
-          "id": "106267599829820917",
-          "name": "Lucid",
-          "firstName": "Yonghyeok",
+          "id": "102186485482484390",
+          "name": "Doran",
+          "firstName": "Hyeonjun",
           "lastName": "Choi",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1778842716183_LCK_DK_Lucid_F.PNG",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/1769087520664_LCK_T1_Doran_F.PNG",
           "starter": true
         },
         {
-          "id": "116907472040667554",
-          "name": "Solid",
-          "firstName": "Hyunseo",
-          "lastName": "Nam",
+          "id": "101671284628761661",
+          "name": "Kanavi",
+          "firstName": "Jinhhyeok ",
+          "lastName": "Seo",
           "role": "jungle",
-          "image": "https://static.lolesports.com/players/default-headshot.png",
-          "starter": false
+          "image": "https://static.lolesports.com/players/1769089425886_LCK_HLE_Kanavi_F.PNG",
+          "starter": true
         },
         {
           "id": "100725844988653773",
@@ -581,15 +419,6 @@
           "starter": true
         },
         {
-          "id": "112822770322732675",
-          "name": "Garden",
-          "firstName": "Jeongwon",
-          "lastName": "Seol",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1769089555344_image6-2026-01-22T144534.879.png",
-          "starter": false
-        },
-        {
           "id": "108205129774185945",
           "name": "Smash",
           "firstName": "Gunmjae",
@@ -599,31 +428,13 @@
           "starter": true
         },
         {
-          "id": "105501707243664614",
-          "name": "Wayne",
-          "firstName": "Seohyeon",
-          "lastName": "Hwang",
-          "role": "bottom",
-          "image": "https://static.lolesports.com/players/1769089494861_image6-2026-01-22T144431.139.png",
-          "starter": false
-        },
-        {
-          "id": "108284721867904137",
-          "name": "Career",
-          "firstName": "HyungSuk",
-          "lastName": "Oh",
+          "id": "105501709748188393",
+          "name": "Delight",
+          "firstName": "Hwanjung",
+          "lastName": "Yu",
           "role": "support",
-          "image": "https://static.lolesports.com/players/1778842708132_LCK_DK_Career_F.PNG",
+          "image": "https://static.lolesports.com/players/1769089417110_LCK_HLE_Delight_F.PNG",
           "starter": true
-        },
-        {
-          "id": "107492028745476512",
-          "name": "Loopy",
-          "firstName": "Donghyeon",
-          "lastName": "Kim",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769089723144_image6-2026-01-22T144756.107.png",
-          "starter": false
         }
       ],
       "team": {
@@ -644,30 +455,30 @@
       "id": "100725845022060229",
       "players": [
         {
-          "id": "105501790021137688",
-          "name": "Clear",
-          "firstName": "Hyunmin",
-          "lastName": "Song",
+          "id": "105501816646382923",
+          "name": "Thanatos",
+          "firstName": "Seung-gyu",
+          "lastName": "Park",
           "role": "top",
-          "image": "https://static.lolesports.com/players/1769091426725_LCK_BFX_Clear_F.png",
+          "image": "https://static.lolesports.com/players/1769149468221_AME_LCS26S1_C9_THANATOS.png",
           "starter": true
         },
         {
-          "id": "110660139298018837",
-          "name": "Kangin",
-          "firstName": "Kangin",
-          "lastName": "Choi",
+          "id": "108205130029559792",
+          "name": "Lancer",
+          "firstName": "Jeongheum",
+          "lastName": "Han",
           "role": "top",
-          "image": "https://static.lolesports.com/players/1769090667320_image6-2026-01-22T150401.262.png",
+          "image": "https://static.lolesports.com/players/1769088987064_image6-2026-01-22T143604.524.png",
           "starter": false
         },
         {
-          "id": "107492130895812257",
-          "name": "Raptor",
-          "firstName": "Eojin",
-          "lastName": "Jeon",
+          "id": "108205131858552538",
+          "name": "Vincenzo",
+          "firstName": "Seungmin",
+          "lastName": "Ha",
           "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769091440054_LCK_BFX_Raptor_F.PNG",
+          "image": "https://static.lolesports.com/players/1778842840049_LCK_DRX_Vincenzo_F.PNG",
           "starter": true
         },
         {
@@ -680,13 +491,13 @@
           "starter": false
         },
         {
-          "id": "112489761307532435",
-          "name": "Zephyr",
-          "firstName": "Hyeoksu",
-          "lastName": "Hwang",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769090492602_image6-2026-01-22T150110.156.png",
-          "starter": false
+          "id": "109625890321208220",
+          "name": "Ivory ",
+          "firstName": "Jung",
+          "lastName": "Yechan",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1718371245465_CL_BRO_Ivory_784.png",
+          "starter": true
         },
         {
           "id": "105501715923396261",
@@ -695,61 +506,43 @@
           "lastName": "Lee",
           "role": "mid",
           "image": "https://static.lolesports.com/players/1769091444387_LCK_BFX_VicLa_F.PNG",
-          "starter": true
-        },
-        {
-          "id": "109675673940491206",
-          "name": "Daystar",
-          "firstName": "Ji-Myeong",
-          "lastName": "Yoo",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1769091448891_LCK_BFX_Daystar_F.PNG",
           "starter": false
         },
         {
-          "id": "116884207599398316",
-          "name": "MG",
-          "firstName": "Jihoon",
-          "lastName": "Lee",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/default-headshot.png",
-          "starter": false
-        },
-        {
-          "id": "105501797931408936",
-          "name": "Taeyoon",
-          "firstName": "Taeyun",
-          "lastName": "Kim",
+          "id": "105501717406803640",
+          "name": "Noah",
+          "firstName": "Hyuntaek",
+          "lastName": "O",
           "role": "bottom",
-          "image": "https://static.lolesports.com/players/1778842617008_LCK_BFX_Taeyoon_F.PNG",
+          "image": "https://static.lolesports.com/players/1774652391494_noah.png",
           "starter": true
         },
         {
-          "id": "111521895921812004",
-          "name": "Slayer",
-          "firstName": "Kim",
-          "lastName": "Jinyoung",
+          "id": "107492114500277895",
+          "name": "Paduck",
+          "firstName": "Seokhyeon",
+          "lastName": "Park",
           "role": "bottom",
-          "image": "https://static.lolesports.com/players/1769090556098_image6-2026-01-22T150207.367.png",
+          "image": "https://static.lolesports.com/players/1784889274929_Paduck-01.png",
           "starter": false
         },
         {
-          "id": "101388913291808185",
-          "name": "Kellin",
-          "firstName": "Hyeonggyu",
-          "lastName": "Kim",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769091436066_LCK_BFX_Kellin_F.PNG",
-          "starter": true
-        },
-        {
-          "id": "112518918607721192",
-          "name": "Luon",
-          "firstName": "Hyunho",
+          "id": "112489761243259201",
+          "name": "Berr",
+          "firstName": "Junmin",
           "lastName": "Lee",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769090720455_image6-2026-01-22T150458.891.png",
+          "role": "bottom",
+          "image": "https://static.lolesports.com/players/1718370756248_CL_DRX_BeRr_784.png",
           "starter": false
+        },
+        {
+          "id": "111521915459246530",
+          "name": "Quantum ",
+          "firstName": "Son",
+          "lastName": "Junghwan",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1769088918397_image6-2026-01-22T143449.651.png",
+          "starter": true
         }
       ],
       "team": {
@@ -770,57 +563,12 @@
       "id": "99566404585387054",
       "players": [
         {
-          "id": "108205130568869560",
-          "name": "Frog",
-          "firstName": "Minhoi",
-          "lastName": "Lee",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1769088684062_image6-2026-01-22T143101.541.png",
-          "starter": true
-        },
-        {
-          "id": "102186438403674539",
-          "name": "Rich",
-          "firstName": "Jaewon",
-          "lastName": "Lee",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1778842826162_LCK_DRX_Rich_F.PNG",
-          "starter": false
-        },
-        {
-          "id": "106267386230851795",
-          "name": "Willer",
-          "firstName": "Junghyeun",
-          "lastName": "Kim",
+          "id": "106267599829820917",
+          "name": "Lucid",
+          "firstName": "Yonghyeok",
+          "lastName": "Choi",
           "role": "jungle",
-          "image": "https://static.lolesports.com/players/1778842847968_LCK_DRX_Willer_F.PNG",
-          "starter": true
-        },
-        {
-          "id": "108205131858552538",
-          "name": "Vincenzo",
-          "firstName": "Seungmin",
-          "lastName": "Ha",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1778842840049_LCK_DRX_Vincenzo_F.PNG",
-          "starter": false
-        },
-        {
-          "id": "107492072900515430",
-          "name": "Winner",
-          "firstName": "JOOSUNG",
-          "lastName": "Woo",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769088522766_image6-2026-01-22T142810.865.png",
-          "starter": false
-        },
-        {
-          "id": "99566404534366144",
-          "name": "Ucal",
-          "firstName": "Woohyun",
-          "lastName": "Son",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1778842833744_LCK_DRX_Ucal_F.PNG",
+          "image": "https://static.lolesports.com/players/1778842716183_LCK_DK_Lucid_F.PNG",
           "starter": true
         },
         {
@@ -830,16 +578,16 @@
           "lastName": "Choi",
           "role": "mid",
           "image": "https://static.lolesports.com/players/1769088738370_image6-2026-01-22T143158.433.png",
-          "starter": false
+          "starter": true
         },
         {
-          "id": "99566404541006806",
-          "name": "Aiming",
-          "firstName": "Haram",
-          "lastName": "Kim",
-          "role": "bottom",
-          "image": "https://static.lolesports.com/players/1769088886678_LCK_KT_Aiming_F.PNG",
-          "starter": true
+          "id": "98767975951139628",
+          "name": "Scout",
+          "firstName": "Yechan",
+          "lastName": "Lee",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1769088313446_LCK_NS_Scout_F.png",
+          "starter": false
         },
         {
           "id": "113560602730848023",
@@ -848,24 +596,15 @@
           "lastName": "Tran",
           "role": "bottom",
           "image": "https://static.lolesports.com/players/1769088600339_image6-2026-01-22T142919.845.png",
-          "starter": false
-        },
-        {
-          "id": "105548653898118261",
-          "name": "Andil",
-          "firstName": "Gwan-bin",
-          "lastName": "Mun",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769090483396_LCK_DRX_Andil_F.PNG",
           "starter": true
         },
         {
-          "id": "108205129853202408",
-          "name": "Minous",
-          "firstName": "Minwoo",
-          "lastName": "Kang",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769088440171_image6-2026-01-22T142652.779.png",
+          "id": "99871276340698623",
+          "name": "Viper",
+          "firstName": "Dohyeon",
+          "lastName": "Park",
+          "role": "bottom",
+          "image": "https://static.lolesports.com/players/1768349250531_viper.png",
           "starter": false
         }
       ],
@@ -896,12 +635,12 @@
           "starter": true
         },
         {
-          "id": "108205131563823136",
-          "name": "DDahyuk",
-          "firstName": "Minhyuk",
-          "lastName": "Ahn",
+          "id": "117745259181056098",
+          "name": "nonnein",
+          "firstName": "Byungwoo",
+          "lastName": "Kim",
           "role": "top",
-          "image": "https://static.lolesports.com/players/1769090323253_image6-2026-01-22T145701.864.png",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
           "starter": false
         },
         {
@@ -914,12 +653,12 @@
           "starter": true
         },
         {
-          "id": "114861710240389269",
-          "name": "Dinai",
-          "firstName": "ChihYun",
-          "lastName": "Hwang",
+          "id": "117745259256291431",
+          "name": "IDEA",
+          "firstName": "Haneul",
+          "lastName": "Jeong",
           "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769090179597_image6-2026-01-22T145555.391.png",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
           "starter": false
         },
         {
@@ -932,21 +671,21 @@
           "starter": true
         },
         {
-          "id": "111521549237485643",
-          "name": "Pungyeon",
-          "firstName": "Lee",
-          "lastName": "Jonghyuk",
+          "id": "107492116585043595",
+          "name": "SeTab",
+          "firstName": "Kyeongjin",
+          "lastName": "Song",
           "role": "mid",
-          "image": "https://static.lolesports.com/players/1769232251135_Pungyeon.png",
+          "image": "https://static.lolesports.com/players/1769084751769_image6-2026-01-22T132525.809.png",
           "starter": false
         },
         {
-          "id": "108284732073917232",
-          "name": "Tempester",
-          "firstName": "Yeongwoong",
-          "lastName": "Oh",
+          "id": "112822770322732675",
+          "name": "Garden",
+          "firstName": "Jeongwon",
+          "lastName": "Seol",
           "role": "mid",
-          "image": "https://static.lolesports.com/players/1769089985671_image6-2026-01-22T145216.586.png",
+          "image": "https://static.lolesports.com/players/1769089555344_image6-2026-01-22T144534.879.png",
           "starter": false
         },
         {
@@ -1004,31 +743,22 @@
       "id": "102747101565183056",
       "players": [
         {
-          "id": "100428088879195423",
-          "name": "Kingen",
-          "firstName": "Sunghoon ",
-          "lastName": "Hwang",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1769088303035_LCK_NS_Kingen_F.PNG",
-          "starter": true
-        },
-        {
           "id": "111521549323573788",
           "name": "Janus",
           "firstName": "Um",
           "lastName": "Yejun",
           "role": "top",
           "image": "https://static.lolesports.com/players/1769084399354_image6-2026-01-22T131901.879.png",
-          "starter": false
+          "starter": true
         },
         {
-          "id": "108366332471078988",
-          "name": "Sponge",
-          "firstName": "Youngjun",
-          "lastName": "Bae",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769088325879_LCK_NS_Sponge_F.PNG",
-          "starter": true
+          "id": "100428088879195423",
+          "name": "Kingen",
+          "firstName": "Sunghoon ",
+          "lastName": "Hwang",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/1769088303035_LCK_NS_Kingen_F.PNG",
+          "starter": false
         },
         {
           "id": "114973639474141631",
@@ -1037,16 +767,16 @@
           "lastName": "Kim",
           "role": "jungle",
           "image": "https://static.lolesports.com/players/1769084566201_image6-2026-01-22T132214.656.png",
-          "starter": false
+          "starter": true
         },
         {
-          "id": "98767975951139628",
-          "name": "Scout",
-          "firstName": "Yechan",
-          "lastName": "Lee",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1769088313446_LCK_NS_Scout_F.png",
-          "starter": true
+          "id": "103495716563691380",
+          "name": "Pyosik",
+          "firstName": "Changhyeon",
+          "lastName": "Hong",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/1769090766931_LCK_DNS_Pyosik_F.png",
+          "starter": false
         },
         {
           "id": "108205131295210982",
@@ -1055,25 +785,16 @@
           "lastName": "Syun",
           "role": "mid",
           "image": "https://static.lolesports.com/players/1769088332489_LCK_NS_Calix_F.png",
-          "starter": false
-        },
-        {
-          "id": "107492116585043595",
-          "name": "SeTab",
-          "firstName": "Kyeongjin",
-          "lastName": "Song",
-          "role": "mid",
-          "image": "https://static.lolesports.com/players/1769084751769_image6-2026-01-22T132525.809.png",
-          "starter": false
-        },
-        {
-          "id": "109523135356383683",
-          "name": "Diable",
-          "firstName": "Nam",
-          "lastName": "Daegeun",
-          "role": "bottom",
-          "image": "https://static.lolesports.com/players/1778842694156_LCK_NS_Diable_F.PNG",
           "starter": true
+        },
+        {
+          "id": "113560610683314243",
+          "name": "Kemish",
+          "firstName": "Sihun",
+          "lastName": "Kim",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1769088100524_image6-2026-01-22T142115.940.png",
+          "starter": false
         },
         {
           "id": "112636754844846666",
@@ -1082,24 +803,33 @@
           "lastName": "Hyun",
           "role": "bottom",
           "image": "https://static.lolesports.com/players/1769084487004_image6-2026-01-22T132101.252.png",
-          "starter": false
-        },
-        {
-          "id": "99871276332909841",
-          "name": "Lehends",
-          "firstName": "Siu",
-          "lastName": "Son",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769088308486_LCK_NS_Lehends_F.PNG",
           "starter": true
         },
         {
-          "id": "105388980252039870",
-          "name": "Pleata",
-          "firstName": "Minwoo",
-          "lastName": "Son",
+          "id": "99566404532361623",
+          "name": "Deft",
+          "firstName": "Hyeokgyu",
+          "lastName": "Kim",
+          "role": "bottom",
+          "image": "https://static.lolesports.com/players/1718362955163_KT_Deft_784.png",
+          "starter": false
+        },
+        {
+          "id": "105548653898118261",
+          "name": "Andil",
+          "firstName": "Gwan-bin",
+          "lastName": "Mun",
           "role": "support",
-          "image": "https://static.lolesports.com/players/1769084677995_image6-2026-01-22T132347.123.png",
+          "image": "https://static.lolesports.com/players/1769090483396_LCK_DRX_Andil_F.PNG",
+          "starter": true
+        },
+        {
+          "id": "108284723448093299",
+          "name": "Pollu",
+          "firstName": "DongGyu",
+          "lastName": "Oh",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1769088909540_LCK_KT_Pollu_F.png",
           "starter": false
         }
       ],
@@ -1121,58 +851,58 @@
       "id": "99566404581868574",
       "players": [
         {
+          "id": "117745950450905939",
+          "name": "Junu",
+          "firstName": "Junwoo",
+          "lastName": "Choi",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": true
+        },
+        {
           "id": "104266795407626462",
           "name": "DuDu",
           "firstName": "Dongju",
           "lastName": "Lee",
           "role": "top",
           "image": "https://static.lolesports.com/players/1769090757762_LCK_DNS_DuDu_F.PNG",
-          "starter": true
-        },
-        {
-          "id": "108205130029559792",
-          "name": "Lancer",
-          "firstName": "Jeongheum",
-          "lastName": "Han",
-          "role": "top",
-          "image": "https://static.lolesports.com/players/1769088987064_image6-2026-01-22T143604.524.png",
           "starter": false
         },
         {
-          "id": "111658291900451423",
-          "name": "Sharvel",
-          "firstName": "Kim",
-          "lastName": "Danwoo",
+          "id": "98767975940969117",
+          "name": "Cuzz",
+          "firstName": "Uchan",
+          "lastName": "Mun",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/1769088880566_LCK_KT_Cuzz_F.PNG",
+          "starter": true
+        },
+        {
+          "id": "108205131230834705",
+          "name": "Carim",
+          "firstName": "Jaeseung",
+          "lastName": "Oh",
           "role": "jungle",
           "image": "https://static.lolesports.com/players/default-headshot.png",
-          "starter": true
-        },
-        {
-          "id": "109619813466553788",
-          "name": "DDoiV",
-          "firstName": "Moonyoung",
-          "lastName": "Bang",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769089231683_image6-2026-01-22T143929.578.png",
           "starter": false
         },
         {
-          "id": "103495716563691380",
-          "name": "Pyosik",
-          "firstName": "Changhyeon",
-          "lastName": "Hong",
-          "role": "jungle",
-          "image": "https://static.lolesports.com/players/1769090766931_LCK_DNS_Pyosik_F.png",
-          "starter": false
-        },
-        {
-          "id": "104284310661848687",
-          "name": "Clozer",
-          "firstName": "Juhyeon",
-          "lastName": "Lee",
+          "id": "99566404534366144",
+          "name": "Ucal",
+          "firstName": "Woohyun",
+          "lastName": "Son",
           "role": "mid",
-          "image": "https://static.lolesports.com/players/1769090740623_LCK_DNS_Clozer_F.PNG",
+          "image": "https://static.lolesports.com/players/1778842833744_LCK_DRX_Ucal_F.PNG",
           "starter": true
+        },
+        {
+          "id": "117745950522743310",
+          "name": "Soft",
+          "firstName": "Chan",
+          "lastName": "Heo",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": false
         },
         {
           "id": "107151368646534014",
@@ -1184,57 +914,39 @@
           "starter": false
         },
         {
+          "id": "111658292000001586",
+          "name": "Jinbeom",
+          "firstName": "Jinbeom",
+          "lastName": "Cheon",
+          "role": "bottom",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": true
+        },
+        {
           "id": "102483272156027229",
           "name": "deokdam",
           "firstName": "Daegil",
           "lastName": "Seo",
           "role": "bottom",
           "image": "https://static.lolesports.com/players/1769090748726_LCK_DNS_deokdam_F.PNG",
+          "starter": false
+        },
+        {
+          "id": "113740952132760566",
+          "name": "Bluffing",
+          "firstName": "Gyuyong",
+          "lastName": "Park",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1769086484481_image6-2026-01-22T135420.093.png",
           "starter": true
         },
         {
-          "id": "108205132580169451",
-          "name": "Enosh",
-          "firstName": "Kyujun",
-          "lastName": "Kwak",
-          "role": "bottom",
-          "image": "https://static.lolesports.com/players/1769089101112_image6-2026-01-22T143756.610.png",
-          "starter": false
-        },
-        {
-          "id": "103478281372021286",
-          "name": "Revenge",
-          "firstName": "Yoon",
-          "lastName": "Jeong-bin",
-          "role": "bottom",
-          "image": "https://static.lolesports.com/players/default-headshot.png",
-          "starter": false
-        },
-        {
-          "id": "106267619732229182",
-          "name": "Peter",
-          "firstName": "Yoon su",
-          "lastName": "Jeong",
+          "id": "112518918607721192",
+          "name": "Luon",
+          "firstName": "Hyunho",
+          "lastName": "Lee",
           "role": "support",
-          "image": "https://static.lolesports.com/players/1769090762247_LCK_DNS_Peter_F.PNG",
-          "starter": true
-        },
-        {
-          "id": "100205573444701958",
-          "name": "Life",
-          "firstName": "Jeongmin",
-          "lastName": "Kim",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769090753765_LCK_DNS_Life_F.PNG",
-          "starter": false
-        },
-        {
-          "id": "111521915459246530",
-          "name": "Quantum ",
-          "firstName": "Son",
-          "lastName": "Junghwan",
-          "role": "support",
-          "image": "https://static.lolesports.com/players/1769088918397_image6-2026-01-22T143449.651.png",
+          "image": "https://static.lolesports.com/players/1769090720455_image6-2026-01-22T150458.891.png",
           "starter": false
         }
       ],
@@ -4124,16 +3836,16 @@
         }
       ],
       "team": {
-        "name": "Vivo Keyd Stars",
-        "code": "VKS",
+        "name": "Keyd Stars",
+        "code": "KEYD",
         "slug": "vivo-keyd",
         "status": "active",
         "homeLeague": {
           "name": "CBLOL",
           "region": "브라질"
         },
-        "image": "https://static.lolesports.com/teams/1670542079678_vks.png",
-        "alternativeImage": "https://static.lolesports.com/teams/1670541584344_vks.png",
+        "image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png",
+        "alternativeImage": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png",
         "backgroundImage": ""
       }
     },
