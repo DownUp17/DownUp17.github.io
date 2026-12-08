@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T02:25:11.526Z",
+  "generatedAt": "2026-12-08T08:14:21.785Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
@@ -43,7 +43,9 @@
           "teamGames": 196,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1611,
+      "eloGames": 0
     },
     {
       "short": "HLE",
@@ -104,7 +106,9 @@
           "teamGames": 153,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1544,
+      "eloGames": 0
     },
     {
       "short": "GEN",
@@ -165,7 +169,9 @@
           "teamGames": 0,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1525,
+      "eloGames": 0
     },
     {
       "short": "T1",
@@ -226,7 +232,9 @@
           "teamGames": 163,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1518,
+      "eloGames": 0
     },
     {
       "short": "DK",
@@ -287,7 +295,9 @@
           "teamGames": 142,
           "weight": 0.958
         }
-      ]
+      ],
+      "base": 1488,
+      "eloGames": 0
     },
     {
       "short": "KRX",
@@ -353,7 +363,9 @@
           "teamGames": 134,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1466,
+      "eloGames": 0
     },
     {
       "short": "IG",
@@ -374,7 +386,9 @@
           "teamGames": 143,
           "weight": 0.692
         }
-      ]
+      ],
+      "base": 1434,
+      "eloGames": 0
     },
     {
       "short": "KC",
@@ -435,7 +449,9 @@
           "teamGames": 160,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1432,
+      "eloGames": 0
     },
     {
       "short": "AL",
@@ -486,7 +502,9 @@
           "teamGames": 142,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1395,
+      "eloGames": 0
     },
     {
       "short": "TES",
@@ -507,7 +525,9 @@
           "teamGames": 150,
           "weight": 0.647
         }
-      ]
+      ],
+      "base": 1383,
+      "eloGames": 0
     },
     {
       "short": "TSW",
@@ -548,7 +568,9 @@
           "teamGames": 99,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1334,
+      "eloGames": 0
     },
     {
       "short": "C9",
@@ -609,7 +631,9 @@
           "teamGames": 108,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1326,
+      "eloGames": 0
     },
     {
       "short": "JDG",
@@ -630,7 +654,9 @@
           "teamGames": 185,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1325,
+      "eloGames": 0
     },
     {
       "short": "MKOI",
@@ -691,7 +717,9 @@
           "teamGames": 119,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1322,
+      "eloGames": 0
     },
     {
       "short": "KT",
@@ -752,7 +780,9 @@
           "teamGames": 146,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1311,
+      "eloGames": 0
     },
     {
       "short": "FLY",
@@ -773,7 +803,9 @@
           "teamGames": 100,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1307,
+      "eloGames": 0
     },
     {
       "short": "SR",
@@ -834,7 +866,9 @@
           "teamGames": 107,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1298,
+      "eloGames": 0
     },
     {
       "short": "WE",
@@ -875,7 +909,9 @@
           "teamGames": 151,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1297,
+      "eloGames": 0
     },
     {
       "short": "TLAW",
@@ -936,7 +972,9 @@
           "teamGames": 120,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1291,
+      "eloGames": 0
     },
     {
       "short": "G2",
@@ -997,7 +1035,9 @@
           "teamGames": 58,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1279,
+      "eloGames": 0
     },
     {
       "short": "LGD",
@@ -1028,7 +1068,9 @@
           "teamGames": 110,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1274,
+      "eloGames": 0
     },
     {
       "short": "LOS",
@@ -1059,7 +1101,9 @@
           "teamGames": 120,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1273,
+      "eloGames": 0
     },
     {
       "short": "BFX",
@@ -1120,7 +1164,62 @@
           "teamGames": 95,
           "weight": 0.084
         }
-      ]
+      ],
+      "base": 1262,
+      "eloGames": 0
+    },
+    {
+      "short": "CFO",
+      "name": "CTBC Flying Oyster",
+      "league": "LCP",
+      "tpr": 1261,
+      "complete": false,
+      "roles": 3,
+      "coverage": "4/4",
+      "players": [
+        {
+          "role": "Jungle",
+          "name": "JunJia",
+          "prevTeam": "JDG",
+          "prevYear": 2026,
+          "prevGpr": 1325,
+          "games": 166,
+          "teamGames": 185,
+          "weight": 0.897
+        },
+        {
+          "role": "Bot",
+          "name": "Shunn",
+          "prevTeam": "GZ",
+          "prevYear": 2026,
+          "prevGpr": 1128,
+          "games": 53,
+          "teamGames": 73,
+          "weight": 0.726
+        },
+        {
+          "role": "Support",
+          "name": "2274",
+          "prevTeam": "CFO",
+          "prevYear": 2026,
+          "prevGpr": 1301,
+          "games": 26,
+          "teamGames": 92,
+          "weight": 0.283
+        },
+        {
+          "role": "Support",
+          "name": "Kino",
+          "prevTeam": "CFO",
+          "prevYear": 2026,
+          "prevGpr": 1301,
+          "games": 66,
+          "teamGames": 92,
+          "weight": 0.717
+        }
+      ],
+      "base": 1261,
+      "eloGames": 0
     },
     {
       "short": "GAM",
@@ -1161,7 +1260,9 @@
           "teamGames": 102,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1258,
+      "eloGames": 0
     },
     {
       "short": "MVK",
@@ -1222,7 +1323,9 @@
           "teamGames": 94,
           "weight": 0.798
         }
-      ]
+      ],
+      "base": 1250,
+      "eloGames": 0
     },
     {
       "short": "FUR",
@@ -1253,7 +1356,9 @@
           "teamGames": 113,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1239,
+      "eloGames": 0
     },
     {
       "short": "LNG",
@@ -1284,7 +1389,9 @@
           "teamGames": 56,
           "weight": 0.25
         }
-      ]
+      ],
+      "base": 1236,
+      "eloGames": 0
     },
     {
       "short": "BRO",
@@ -1355,7 +1462,9 @@
           "teamGames": 96,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1214,
+      "eloGames": 0
     },
     {
       "short": "DNS",
@@ -1416,7 +1525,9 @@
           "teamGames": 142,
           "weight": 0.042
         }
-      ]
+      ],
+      "base": 1211,
+      "eloGames": 0
     },
     {
       "short": "TT",
@@ -1437,7 +1548,9 @@
           "teamGames": 81,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1208,
+      "eloGames": 0
     },
     {
       "short": "NS",
@@ -1498,7 +1611,9 @@
           "teamGames": 66,
           "weight": 0.985
         }
-      ]
+      ],
+      "base": 1204,
+      "eloGames": 0
     },
     {
       "short": "NAVI",
@@ -1549,7 +1664,9 @@
           "teamGames": 95,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1198,
+      "eloGames": 0
     },
     {
       "short": "EDG",
@@ -1557,19 +1674,9 @@
       "league": "LPL",
       "tpr": 1194,
       "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
+      "roles": 1,
+      "coverage": "1/1",
       "players": [
-        {
-          "role": "Bot",
-          "name": "Leave",
-          "prevTeam": "EDG",
-          "prevYear": 2026,
-          "prevGpr": 1194,
-          "games": 78,
-          "teamGames": 78,
-          "weight": 1
-        },
         {
           "role": "Support",
           "name": "Parukia",
@@ -1580,7 +1687,9 @@
           "teamGames": 78,
           "weight": 0.679
         }
-      ]
+      ],
+      "base": 1194,
+      "eloGames": 0
     },
     {
       "short": "RED",
@@ -1611,17 +1720,62 @@
           "teamGames": 100,
           "weight": 0.65
         }
-      ]
+      ],
+      "base": 1193,
+      "eloGames": 0
+    },
+    {
+      "short": "VKS",
+      "name": "Vivo Keyd Stars",
+      "league": "CBLOL",
+      "tpr": 1193,
+      "complete": false,
+      "roles": 2,
+      "coverage": "1/2",
+      "players": [
+        {
+          "role": "Jungle",
+          "name": "Disamis",
+          "prevTeam": "VKS",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 63,
+          "teamGames": 74,
+          "weight": 0.851
+        },
+        {
+          "role": "Bot",
+          "name": "Morttheus",
+          "prevTeam": "RED",
+          "prevYear": 2026,
+          "prevGpr": 1193,
+          "games": 71,
+          "teamGames": 100,
+          "weight": 0.71
+        }
+      ],
+      "base": 1193,
+      "eloGames": 0
     },
     {
       "short": "SEN",
       "name": "Sentinels",
       "league": "LCS",
       "tpr": 1191,
-      "complete": false,
-      "roles": 4,
-      "coverage": "4/4",
+      "complete": true,
+      "roles": 5,
+      "coverage": "4/5",
       "players": [
+        {
+          "role": "Top",
+          "name": "Horder",
+          "prevTeam": "Cupid Esports",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
         {
           "role": "Jungle",
           "name": "HamBak",
@@ -1662,7 +1816,9 @@
           "teamGames": 90,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1191,
+      "eloGames": 0
     },
     {
       "short": "LOUD",
@@ -1703,38 +1859,72 @@
           "teamGames": 91,
           "weight": 0.571
         }
-      ]
+      ],
+      "base": 1189,
+      "eloGames": 0
     },
     {
-      "short": "VKS",
-      "name": "Vivo Keyd Stars",
-      "league": "CBLOL",
-      "tpr": 1181,
-      "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
+      "short": "DSG",
+      "name": "Disguised",
+      "league": "LCS",
+      "tpr": 1167,
+      "complete": true,
+      "roles": 5,
+      "coverage": "2/5",
       "players": [
         {
-          "role": "Jungle",
-          "name": "Disamis",
-          "prevTeam": "VKS",
+          "role": "Top",
+          "name": "Srtty",
+          "prevTeam": "DSG",
           "prevYear": 2026,
-          "prevGpr": 1171,
-          "games": 63,
-          "teamGames": 74,
-          "weight": 0.851
+          "prevGpr": 1145,
+          "games": 32,
+          "teamGames": 66,
+          "weight": 0.485
+        },
+        {
+          "role": "Jungle",
+          "name": "Contractz",
+          "prevTeam": "SR",
+          "prevYear": 2026,
+          "prevGpr": 1178,
+          "games": 71,
+          "teamGames": 71,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Phymini",
+          "prevTeam": "Maryville University",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
         },
         {
           "role": "Bot",
-          "name": "Morttheus",
-          "prevTeam": "RED",
+          "name": "Yakkey",
+          "prevTeam": "Vitality.Bee",
           "prevYear": 2026,
-          "prevGpr": 1193,
-          "games": 71,
-          "teamGames": 100,
-          "weight": 0.71
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Mixtsure",
+          "prevTeam": "NRG",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
         }
-      ]
+      ],
+      "base": 1167,
+      "eloGames": 0
     },
     {
       "short": "SHG",
@@ -1755,7 +1945,9 @@
           "teamGames": 70,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1157,
+      "eloGames": 0
     },
     {
       "short": "PAIN",
@@ -1786,7 +1978,9 @@
           "teamGames": 65,
           "weight": 0.231
         }
-      ]
+      ],
+      "base": 1149,
+      "eloGames": 0
     },
     {
       "short": "OMG",
@@ -1807,7 +2001,9 @@
           "teamGames": 34,
           "weight": 0.618
         }
-      ]
+      ],
+      "base": 1147,
+      "eloGames": 0
     },
     {
       "short": "UP",
@@ -1838,7 +2034,9 @@
           "teamGames": 25,
           "weight": 1
         }
-      ]
+      ],
+      "base": 1137,
+      "eloGames": 0
     },
     {
       "short": "SK",
@@ -1859,7 +2057,9 @@
           "teamGames": 58,
           "weight": 0.448
         }
-      ]
+      ],
+      "base": 1115,
+      "eloGames": 0
     },
     {
       "short": "TH",
@@ -1890,7 +2090,9 @@
           "teamGames": 59,
           "weight": 0.322
         }
-      ]
+      ],
+      "base": 1080,
+      "eloGames": 0
     }
   ],
   "pending": [
@@ -1898,11 +2100,6 @@
       "short": "WBG",
       "league": "LPL",
       "filled": 1
-    },
-    {
-      "short": "CFO",
-      "league": "LCP",
-      "filled": 0
     },
     {
       "short": "NIP",
@@ -1937,12 +2134,7 @@
     {
       "short": "SHFT",
       "league": "LEC",
-      "filled": 2
-    },
-    {
-      "short": "DSG",
-      "league": "LCS",
-      "filled": 0
+      "filled": 1
     },
     {
       "short": "GZ",
@@ -1983,5 +2175,6 @@
       "league": "CBLOL",
       "filled": 0
     }
-  ]
+  ],
+  "eloUpdatedAt": "2026-12-08T08:14:22.205Z"
 }
