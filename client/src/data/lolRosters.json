@@ -3242,7 +3242,62 @@
     },
     "CFO": {
       "id": "107700199633958891",
-      "players": [],
+      "players": [
+        {
+          "id": "111760351183343187",
+          "name": "1Jiang",
+          "firstName": "Yi CHIN",
+          "lastName": "Chen",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/1775222062914_1Jiang.png",
+          "starter": true
+        },
+        {
+          "id": "101971954398227333",
+          "name": "JunJia",
+          "firstName": "Chun-Chia",
+          "lastName": "Yu",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/1768348461257_junjia.png",
+          "starter": true
+        },
+        {
+          "id": "106470350672813985",
+          "name": "HongSuo",
+          "firstName": "BEI YI",
+          "lastName": "GUO",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1769232968075_HongSuo.png",
+          "starter": true
+        },
+        {
+          "id": "107760720477800166",
+          "name": "Shunn",
+          "firstName": "Ying Shun",
+          "lastName": "Chao",
+          "role": "bottom",
+          "image": "https://static.lolesports.com/players/1775222077946_Shunn.png",
+          "starter": true
+        },
+        {
+          "id": "100668757020706361",
+          "name": "Kino",
+          "firstName": "XIN-RONG",
+          "lastName": "JHU WU",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1785926061333_Kino.png",
+          "starter": true
+        },
+        {
+          "id": "113951627488570916",
+          "name": "2274",
+          "firstName": "CHANG-AN",
+          "lastName": "CHIU",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1769232340898_2274.png",
+          "starter": false
+        }
+      ],
       "team": {
         "name": "CTBC Flying Oyster",
         "code": "CFO",
