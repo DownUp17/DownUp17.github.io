@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "rosters": {
     "GEN": {
       "id": "100205573495116443",
@@ -320,13 +320,31 @@
           "starter": false
         },
         {
+          "id": "108366460978884097",
+          "name": "Courage",
+          "firstName": "Hyunmin",
+          "lastName": "Jeon",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/1769088040791_image6-2026-01-22T142015.564.png",
+          "starter": true
+        },
+        {
+          "id": "117760824773867819",
+          "name": "SMITE",
+          "firstName": "Taerang",
+          "lastName": "Kong",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": false
+        },
+        {
           "id": "107492130895812257",
           "name": "Raptor",
           "firstName": "Eojin",
           "lastName": "Jeon",
           "role": "jungle",
           "image": "https://static.lolesports.com/players/1769091440054_LCK_BFX_Raptor_F.PNG",
-          "starter": true
+          "starter": false
         },
         {
           "id": "115609835379287175",
@@ -344,6 +362,15 @@
           "lastName": "Gwak",
           "role": "mid",
           "image": "https://static.lolesports.com/players/1769088894551_LCK_KT_Bdd_F.PNG",
+          "starter": false
+        },
+        {
+          "id": "115740899104327635",
+          "name": "Cracker",
+          "firstName": "Jeongwook",
+          "lastName": "Lee",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1769086419226_image6-2026-01-22T135315.938.png",
           "starter": false
         },
         {
@@ -365,13 +392,22 @@
           "starter": false
         },
         {
+          "id": "117760824849192588",
+          "name": "Flow",
+          "firstName": "Chihun",
+          "lastName": "Oh",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": true
+        },
+        {
           "id": "101388913291808185",
           "name": "Kelin",
           "firstName": "Hyeonggyu",
           "lastName": "Kim",
           "role": "support",
           "image": "https://static.lolesports.com/players/1769091436066_LCK_BFX_Kellin_F.PNG",
-          "starter": true
+          "starter": false
         }
       ],
       "team": {
