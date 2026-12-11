@@ -118,6 +118,17 @@ try {
   console.warn(`브래킷 변화 감지 실패(무시): ${e.message}`);
 }
 
+// TPR 경기별 Elo 갱신 — TPR 값이 바뀐 리그는 시뮬 재계산 대상에 포함
+try {
+  const tprPath = path.join(__dirname, '..', 'client', 'src', 'data', 'lolTpr.json');
+  const before = JSON.parse(fs.readFileSync(tprPath, 'utf8')).teams;
+  execFileSync('node', [path.join(__dirname, 'tprElo.mjs')], { stdio: 'inherit' });
+  const after = Object.fromEntries(JSON.parse(fs.readFileSync(tprPath, 'utf8')).teams.map((t) => [t.short, t.tpr]));
+  for (const t of before) if (after[t.short] !== t.tpr && !bracketChangedLeagues.includes(t.league)) bracketChangedLeagues.push(t.league);
+} catch (e) {
+  console.warn(`TPR Elo 갱신 실패(무시): ${e.message}`);
+}
+
 // GPR 점수·브래킷 결과가 바뀐 리그만 시뮬 재계산 (변화 없는 리그는 기존 결과 유지).
 const simLeagues = Array.from(new Set([...changedLeagues, ...bracketChangedLeagues]));
 if (simLeagues.length) {

@@ -507,7 +507,7 @@ const App = () => {
                   <Link to="/community" className="hover:text-[#005596] transition-colors">커뮤니티</Link>
                 </>
               ) : (
-                <><Link to="/lol/prediction" className="hover:text-[#C8963E] transition-colors">대회진행</Link><Link to="/lol/library" className="hover:text-[#C8963E] transition-colors">자료실</Link></>
+                <><Link to="/lol/prediction" className="hover:text-[#C8963E] transition-colors">대회진행</Link><Link to="/lol/library" className="hover:text-[#C8963E] transition-colors">데이터베이스</Link></>
               )}
             </nav>
             <div className="flex items-center gap-3">

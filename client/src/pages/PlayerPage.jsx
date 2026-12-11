@@ -106,9 +106,13 @@ const foldAcademy = (list) => {
   const flush = () => {
     out.push(...side); // 겹친 팀은 구간보다 앞(오래된 쪽)에 둔다
     const main = run.filter((c) => !isAcademy(c.team));
-    const name = (main.length ? main : run)[(main.length ? main : run).length - 1].team;
+    let name = (main.length ? main : run)[(main.length ? main : run).length - 1].team;
     // nameTo: 그 이름을 마지막으로 쓴 시즌 — 로고를 표시 이름과 같은 시기로 맞춘다
-    out.push({ team: name, from: Math.min(...run.map((c) => c.from)), to: Math.max(...run.map((c) => c.to)), nameTo: Math.max(...run.filter((c) => c.team === name).map((c) => c.to)) });
+    let nameTo = Math.max(...run.filter((c) => c.team === name).map((c) => c.to));
+    // 1군 이후 2군으로 뛴 시즌에 구단명이 바뀌었으면 마지막 2군 이름의 1군명으로(예: Quantum KDF 1군 2024 → DNS 2군 2026 ⇒ DN SOOPers)
+    const lastA = run[run.length - 1];
+    if (main.length && isAcademy(lastA.team) && lastA.to > nameTo && ACADEMY_RE.test(lastA.team)) { name = lastA.team.replace(ACADEMY_RE, ''); nameTo = lastA.to; }
+    out.push({ team: name, from: Math.min(...run.map((c) => c.from)), to: Math.max(...run.map((c) => c.to)), nameTo });
     run = []; side = [];
   };
   for (const c of list) {
@@ -166,17 +170,18 @@ const findPlayer = (id) => {
   return null;
 };
 
-const Stat = ({ label, value, sub, cto }) => (
+const Stat = ({ label, value, sub }) => (
   <div className="p-3 rounded-xl text-center" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}>
     <div className="text-[11px] text-white/40 font-bold mb-1">{label}</div>
     <div className="font-mono font-black text-white/90 text-base sm:text-lg">{value}</div>
     {sub && <div className="font-mono text-[11px] text-white/50 mt-0.5">{sub}</div>}
-    {cto != null && <div className="font-mono text-[10px] text-white/35 mt-0.5">CtO {cto}</div>}
   </div>
 );
 
 const PlayerPage = () => {
-  const { playerId } = useParams();
+  const { playerId: rawId } = useParams();
+  // 계약 임시 ID(n-이름)여도 기록에 같은 이름의 lolesports ID가 있으면 그 ID로 (예전 경력·기록 연결)
+  const playerId = rawId.startsWith('n-') ? (Object.keys(playerStats.players || {}).find((k) => stripTag(playerStats.players[k].name).toLowerCase() === rawId.slice(2)) || rawId) : rawId;
   const navigate = useNavigate();
   useEffect(() => { window.scrollTo(0, 0); }, [playerId]);
   // 지난 시즌 기록(Leaguepedia, 2011~) — 용량이 커서 따로 불러옴
@@ -243,7 +248,7 @@ const PlayerPage = () => {
   const bgKey = PLAYER_WORLDS_TEAM[String(p.name || '').split(' ').pop().toLowerCase()];
 
   return (
-    <div className="relative overflow-hidden min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-6 md:p-12 text-white">
+    <div className="lol-page relative overflow-hidden min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-6 md:p-12 text-white">
       <ChampionBackground bgKey={bgKey} resetKey={playerId} />
       <div className="relative max-w-2xl mx-auto">
         <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-white/40 hover:text-white/70 transition-colors text-sm font-bold mb-8">
@@ -273,9 +278,9 @@ const PlayerPage = () => {
               {p.starter === false && !next27 && !acadNow && <span className="text-[11px] font-bold text-white/40 border border-white/15 rounded px-1">후보</span>}
             </div>
             {/* 역대 팀 — 팀 이름(입단 시즌 - 마지막 활동 시즌), 1시즌이면 팀 이름(시즌). 출처 Leaguepedia */}
-            {(career.length > 1 || next27 || extra) && (
+            {(career.length > 1 || next27 || extra || (!found && career.length > 0)) && (
               <ul className="mt-2 flex flex-col gap-1 text-xs text-white/55">
-                {(next27 || extra ? career.slice() : career.slice(0, -1)).reverse().map((c, i) => {
+                {(next27 || extra || !found ? career.slice() : career.slice(0, -1)).reverse().map((c, i) => {
                   const lg = logoOfTeam(c.team, c.nameTo ?? c.to);
                   return (
                     <li key={i} className="flex items-center gap-1.5">
@@ -296,19 +301,14 @@ const PlayerPage = () => {
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
               <Stat label="경기" value={st.games} />
-              <Stat label="KDA" value={st.kda} sub={`${st.k} / ${st.d} / ${st.a}`} cto={st.cto?.kda} />
-              <Stat label="CS/분" value={st.csm} cto={st.cto?.csm} />
-              <Stat label="골드/분" value={st.gpm} cto={st.cto?.gpm} />
+              <Stat label="KDA" value={st.kda} sub={`${st.k} / ${st.d} / ${st.a}`} />
+              <Stat label="CS/분" value={st.csm} />
+              <Stat label="골드/분" value={st.gpm} />
               <Stat label="시야점수/분" value={st.vspm ?? '-'} />
               <Stat label="DMG 비중" value={pct(st.dmgShare)} />
               <Stat label="킬 관여" value={pct(st.kp)} />
             </div>
 
-            {st.cto && (
-              <p className="text-[11px] text-white/30 mt-2">
-                CtO(상대 대비): 게임마다 (상대 팀 GPR ÷ 우리 팀 GPR)를 곱한 기록 · 평균 상대 강도 {st.cto.weight} ({st.cto.games}경기 기준)
-              </p>
-            )}
 
             {st.champions?.length > 0 && (
               <div className="mt-8">

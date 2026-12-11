@@ -1161,7 +1161,7 @@ const StandingsTable = ({ rows, color, hasDiff, cols, onTeamClick, teamOverride,
                 {hasAdvance && prob(t.prob?.advance, lighten(color))}
                 {hasWorlds && prob(t.prob?.worlds, '#60A5FA')}
                 {hasChamp && prob(t.prob?.champ, '#E8C77E', true)}
-                {cols?.extra?.map(([k]) => <React.Fragment key={k}>{prob(t.prob?.[k], k === 'champ' ? '#E8C77E' : color, k === 'champ')}</React.Fragment>)}
+                {cols?.extra?.map(([k]) => <React.Fragment key={k}>{prob(t.prob?.[k], k === 'champ' ? '#E8C77E' : '#FFFFFF', k === 'champ')}</React.Fragment>)}
               </tr>
             );
           })}
@@ -2561,7 +2561,7 @@ const PastSplitView = ({ comp, data, stage, onTeamClick, teamOverride: teamOverr
     const stdRows = rows.filter((r) => partSet.size === 0 || partSet.has(r.team)).map((r) => ({ short: r.team, rank: r.rank, w: r.w, l: r.l, remark: r.remark, games: (r.w || 0) + (r.l || 0) }));
     return (
       <div className="flex flex-col gap-8">
-        <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm"><span className="text-white/50">형식: <strong className="text-white/80">{data.name} · 정규시즌 → MSI로 가는 길 · 종료</strong></span></div>
+        <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm"><span className="text-white/50">형식: <strong className="text-white/80">{data.name} · 정규시즌 → Road to MSI · 종료</strong></span></div>
         {stdRows.length > 0 && (
           <section className="flex flex-col gap-4">
             <div className="flex items-baseline gap-2 flex-wrap"><h3 className="text-sm font-black text-[#E8C77E] uppercase tracking-wider">참가 팀</h3><span className="text-xs text-white/40">정규시즌 순위</span></div>
@@ -2570,7 +2570,7 @@ const PastSplitView = ({ comp, data, stage, onTeamClick, teamOverride: teamOverr
         )}
         {rtm && (
           <section>
-            <div className="flex items-baseline gap-2 flex-wrap mb-4"><h3 className="text-sm font-black text-[#E8C77E] uppercase tracking-wider">MSI로 가는 길</h3><span className="text-xs text-white/40">실제 경기 결과</span></div>
+            <div className="flex items-baseline gap-2 flex-wrap mb-4"><h3 className="text-sm font-black text-[#E8C77E] uppercase tracking-wider">Road to MSI</h3><span className="text-xs text-white/40">실제 경기 결과</span></div>
             <MsiBracket rounds={rtm.bracket.rounds} totalRows={rtm.bracket.totalRows} connectors={rtm.bracket.connectors} onTeamClick={onTeamClick} teamOverride={teamOverride} />
             <BracketLegend goldLabel="MSI 진출" />
           </section>
@@ -3228,7 +3228,7 @@ const lpl27League = (season, relegation, groups = relegation ? ['베이징·상�
   잔류전: { name: '열반조 · 스프링 두 조 최하위 2팀 + 도시영웅쟁패전 도전자 2팀 → 1·2위 서머 잔류 · 3·4위 서머 참가 자격 상실', upcoming: true,
     brackets: [{ label: '열반조', bracket: { totalRows: 4, rounds: [{ title: '4팀 · 세부 방식 미발표', matches: [m27('열반조', '베이징·상하이 조 최하위', '도시영웅쟁패전 도전자 1', 0), m27('열반조', '쑤저우·시안 조 최하위', '도시영웅쟁패전 도전자 2', 2)] }], connectors: [] } }] },
   서머: lpl27League('서머', false) };
-// 2027 LCK — 2026과 같은 방식, 정규시즌만 2025처럼 5R(1·2R → MSI로 가는 길 → 그룹 분할 3~5R). 대진 틀은 2026 실제 대진(lolStandings) 재사용.
+// 2027 LCK — 2026과 같은 방식, 정규시즌만 2025처럼 5R(1·2R → Road to MSI → 그룹 분할 3~5R). 대진 틀은 2026 실제 대진(lolStandings) 재사용.
 //   팀은 TPR 예측: 정규 순위 = TPR 순, 각 경기 승자 = TPR 높은 팀. 대진 칸 이름('UB R1 승자' 등)을 경기 제목 앞부분과 맞춰 순서대로 채움.
 // shortcut: LCK CUP 조 편성(드래프트)은 예측하지 않고 TBD, 조 편성 발표 후 rows에 넣을 것
 const TPR27 = Object.fromEntries(tprData.teams.filter((t) => t.league === 'LCK').map((t) => [t.short, t.tpr]));
@@ -3263,14 +3263,14 @@ const buildLck27 = (R) => {
       brackets: [{ label: '플레이-인', bracket: predictBracket27(cupPin, () => null) }, { label: '플레이오프', bracket: predictBracket27(lck26['LCK CUP'].playoffs, () => null) }],
     },
     'Road to MSI': {
-      name: '2027 스플릿 2 · 정규시즌 1·2R 상위 6팀 MSI로 가는 길(Bo5) · 예측', upcoming: true, predicted: true,
-      brackets: [{ label: 'MSI로 가는 길', bracket: predictBracket27(lck26['Road to MSI'].bracket, (s) => order[+(/^(\d+)위$/.exec(s)?.[1]) - 1]) }],
+      name: '2027 스플릿 2 · 정규시즌 1·2R 상위 6팀 Road to MSI(Bo5) · 예측', upcoming: true, predicted: true,
+      brackets: [{ label: 'Road to MSI', bracket: predictBracket27(lck26['Road to MSI'].bracket, (s) => order[+(/^(\d+)위$/.exec(s)?.[1]) - 1]) }],
     },
     LCK: (() => {
       // 2026과 같은 단계(정규시즌 → 플레이-인 → 플레이오프 → 최종 순위). 정규시즌 표는 1·2R(18경기) 종료 전엔 10팀 한 표,
       // 모든 팀이 18경기 이상이면 순위대로 레전드(1~5위)·라이즈(6~10위)로 자동 분할돼 3~5R 표가 됨.
       // shortcut: 예측 데이터라 승패가 없어 지금은 항상 한 표, 2027 실제 결과가 rows(w·l)에 들어오면 자동 분할
-      // 예측: 1·2R(더블 라운드로빈 Bo3) 몬테카를로 — 상위 6팀 MSI로 가는 길, 상위 5팀 레전드 그룹. 아직 경기 전이라 순위는 모두 1위
+      // 예측: 1·2R(더블 라운드로빈 Bo3) 몬테카를로 — 상위 6팀 Road to MSI, 상위 5팀 레전드 그룹. 아직 경기 전이라 순위는 모두 1위
       // 예측: 시즌 전체 몬테카를로 — 1·2R(더블 라운드로빈 Bo3) → 레전드·라이즈 각 조 3~5R(트리플 라운드로빈 Bo3, 누적 승수) → 플레이-인·플레이오프(Bo5)
       // shortcut: Worlds = 플레이오프 최종 3위까지(MSI 성적 슬롯 미반영), 데마시아컵 제외 — 2027 배정 발표 시 수정
       const N = 10000, KEYS = ['msi', 'legend', 'piPlus', 'po', 'worlds', 'champ'];
@@ -3310,9 +3310,10 @@ const buildLck27 = (R) => {
       const fin = [...new Set([...out.reverse(), ...order])].map((team, i) => ({ rank: i + 1, team, note: ['우승', '준우승', '3위'][i] || '' }));
       return {
         name: '2027 · 정규시즌 1·2R(Bo3) → 레전드·라이즈 그룹 분할 → 정규시즌 3~5R(Bo3) → 플레이-인 → 플레이오프(Bo5) · 예측', upcoming: true, predicted: true, regLabel: '정규시즌',
-        rows, parallelGroups: split, probCols: split ? null : { extra: [['msi', 'MSI로 가는 길'], ['legend', '레전드 그룹'], ['piPlus', 'PI+'], ['po', 'PO 진출'], ['worlds', 'Worlds 진출'], ['champ', '우승']] },
-        brackets: [{ label: '플레이-인', bracket: pin }, { label: '플레이오프', bracket: po }],
-        finalStandings: fin,
+        rows, parallelGroups: split, probCols: split ? null : { extra: [['msi', 'Road to MSI'], ['legend', '레전드 그룹'], ['piPlus', 'PI+'], ['po', 'PO 진출'], ['worlds', 'Worlds 진출'], ['champ', '우승']] },
+        // 플레이-인·플레이오프 대진은 정규시즌(3~5R) 순위 확정 전까지 빈 칸(TBD). shortcut: 확정 판단은 그룹 분할 여부로 대신, 실제 결과 입력 시 순위 확정 기준으로 교체
+        brackets: [{ label: '플레이-인', bracket: split ? pin : predictBracket27(lck26.LCK.playin, () => null) }, { label: '플레이오프', bracket: split ? po : predictBracket27(lck26.LCK.playoffs, () => null) }],
+        finalStandings: split ? fin : undefined,
       };
     })(),
   };
@@ -3909,7 +3910,7 @@ const PredictionPage = () => {
   const stDisplay = activeYear > CURRENT_YEAR ? statusMeta.upcoming : !isCurrentYear ? statusMeta.finished : st;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-4 md:p-6 text-white">
+    <div className="lol-page min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-4 md:p-6 text-white">
       <div className="w-full">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-11 h-11 bg-[#C8963E] rounded-xl flex items-center justify-center shrink-0">

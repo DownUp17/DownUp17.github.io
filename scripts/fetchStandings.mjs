@@ -1287,6 +1287,27 @@ async function collectRegularMatches(leagueId, tour) {
   return matches;
 }
 
+// 정규시즌 남은 경기(미완료) — [[팀A, 팀B], ...]. 시뮬레이션이 실제 잔여 대진으로 돌도록 저장.
+async function collectRemainingMatches(leagueId, tour) {
+  const out = [];
+  let token = null;
+  for (let guard = 0; guard < 20; guard++) {
+    const params = { leagueId };
+    if (token) params.pageToken = token;
+    const { data } = await api('getSchedule', params);
+    for (const e of data.schedule.events || []) {
+      if (e.type !== 'match' || e.state === 'completed' || isPostseason(e.blockName)) continue;
+      const day = (e.startTime || '').slice(0, 10);
+      if (day < tour.startDate || day > tour.endDate) continue;
+      const [a, b] = e.match?.teams || [];
+      if (a?.code && b?.code && a.code !== 'TBD' && b.code !== 'TBD') out.push([a.code, b.code]);
+    }
+    token = data.schedule.pages?.newer;
+    if (!token) break;
+  }
+  return out;
+}
+
 // 예정 경기 일정 — getSchedule에서 미완료 경기의 match.id → 시작시각(ISO) 맵.
 async function fetchScheduleTimes(leagueId) {
   const out = {};
@@ -1496,7 +1517,8 @@ async function buildLeague(lg) {
     }
   }
 
-  return { tour, rows, mismatches, stage, road, roadMsiTeam, playoffs };
+  const remaining = lg.groups ? await collectRemainingMatches(lg.id, tour) : undefined;
+  return { tour, rows, mismatches, stage, road, roadMsiTeam, playoffs, remaining };
 }
 
 // 2026 LCK CUP (= lck_split_1_2026) — 별도 토너먼트(그룹 스테이지 2개조 + 플레이-인 + 플레이오프).
@@ -1862,10 +1884,10 @@ const roadMsiByLeague = {};
 
 for (const lg of LEAGUES) {
   try {
-    const { tour, rows, mismatches, stage, road, roadMsiTeam, playoffs } = await buildLeague(lg);
+    const { tour, rows, mismatches, stage, road, roadMsiTeam, playoffs, remaining } = await buildLeague(lg);
     // 기존 수동 키(Road to MSI 등)를 보존하기 위해 통째로 덮어쓰지 않고 병합
     const prev = data.standings[lg.key] || {};
-    data.standings[lg.key] = { ...prev, [lg.sub]: { ...(prev[lg.sub] || {}), stage, rows, ...(playoffs ? { playoffs } : {}) } };
+    data.standings[lg.key] = { ...prev, [lg.sub]: { ...(prev[lg.sub] || {}), stage, rows, ...(playoffs ? { playoffs } : {}), ...(remaining ? { remaining } : {}) } };
     if (road) data.standings[lg.key]['Road to MSI'] = road; // 대진표 자동 갱신
     data.source[lg.key] = `https://lolesports.com/ko-KR/leagues/${lg.key === 'cblol' ? 'cblol-brazil' : lg.key}`;
     const warn = mismatches ? ` ⚠️ 세트 불일치 ${mismatches}팀(gw/gl 생략)` : '';

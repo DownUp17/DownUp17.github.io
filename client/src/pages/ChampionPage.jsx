@@ -207,7 +207,7 @@ export default function ChampionPage() {
     : [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] px-4 py-6 md:px-8 md:py-8 text-white">
+    <div className="lol-page min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] px-4 py-6 md:px-8 md:py-8 text-white">
       <div className="w-full flex flex-col gap-6">
         <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-white/40 hover:text-white/70 transition-colors text-sm font-bold self-start">
           <ChevronLeft size={16} /> 돌아가기

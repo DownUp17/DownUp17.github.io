@@ -1,12 +1,15 @@
 // scripts/fetchRosters.mjs
 // lolesports API에서 각 팀의 선수 로스터를 가져와 lolRosters.json 생성
 
-import { writeFileSync } from 'fs';
+// lolesports 선수명 오표기 → 사이트 표기
+const NAME_FIX = { Kelin: 'Kellin' };
+import { writeFileSync, readFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { LOLESPORTS_API_KEY } from './lolesportsKey.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const STOVE27 = JSON.parse(readFileSync(resolve(__dirname, '../client/src/data/lckStove2027.json'), 'utf8'));
 const API_KEY = LOLESPORTS_API_KEY; // 환경변수(.env / Actions Secrets)에서 로드 — scripts/lolesportsKey.mjs
 
 // short → lolesports team ID
@@ -239,7 +242,7 @@ async function main() {
       const players = rosterPlayers
         .map(p => ({
           id: p.id, // esports 선수 ID — 시즌 기록(lolPlayerStats.json) 연결용
-          name: p.summonerName,
+          name: NAME_FIX[p.summonerName] || p.summonerName, // lolesports 오표기 보정
           firstName: p.firstName || '',
           lastName: p.lastName || '',
           role: p.role,
@@ -255,6 +258,9 @@ async function main() {
         });
       // 최근 라인업으로 주전을 못 정한 경우(경기 기록 없음 등): 역할별 첫 번째 선수를 주전으로 표시
       if (!starters) for (const role of ROLE_ORDER) { const p = players.find((x) => x.role === role); if (p) p.starter = true; }
+      // 2027 계약 선수가 있는 팀은 계약 선수 = 주전 (lolesports 최근 라인업엔 2군이 섞임)
+      const c27 = new Set((STOVE27.teams.find((t) => t.short === team.code)?.players ? Object.values(STOVE27.teams.find((t) => t.short === team.code).players).flat() : []).filter((p) => p?.basis === '계약').map((p) => p.name.trim().toLowerCase()));
+      if (c27.size) { for (const p of players) p.starter = c27.has(p.name.toLowerCase()); players.sort((a, b) => (ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role)) || (b.starter - a.starter)); }
       for (const p of players) delete p._role;
 
       // getTeams 팀 정보(공식 로고·배경·소속 리그·활동 상태) — 팀 페이지 로고 대체·리그 표기용

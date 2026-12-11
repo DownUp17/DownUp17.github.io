@@ -12,9 +12,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(__dirname, '..', 'client', 'src', 'data');
 
 const gpr = JSON.parse(fs.readFileSync(path.join(dataDir, 'gprTeams.json'), 'utf8'));
-// 2026-12-04~ 시뮬 레이팅은 TPR(lolTpr.json) 우선, TPR 없는 팀만 GPR (사용자 지정)
-const tprOf = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(dataDir, 'lolTpr.json'), 'utf8')).teams.map((t) => [t.short, t.tpr]));
-for (const t of gpr.teams) if (tprOf[t.short] != null) t.score = tprOf[t.short];
 // SIM_RATING=tpr → TPR(lolTpr.json) 레이팅으로 돌려 lolSimTpr.json에 기록 (TPR 없는 팀은 GPR). 기본은 GPR → lolSim.json
 const USE_TPR = process.env.SIM_RATING === 'tpr';
 const SIM_FILE = USE_TPR && fs.existsSync(path.join(dataDir, 'lolSimTpr.json')) ? 'lolSimTpr.json' : 'lolSim.json';
@@ -141,12 +138,14 @@ function simulateLeague(teams) {
 //   '지목=더 낮은 시드 선택' 가정 → 표준 시드 대진(3v6, 4v5, 1·2시드 UB R2 부전승).
 // fixed: { [short]: { w, group } } — 현재까지(정규 1·2R) 결과를 고정하고 잔여 경기만 시뮬.
 //   주어지면 그룹 배정과 누적 승수를 실제 순위표로 고정하고 3·4R부터 시뮬레이션한다.
-function simulateLCK(teams, fixed, playinFixed = {}, playoffFixed = {}) {
+const LCK_MSI_CHAMP = 'HLE'; // 해당 시즌 MSI 우승 LCK 팀(월즈 별도 슬롯) — 시즌마다 갱신, 없으면 null
+function simulateLCK(teams, fixed, playinFixed = {}, playoffFixed = {}, remaining = null) {
   const n = teams.length; // 10
   const ti = (obj) => teams.indexOf(obj);
+  const seedCnt = teams.map(() => new Array(6).fill(0)); // 팀별 플레이오프 시드 빈도 → 대진 카드
   const stat = teams.map(() => ({ sumRank: 0, rank1: 0, piPlus: 0, playoff: 0, worlds: 0, champ: 0, finalApp: 0 }));
   // HLE = MSI 챔피언 확정 Worlds 진출. LCK 4슬롯(HLE 1 + 국내 플레이오프 3).
-  const hleTeam = teams.find((t) => t.short === 'HLE');
+  const hleTeam = teams.find((t) => t.short === LCK_MSI_CHAMP);
   // 플레이-인·플레이오프 확정 결과 반영: 해당 대진(무순서 페어)에 확정 승자가 있으면 그 결과로,
   //   없으면 시뮬레이션. (진행에 맞춰 갱신)
   const pinKey = (a, b) => [a.short, b.short].sort().join('|');
@@ -218,8 +217,11 @@ function simulateLCK(teams, fixed, playinFixed = {}, playoffFixed = {}) {
   const startWins = fixed && teams.map((t) => fixed[t.short]?.w ?? 0);
   const startGd = fixed && teams.map((t) => fixed[t.short]?.gd ?? 0);
   const startS3Played = fixed && teams.map((t) => Math.max(0, (fixed[t.short]?.total ?? 0) - 18));
-  const legendSched = fixed && buildSchedule(fixedLegend, startS3Played);
-  const riseSched = fixed && buildSchedule(fixedRise, startS3Played);
+  // 실제 잔여 일정(lolStandings remaining)이 있으면 그대로, 없으면 잔여 경기 수 기반 근사
+  const realSched = remaining && remaining.map(([a, b]) => [teams.findIndex((t) => t.short === a), teams.findIndex((t) => t.short === b)]).filter(([i, j]) => i >= 0 && j >= 0);
+  const inGroup = (g) => ([i]) => g.includes(i);
+  const legendSched = fixed && (realSched ? realSched.filter(inGroup(fixedLegend)) : buildSchedule(fixedLegend, startS3Played));
+  const riseSched = fixed && (realSched ? realSched.filter(inGroup(fixedRise)) : buildSchedule(fixedRise, startS3Played));
 
   for (let it = 0; it < ITER; it++) {
     let wins, gd, legend, rise;
@@ -249,7 +251,8 @@ function simulateLCK(teams, fixed, playinFixed = {}, playoffFixed = {}) {
 
     // 최종 순위 — 그룹 내 누적 승수 기준, 동률 시 득실차 → 확정 rank(tiebreak) → 무작위
     //   fixed 데이터에 rank가 있으면 실제 tiebreak 결과(예: GEN 1위·HLE 2위)를 존중해 무작위 편향 제거
-    const tieBreak = fixedRank ? (a, b) => fixedRank(a) - fixedRank(b) : () => rng() - 0.5;
+    // 확정 rank는 정규시즌 종료 후에만 사용 — 잔여 경기로 생긴 동률은 실제 규정(승자승 등)을 모르므로 무작위
+    const tieBreak = fixedRank && !legendSched.length && !riseSched.length ? (a, b) => fixedRank(a) - fixedRank(b) : () => rng() - 0.5;
     const legOrder = legend.slice().sort((a, b) => (wins[b] - wins[a]) || (gd[b] - gd[a]) || tieBreak(a, b));
     const riseOrder = rise.slice().sort((a, b) => (wins[b] - wins[a]) || (gd[b] - gd[a]) || tieBreak(a, b));
     legOrder.forEach((tIdx, k) => {
@@ -272,7 +275,7 @@ function simulateLCK(teams, fixed, playinFixed = {}, playoffFixed = {}) {
     // 6팀 시드: 1~4 레전드 직행, 5 = 플레이인 1경기 승자, 6 = 최종전 승자
     const s1 = teams[legOrder[0]], s2 = teams[legOrder[1]], s3 = teams[legOrder[2]], s4 = teams[legOrder[3]];
     const s5 = pin1W, s6 = finalW;
-    [s1, s2, s3, s4, s5, s6].forEach((t) => { stat[ti(t)].playoff++; });
+    [s1, s2, s3, s4, s5, s6].forEach((t, k) => { stat[ti(t)].playoff++; seedCnt[ti(t)][k]++; });
     const seedNum = new Map([[s1, 1], [s2, 2], [s3, 3], [s4, 4], [s5, 5], [s6, 6]]);
     const seedOf = (t) => seedNum.get(t);
 
@@ -337,8 +340,12 @@ function simulateLCK(teams, fixed, playinFixed = {}, playoffFixed = {}) {
     { label: `${worstAdvance.team} 플레이오프 진출`, prob: worstAdvance.advance },
   ];
 
-  // 대진별 예측 — GPR 레이팅 시드 기준 플레이오프 대진(3v6 / 4v5 / 1v2 예상)
-  const seeds = [...teams].sort((a, b) => b.score - a.score);
+  // 대진별 예측 — 시뮬에서 가장 자주 나온 시드 배정 기준 플레이오프 대진(3v6 / 4v5 / 1v2)
+  const seeds = [];
+  for (let k = 0; k < 6; k++) {
+    const pick = idxAll.filter((i) => !seeds.includes(teams[i])).sort((a, b) => seedCnt[b][k] - seedCnt[a][k])[0];
+    seeds.push(teams[pick]);
+  }
   const mk = (a, b) => {
     const pa = seriesProb(gameProb(a.score, b.score), 3);
     return { a: a.short, b: b.short, pA: Math.round(pa * 100), winner: pa >= 0.5 ? a.short : b.short };
@@ -412,7 +419,7 @@ if (lckPlayoffKeys.length) console.log(`LCK 플레이오프 확정 반영: ${lck
 for (const lg of leagues) {
   const teams = gpr.teams.filter((t) => t.league === lg);
   const isLck = lg === 'LCK';
-  const { standings, situations, matches } = isLck ? simulateLCK(teams, lckFixed, lckPlayinFixed, lckPlayoffFixed) : simulateLeague(teams);
+  const { standings, situations, matches } = isLck ? simulateLCK(teams, lckFixed, lckPlayinFixed, lckPlayoffFixed, standingsData.standings?.lck?.LCK?.remaining) : simulateLeague(teams);
   const comp = sim.competitions.find((c) => c.key === lg.toLowerCase());
   comp.ready = true;
   comp.status = 'ongoing';

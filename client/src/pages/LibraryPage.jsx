@@ -64,9 +64,9 @@ export default function LibraryPage() {
     .sort((a, b) => (b[1].n + (data.bans?.[b[0]] || 0)) - (a[1].n + (data.bans?.[a[0]] || 0)) || b[1].n - a[1].n), [k, data]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-4 md:p-6 text-white">
+    <div className="lol-page min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-4 md:p-6 text-white">
       <div className="max-w-3xl mx-auto flex flex-col gap-5">
-        <h1 className="text-3xl md:text-4xl font-black text-white">LoL 자료실</h1>
+        <h1 className="text-3xl md:text-4xl font-black text-white">LoL 데이터베이스</h1>
         <div className="flex flex-wrap items-center gap-2">
           <div className="ml-auto"><YearDropdown years={YEARS} value={year} onChange={setYear} ariaLabel="연도 선택" /></div>
         </div>

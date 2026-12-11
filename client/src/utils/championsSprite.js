@@ -40,6 +40,16 @@ const NAME_OVERRIDE = {
 const CHAMPIONS_SPRITE_FALLBACK_FORMS = new Set([
   'raichu-mega-x',
   'raichu-mega-y',
+  // 레귤레이션 M-B 참가 가능 포켓몬 중 스프라이트 키 없는 것
+  'vileplume', 'qwilfish', 'sceptile', 'blaziken', 'swampert', 'mawile',
+  'metagross', 'staraptor', 'musharna', 'scolipede', 'scrafty', 'eelektross',
+  'pyroar', 'malamar', 'barbaracle', 'dragalge', 'grimmsnarl', 'falinks',
+  'overqwil', 'houndstone', 'annihilape', 'gholdengo',
+  // 레귤레이션 M-B 신규 메가진화
+  'sceptile-mega', 'blaziken-mega', 'swampert-mega', 'mawile-mega',
+  'metagross-mega', 'staraptor-mega', 'scolipede-mega', 'scrafty-mega',
+  'eelektross-mega', 'pyroar-mega', 'malamar-mega', 'barbaracle-mega',
+  'dragalge-mega', 'falinks-mega',
 ]);
 
 /**

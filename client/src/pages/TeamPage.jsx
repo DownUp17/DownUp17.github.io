@@ -77,7 +77,7 @@ const TeamPage = () => {
   const titles = teamTitles.titles?.[teamShort] || [];
 
   return (
-    <div className="relative overflow-hidden min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-6 md:p-12 text-white">
+    <div className="lol-page relative overflow-hidden min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-6 md:p-12 text-white">
       <ChampionBackground bgKey={teamShort} resetKey={teamShort} />
       <div className="relative max-w-2xl mx-auto">
 
@@ -149,12 +149,6 @@ const TeamPage = () => {
                     <div className="mt-2 text-[10px] sm:text-xs text-white/50 leading-snug font-mono">
                       <div>KDA <span className="text-white/85 font-bold">{statOf(p).kda}</span></div>
                       <div>골드/분 {statOf(p).gpm}</div>
-                      {/* CtO(상대 대비) — 게임마다 (상대 팀 GPR)/(우리 팀 GPR) 가중 */}
-                      {statOf(p).cto && (
-                        <div className="mt-0.5 text-[9px] sm:text-[10px] text-white/30" title={`상대 대비(CtO): 게임마다 (상대 팀 GPR ÷ 우리 팀 GPR) 가중 · 평균 상대 강도 ${statOf(p).cto.weight}`}>
-                          <div>CtO {statOf(p).cto.kda} · {statOf(p).cto.gpm}</div>
-                        </div>
-                      )}
                     </div>
                   )}
                   {p.starter === false && <span className="mt-1 text-[10px] font-bold text-white/40 border border-white/15 rounded px-1">후보</span>}

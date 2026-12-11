@@ -21,7 +21,7 @@ const REF_DATE = '2026-11-08'; // 이전 팀 판정 기준일(월즈 결승일)
 const ROLES = ['Top', 'Jungle', 'Mid', 'Bot', 'Support'];
 // GPR 팀명 → Leaguepedia 팀 페이지명 (스폰서명·표기 차이만)
 const ALIAS = {
-  GEN: 'Gen.G', KT: 'KT Rolster', JDG: 'JD Gaming', DK: 'Dplus Kia', IG: 'Invictus Gaming', C9: 'Cloud9',
+  GEN: 'Gen.G', VKS: 'Keyd Stars', KT: 'KT Rolster', JDG: 'JD Gaming', DK: 'Dplus Kia', IG: 'Invictus Gaming', C9: 'Cloud9',
   DCG: 'Deep Cross Gaming', WE: 'Team WE', TLAW: 'Team Liquid', LNG: 'LNG Esports', KRX: 'Kiwoom DRX',
   BRO: 'HANJIN BRION', EDG: 'EDward Gaming', SHG: 'Fukuoka SoftBank HAWKS gaming', RED: 'RED Canids',
   LOS: 'LØS', LEV: 'Leviatan',
@@ -232,3 +232,5 @@ fs.writeFileSync(outFile, JSON.stringify({
 }, null, 2) + '\n');
 console.log(`TPR: 산출 ${teams.length}팀(로스터 확정 ${teams.filter((t) => t.complete).length}) / 산출 불가 ${pending.length}팀 → lolTpr.json`);
 for (const t of teams) console.log(`${t.league.padEnd(5)} ${t.short.padEnd(5)} TPR ${t.tpr} ${t.complete ? '확정' : `잠정 ${t.roles}/5`} (${t.coverage}) ${t.players.map((p) => `${p.name}←${p.prevYear ?? ''}${p.prevTeam ?? '?'}:${p.prevGpr ?? '-'}×${p.weight}`).join(' ')}`);
+// 시즌 경기 결과 Elo 변동 반영(base = 위에서 계산한 TPR)
+(await import('child_process')).execFileSync('node', [path.join(__dirname, 'tprElo.mjs')], { stdio: 'inherit' });

@@ -116,25 +116,37 @@ code {
   background: var(--code-bg);
 }
 
-.msi-scroll {
+/* LoL 페이지(.lol-page)의 모든 스크롤바 = 대진표 스크롤바 디자인 */
+.msi-scroll,
+.lol-page *,
+html:has(.lol-page) {
   scrollbar-width: thin;
   scrollbar-color: rgba(232, 199, 126, 0.5) rgba(255, 255, 255, 0.05);
 }
 
-.msi-scroll::-webkit-scrollbar {
+.msi-scroll::-webkit-scrollbar,
+.lol-page *::-webkit-scrollbar,
+html:has(.lol-page)::-webkit-scrollbar {
   height: 8px;
+  width: 8px;
 }
 
-.msi-scroll::-webkit-scrollbar-track {
+.msi-scroll::-webkit-scrollbar-track,
+.lol-page *::-webkit-scrollbar-track,
+html:has(.lol-page)::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.05);
   border-radius: 4px;
 }
 
-.msi-scroll::-webkit-scrollbar-thumb {
+.msi-scroll::-webkit-scrollbar-thumb,
+.lol-page *::-webkit-scrollbar-thumb,
+html:has(.lol-page)::-webkit-scrollbar-thumb {
   background: rgba(232, 199, 126, 0.5);
   border-radius: 4px;
 }
 
-.msi-scroll::-webkit-scrollbar-thumb:hover {
+.msi-scroll::-webkit-scrollbar-thumb:hover,
+.lol-page *::-webkit-scrollbar-thumb:hover,
+html:has(.lol-page)::-webkit-scrollbar-thumb:hover {
   background: rgba(232, 199, 126, 0.75);
 }
