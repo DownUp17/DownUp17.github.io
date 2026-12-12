@@ -19,6 +19,7 @@ import { eraLogo } from '../utils/eraLogos';
 import { eraLogoByName, finalTeamName } from '../utils/teamEra';
 import stove2027 from '../data/lckStove2027.json';
 import tpr from '../data/lolTpr.json';
+import champDamage from '../data/lolChampDamage.json';
 import samsungBlueLogo from '../assets/samsung-blue.webp';
 import samsungWhiteLogo from '../assets/samsung-white.webp';
 import samsungOzoneLogo from '../assets/samsung-ozone.webp';
@@ -214,7 +215,9 @@ const PlayerPage = () => {
   const career = mergeCareer((playerCareers.players?.[playerId] || []).filter((c) => !NON_LEAGUE_KR(c.team)));
   // 2027 소속 확정: 같은 팀이면 현재 팀 기간을 2027까지, 다른 팀이면 별도 표시
   const t27 = CONTRACT_2027[String(p.name || '').trim().toLowerCase()] || extra?.short; // 로스터 이름 끝 공백("Cloud ") 있음
-  const stay27 = t27 && found && t27 === found.teamShort;
+  // 잔류 = 2027 팀이 지금 로스터 팀이고 경력 마지막 팀도 같은 구단일 때만. lolesports 로스터가 이미 새 팀으로 바뀐 이적생(예: BFX→KT)은 이적으로 처리
+  const curOrg = found && orgOf(team?.name || found.roster?.team?.name || found.teamShort);
+  const stay27 = t27 && found && t27 === found.teamShort && (!career.length || orgOf(career[career.length - 1].team) === curOrg);
   if (stay27 && career.length) career[career.length - 1] = { ...career[career.length - 1], to: 2027 };
   // 다른 팀과 2027 계약이 확정됐으면 그 팀(2027)을 이적 목록 맨 위에 둔다
   const next27 = t27 && !stay27 && (found || extra || s) ? { team: gprTeamMap[t27]?.name || t27, from: 2027, to: 2027 } : null;
@@ -307,6 +310,8 @@ const PlayerPage = () => {
               <Stat label="시야점수/분" value={st.vspm ?? '-'} />
               <Stat label="DMG 비중" value={pct(st.dmgShare)} />
               <Stat label="킬 관여" value={pct(st.kp)} />
+              {/* 챔피언에게 가한 피해/분(Leaguepedia, 주요 리그·국제대회) — 해당 연도 기록 없으면 숨김 */}
+              {(() => { const g = champDamage.players?.[stripTag(p.name).trim().toLowerCase()]?.[sel]; return g && <Stat label="DMG/분" value={g.dpm.toLocaleString()} sub={`주요 대회 ${g.g}경기`} />; })()}
             </div>
 
 

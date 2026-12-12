@@ -69,6 +69,17 @@ const PatchChart = ({ rows, selected, onSelect, champ }) => {
             </div>
             <span className="mt-1 text-[9px] text-white/40 font-mono truncate max-w-full">{k}</span>
             {CHANGE[patchChanges.patches[k]?.[ck]] && (() => { const [s, label, cls] = CHANGE[patchChanges.patches[k][ck]]; return <span title={`패치 ${k} ${label}`} className={`text-[10px] font-black leading-none mt-0.5 ${cls}`}>{s}</span>; })()}
+            {/* 대회에 안 쓰인 패치(직전 표시 패치와 이 패치 사이)의 상향·하향 — 칸 사이 경계에 작게 표시 */}
+            {i > 0 && (() => {
+              const [a, b] = [pts[i - 1][0], k].map(patchKey);
+              const skip = Object.keys(patchChanges.patches).filter((p) => { const [M, m] = patchKey(p); return M === b[0] && M === a[0] && m > a[1] && m < b[1] && CHANGE[patchChanges.patches[p][ck]]; }).sort((x, y) => patchCmp(y, x));
+              return skip.length > 0 && (
+                <span title={skip.map((p) => `패치 ${p} ${CHANGE[patchChanges.patches[p][ck]][1]} (대회 미사용)`).join('\n')}
+                  className="absolute left-0 -translate-x-1/2 top-[calc(7rem+1.1rem)] z-[1] flex flex-col items-center text-[9px] font-black leading-none opacity-70">
+                  {skip.map((p) => { const [sym, , cls] = CHANGE[patchChanges.patches[p][ck]]; return <span key={p} className={cls}>{sym}</span>; })}
+                </span>
+              );
+            })()}
             {/* 이 패치로 경기가 치러진 국제 대회 */}
             <div className="mt-1 flex flex-col items-center gap-0.5">
               {lgs.filter(isIntl).map((l) => (leagueLogo(l)

@@ -1,6 +1,6 @@
 // client/src/pages/TeamPage.jsx
 import React, { useEffect, useState } from 'react';
-import { kespaOnly } from '../utils/kespaOnly';
+import { kespaOnly, academyTeam } from '../utils/kespaOnly';
 import RoleIcon from '../components/RoleIcon';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
@@ -30,6 +30,8 @@ const statOf = (p) => (p?.id ? playerStats.players?.[p.id] : null);
 const STOVE_UNTIL = '2027-01-14';
 const ALL_PLAYERS = [...Object.values(rosters.rosters).flatMap((r) => r.players || []), ...Object.entries(extraPlayers.players).map(([id, p]) => ({ ...p, id }))];
 const TPR_ROLE = { Top: 'top', Jungle: 'jungle', Mid: 'mid', Bot: 'bottom', Support: 'support' };
+// 다른 팀과 2027 '계약'이 확정된 선수(로스터에 남아 있어도 이 팀 2군으로 치지 않음)
+const signedElsewhere = (name, short) => stove.teams.some((t) => t.short !== short && Object.values(t.players).flat().some((x) => x?.basis === '계약' && x.name.trim().toLowerCase() === name.trim().toLowerCase()));
 export const contracted2027 = (short) => {
   if (new Date().toISOString().slice(0, 10) >= STOVE_UNTIL) return null;
   // TPR 대상 팀이 아니면(계약 확정 선수 0명 등) 빈 로스터
@@ -70,8 +72,15 @@ const TeamPage = () => {
 
   // 포지션별 열 — 한 포지션에 여러 명이면 주전 먼저, 후보까지 모두.
   const c27 = contracted2027(teamShort);
-  const columns = ROLE_ORDER.map((role) => (c27 || (roster?.players || []).filter((x) => !kespaOnly(x.id)))
-    .filter((p) => p.role === role).sort((x, y) => (x.starter === false) - (y.starter === false)));
+  // 로스터는 1·2군 공용 → 2군(2군 팀 소속·KeSPA CUP만 출전·2027 미계약)도 모두 표시, 포지션마다 1군 먼저.
+  const all = roster?.players || [];
+  const pool = c27 ? [...c27, ...all.filter((x) => !c27.some((c) => c.name.toLowerCase() === x.name.trim().toLowerCase()) && !signedElsewhere(x.name, teamShort)).map((x) => ({ ...x, academy: true }))]
+    : all.map((x) => (kespaOnly(x.id) ? { ...x, academy: true } : x));
+  // 현재 로스터만 — 2군 표시 선수 중 경력(Leaguepedia) 마지막 팀이 다른 팀이면 이미 떠난 선수로 보고 제외
+  const base = (roster?.team?.name || team.name || '').toLowerCase();
+  const current = (p) => { const t = academyTeam(p.id)?.trim().toLowerCase(); return !p.academy || !t || !base || t.startsWith(base); };
+  const columns = ROLE_ORDER.map((role) => pool.filter((p) => p.role === role && current(p))
+    .sort((x, y) => (!!x.academy - !!y.academy) || ((x.starter === false) - (y.starter === false))));
   const starters = columns.flat();
   // 우승 경력 — API에 없어 수기 관리(lolTitles.json). 팀 약칭 → [{ name, detail }].
   const titles = teamTitles.titles?.[teamShort] || [];
@@ -151,7 +160,7 @@ const TeamPage = () => {
                       <div>골드/분 {statOf(p).gpm}</div>
                     </div>
                   )}
-                  {p.starter === false && <span className="mt-1 text-[10px] font-bold text-white/40 border border-white/15 rounded px-1">후보</span>}
+                  {p.academy ? <span className="mt-1 text-[10px] font-bold text-sky-300/70 border border-sky-300/30 rounded px-1">2군</span> : p.starter === false && <span className="mt-1 text-[10px] font-bold text-white/40 border border-white/15 rounded px-1">후보</span>}
                 </div>
               ))}</div>))}
             </div>

@@ -9,6 +9,7 @@ import sktT1No2Logo from '../assets/skt-t1-2.webp';
 import najinShieldLogo from '../assets/najin-shield.webp';
 import najinSwordLogo from '../assets/najin-sword.webp';
 import LiveMatches from '../components/LiveMatches';
+import { MatchButton, MatchYearContext } from '../components/MatchDetail';
 import { applyLiveScores } from '../utils/liveScores';
 import teamsAll from '../data/lolTeamsAll.json';
 import React, { useMemo, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -454,7 +455,7 @@ const DemaciaBracket = ({ columns, teams, msiSet, msiMatchIds, elimSet, elimMatc
         )}
         <div data-card-id={m.id} className="rounded-xl bg-white/5 border border-white/10 overflow-hidden">
           <MsiSlot s={toSlot(m.a, aWin, pred ? null : m.scoreA, m.aFlag, m.id)} predPct={pred?.pA} onTeamClick={onTeamClick} teamOverride={teamOverride} />
-          <div className="h-px bg-white/10" />
+          <div className="relative h-px bg-white/10"><MatchButton a={{ short: aShort, score: m.scoreA }} b={{ short: bShort, score: m.scoreB }} /></div>
           <MsiSlot s={toSlot(m.b, bWin, pred ? null : m.scoreB, m.bFlag, m.id)} predPct={pred?.pB} onTeamClick={onTeamClick} teamOverride={teamOverride} />
         </div>
       </div>
@@ -923,7 +924,7 @@ const MsiBracket = ({ rounds: roundsIn, totalRows, connectors: connData, cardPre
                       </div>
                     )}
                     <MsiSlot s={m.a} predPct={pred?.pA} onTeamClick={onTeamClick} teamOverride={teamOverride} />
-                    <div className="h-px bg-white/10" />
+                    <div className="relative h-px bg-white/10"><MatchButton a={m.a} b={m.b} /></div>
                     <MsiSlot s={m.b} predPct={pred?.pB} onTeamClick={onTeamClick} teamOverride={teamOverride} />
                   </div>
                 );
@@ -961,7 +962,7 @@ const MsiBracket = ({ rounds: roundsIn, totalRows, connectors: connData, cardPre
                     className="rounded-xl bg-white/5 border border-white/10 overflow-hidden"
                     style={{ position: 'absolute', top: cardTop, left: 0, right: 0 }}>
                     <MsiSlot s={m.a} predPct={pred?.pA} onTeamClick={onTeamClick} teamOverride={teamOverride} />
-                    <div className="h-px bg-white/10" />
+                    <div className="relative h-px bg-white/10"><MatchButton a={m.a} b={m.b} /></div>
                     <MsiSlot s={m.b} predPct={pred?.pB} onTeamClick={onTeamClick} teamOverride={teamOverride} />
                   </div>
                 </React.Fragment>
@@ -2923,6 +2924,24 @@ const PastSplitView = ({ comp, data, stage, onTeamClick, teamOverride: teamOverr
         );
       })())}
 
+      {/* 경기 일정(schedule: [{ day, time, a, b }]) — 순위표 아래 접이식 */}
+      {data.schedule && (
+        <details className="rounded-xl bg-white/5 border border-white/10">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-black text-[#E8C77E]">경기 일정 ({data.schedule.length}경기 · KST)</summary>
+          <div className="px-4 pb-4 max-w-md mx-auto">
+            {data.schedule.map((m, i) => (
+              <div key={i} className="flex items-center gap-2 py-1.5 border-b border-white/5 text-xs">
+                <span className="w-20 text-white/40 shrink-0">{m.day !== data.schedule[i - 1]?.day ? m.day : ''}</span>
+                <span className="w-10 font-mono text-white/40">{m.time}</span>
+                <span className="flex-1 text-right font-bold text-white/85">{m.a}</span>
+                <span className="text-white/30">vs</span>
+                <span className="flex-1 font-bold text-white/85">{m.b}</span>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+
       {bracketForStage && (
         <section>
           <div className="flex items-baseline gap-2 flex-wrap mb-4">
@@ -3189,7 +3208,8 @@ const LPL27_HOME = { 베이징: 'JDG', 상하이: 'IG', 쑤저우: 'LNG', 시안
 const LPL27_CUP = {
   name: '리그컵 · LPL 팀 + 도시영웅쟁패전 진출팀 · 4개 권역 그룹(베이징·상하이·쑤저우·시안) 홈 경기장 조별 풀리그, 조 1·2위 진출 → 8강 권역 교차 홈·어웨이 → 4강부터 더블 엘리 · 권역 예시 베이징 JDG·상하이 IG·쑤저우 LNG·시안 WE(나머지 팀 권역 추후 확정)', upcoming: true,
   regLabel: '그룹 스테이지', parallelGroups: true,
-  rows: ['베이징', '상하이', '쑤저우', '시안'].flatMap((g) => [{ rank: '-', team: LPL27_HOME[g], remark: '권역 확정', group: `${g} 그룹` }, ...[[1, '8강 진출'], [2, '8강 진출'], ['3~', '탈락']].map(([rank, remark]) => ({ rank, team: 'TBD', remark, group: `${g} 그룹` }))]),
+  // 경기 전 → 전원 공동 1위(0-0). shortcut: 참가 16팀(조당 4팀) 가정, 조 편성 발표 시 실제 팀으로 교체
+  rows: ['베이징', '상하이', '쑤저우', '시안'].flatMap((g) => [LPL27_HOME[g], 'TBD', 'TBD', 'TBD'].map((team) => ({ rank: 1, team, w: 0, l: 0, group: `${g} 그룹` }))),
   brackets: [
     { label: '8강', bracket: { totalRows: 8, rounds: [{ title: '홈·어웨이 2경기 세트 합산 (동점 시 블라인드 픽 단판)', matches: [['상하이 1위', '쑤저우 2위'], ['베이징 1위', '시안 2위'], ['쑤저우 1위', '베이징 2위'], ['시안 1위', '상하이 2위']].map(([a, b], i) => m27('8강', a, b, i * 2)) }], connectors: [] } },
     { label: '4강 이후', bracket: { totalRows: 4, rounds: [
@@ -3205,7 +3225,8 @@ const LPL27_CUP = {
 const lpl27League = (season, relegation, groups = relegation ? ['베이징·상하이 조', '쑤저우·시안 조'] : ['베이징·쑤저우 조', '상하이·시안 조']) => ({
   name: `${season} · 권역을 2개 조(${groups.join(' / ')})로 묶어 조별 싱글 라운드로빈 → 등봉조·풍기조·기사조 순위결정전 → 더블 엘리 플레이오프${relegation ? ' · 결승 진출 2팀 MSI(스페인 발렌시아) · 나머지 10팀 순위대로 배정 · 두 조 최하위는 열반조(附加赛) 잔류전' : ' · 두 조 최하위 직행 탈락'} · 리그컵과 같은 팀·권역`, upcoming: true,
   regLabel: '정규시즌', parallelGroups: true,
-  rows: groups.flatMap((g) => [...Object.entries(LPL27_HOME).filter(([c]) => g.includes(c)).map(([c, team]) => ({ rank: '-', team, remark: `${c} 권역`, group: g })), ...[[1, '등봉조'], [2, '등봉조'], [3, '풍기조'], [4, '풍기조'], [5, '기사조'], [6, '기사조'], ['7~', ''], ['최하위', relegation ? '잔류전' : '탈락']].map(([rank, remark]) => ({ rank, team: 'TBD', remark, group: g }))]),
+  // 경기 전 → 전원 공동 1위(0-0). shortcut: 조당 8팀 가정, 팀 확정 시 교체
+  rows: groups.flatMap((g) => [...Object.entries(LPL27_HOME).filter(([c]) => g.includes(c)).map(([, t]) => t), ...Array(6).fill('TBD')].map((team) => ({ rank: 1, team, w: 0, l: 0, group: g }))),
   brackets: [
     { label: '순위결정전', bracket: { totalRows: 6, rounds: [{ title: '등봉조 1·2위 승자조 2R · 3·4위 1R | 풍기조 1·2위 승자조 1R · 3·4위 패자조 | 기사조 1·2위 패자조 · 3·4위 탈락', matches: [m27('등봉조', '정규 1·2위', '정규 1·2위', 0), m27('풍기조', '정규 3·4위', '정규 3·4위', 2), m27('기사조', '정규 5·6위', '정규 5·6위', 4)] }], connectors: [] } },
     { label: '승자조', bracket: { totalRows: 4, rounds: [
@@ -3263,8 +3284,9 @@ const buildLck27 = (R) => {
       brackets: [{ label: '플레이-인', bracket: predictBracket27(cupPin, () => null) }, { label: '플레이오프', bracket: predictBracket27(lck26['LCK CUP'].playoffs, () => null) }],
     },
     'Road to MSI': {
-      name: '2027 스플릿 2 · 정규시즌 1·2R 상위 6팀 Road to MSI(Bo5) · 예측', upcoming: true, predicted: true,
-      brackets: [{ label: 'Road to MSI', bracket: predictBracket27(lck26['Road to MSI'].bracket, (s) => order[+(/^(\d+)위$/.exec(s)?.[1]) - 1]) }],
+      // 진출 6팀은 정규시즌 1·2R 결과로 정해짐 → 경기 전엔 대진을 채우지 않음(LCK CUP과 같게 TBD)
+      name: '2027 스플릿 2 · 정규시즌 1·2R 상위 6팀 Road to MSI(Bo5)', upcoming: true,
+      brackets: [{ label: 'Road to MSI', bracket: predictBracket27(lck26['Road to MSI'].bracket, () => null) }],
     },
     LCK: (() => {
       // 2026과 같은 단계(정규시즌 → 플레이-인 → 플레이오프 → 최종 순위). 정규시즌 표는 1·2R(18경기) 종료 전엔 10팀 한 표,
@@ -3325,6 +3347,18 @@ const DEFAULT_YEAR = { lpl: 2027 };
 const PAST_SUBTABS = pastEditionsData.subtabs || {};
 (PAST_SUBTABS['2027'] ??= {}).lpl ??= ['리그컵', '스프링', '잔류전', '서머'];
 PAST_SUBTABS['2027'].lck ??= ['LCK CUP', 'LCK', 'Road to MSI']; // 2025 표기 순서와 같게
+// 2027 LEC 윈터 — 10팀 싱글 라운드로빈(전 경기 Bo3) → 상위 6팀 더블 엘리 플레이오프(전 경기 Bo5). 라운드로빈은 순위표 + 하단 접이식 일정(Leaguepedia MatchSchedule, KST)
+const LEC27_WINTER = `2027-01-15 16:00 VIT GX|2027-01-15 18:15 MKOI KC|2027-01-16 16:00 SHFT NAVI|2027-01-16 18:15 G2 TH|2027-01-17 16:00 GX SK|2027-01-17 18:15 KC FNC|2027-01-18 16:00 TH SHFT|2027-01-18 18:15 FNC MKOI|2027-01-21 16:00 SHFT SK|2027-01-21 18:15 NAVI GX|2027-01-22 16:00 VIT FNC|2027-01-22 18:15 SK KC|2027-01-23 16:00 GX G2|2027-01-23 18:15 TH MKOI|2027-01-24 13:00 SK NAVI|2027-01-24 15:15 FNC SHFT|2027-01-24 17:30 MKOI VIT|2027-01-25 16:00 G2 SHFT|2027-01-25 18:15 KC TH|2027-01-28 16:00 VIT G2|2027-01-28 18:15 FNC TH|2027-01-29 16:00 SHFT VIT|2027-01-29 18:15 GX MKOI|2027-01-30 16:00 SK FNC|2027-01-30 18:15 NAVI KC|2027-01-31 13:00 GX SHFT|2027-01-31 15:15 MKOI NAVI|2027-01-31 17:30 G2 FNC|2027-02-01 16:00 TH SK|2027-02-01 18:15 KC GX|2027-02-04 16:00 SK MKOI|2027-02-04 18:15 FNC NAVI|2027-02-05 16:00 VIT TH|2027-02-05 18:15 G2 SK|2027-02-06 16:00 SHFT MKOI|2027-02-06 18:15 TH GX|2027-02-07 13:00 SK VIT|2027-02-07 15:15 GX FNC|2027-02-07 17:30 MKOI G2|2027-02-08 16:00 KC SHFT|2027-02-08 18:15 NAVI TH|2027-02-20 16:00 G2 NAVI|2027-02-20 18:15 VIT KC|2027-02-21 16:00 NAVI VIT|2027-02-21 18:15 KC G2`
+  .split('|').map((x) => { const [d, t, a, b] = x.split(' '); const k = new Date(`${d}T${t}:00Z`); k.setUTCHours(k.getUTCHours() + 9); return { at: +k, day: `${k.getUTCMonth() + 1}/${k.getUTCDate()} (${'일월화수목금토'[k.getUTCDay()]})`, time: k.toISOString().slice(11, 16), a, b }; })
+  .sort((x, y) => x.at - y.at);
+console.assert(LEC27_WINTER.length === 45, 'LEC 2027 윈터 45경기');
+// lolPastEditions(API 생성)의 2027 LEC는 빈 틀이 '종료'로 잡혀 덮어씀
+(PAST_STANDINGS['2027'] ??= {}).lec = {
+  Winter: { name: '윈터 · 10팀 싱글 라운드로빈(전 경기 Bo3, 1/16~2/22 KST) → 상위 6팀 더블 엘리 플레이오프(전 경기 Bo5, 2/27~) · 결승 3/14 · 베를린 Riot Games Arena', upcoming: true,
+    regLabel: '정규시즌', rows: ['FNC', 'G2', 'GX', 'KC', 'MKOI', 'NAVI', 'SHFT', 'SK', 'TH', 'VIT'].map((team) => ({ rank: 1, team, w: 0, l: 0 })),
+    brackets: [], schedule: LEC27_WINTER },
+};
+PAST_SUBTABS['2027'].lec = ['Winter'];
 // 과거 연도의 리그 서브탭 목록(없으면 단일 대회).
 // 대회 선택형(예: 2024 LCP=PCS/VCS)은 이벤트별 서브탭 목록({ev:[...]}) → 선택된 이벤트 기준.
 const pastSubTabs = (key, year, ev) => {
@@ -3438,7 +3472,8 @@ const PredictionPage = () => {
   // 대회 연도(에디션) 선택 — 서브탭/데이터 해석보다 먼저 필요. `?year=` 로 유지(현재 연도는 생략)
   const years = comp ? editionYears(comp.key) : [CURRENT_YEAR];
   const yearParam = Number(searchParams.get('year'));
-  const defaultYear = years.includes(DEFAULT_YEAR[comp?.key]) ? DEFAULT_YEAR[comp.key] : CURRENT_YEAR;
+  // 다음 시즌(2027) 탭에 일정·대진 데이터가 있으면 그 탭이 기본, 없으면(예정 안내뿐) 2026
+  const defaultYear = years.includes(CURRENT_YEAR + 1) && PAST_STANDINGS[String(CURRENT_YEAR + 1)]?.[comp?.key] ? CURRENT_YEAR + 1 : years.includes(DEFAULT_YEAR[comp?.key]) ? DEFAULT_YEAR[comp.key] : CURRENT_YEAR;
   const activeYear = years.includes(yearParam) ? yearParam : defaultYear;
   const isCurrentYear = activeYear === CURRENT_YEAR;
   const setActiveYear = (y) =>
@@ -3842,12 +3877,15 @@ const PredictionPage = () => {
         : (STAGE_TABS[`${comp.key}|${activeSub}`] || (!subTabs && STAGE_TABS[comp.key])))
     : null;
   // Road to MSI·선발전(대표 선발전)은 최종 순위 단계를 표기하지 않는다.
-  const noFinalStageSub = activeSub === 'Road to MSI' || /선발전/.test(activeSub || '');
+  // 아직 시작 안 한 대회(예측 아님)도 최종 순위 없음 — 미리 채워진 순위가 보이지 않게
+  const notStarted = pastFull && pastData?.upcoming && !pastData?.predicted;
+  const noFinalStageSub = activeSub === 'Road to MSI' || /선발전/.test(activeSub || '') || notStarted;
   const stageList = (stageListRaw && noFinalStageSub) ? stageListRaw.filter((s) => s !== '최종 순위') : stageListRaw;
   const showStages = !!stageList;
   const effFinished = !!(comp && (subStatus || comp.status) === 'finished');
   const rawDefaultStage = comp && (
-    (pastFull || isPastSplit) ? (comp.key === 'ewc' ? (STAGE_DEFAULT.ewc || '플레이오프') : '최종 순위')
+    notStarted ? (pastData.regLabel || '정규시즌')
+    : (pastFull || isPastSplit) ? (comp.key === 'ewc' ? (STAGE_DEFAULT.ewc || '플레이오프') : '최종 순위')
       : (effFinished && Array.isArray(stageList) && stageList.includes('최종 순위')) ? '최종 순위'
         : (STAGE_DEFAULT[`${comp.key}|${activeSub}`] || (!subTabs && STAGE_DEFAULT[comp.key]))
   );
@@ -3910,6 +3948,7 @@ const PredictionPage = () => {
   const stDisplay = activeYear > CURRENT_YEAR ? statusMeta.upcoming : !isCurrentYear ? statusMeta.finished : st;
 
   return (
+    <MatchYearContext.Provider value={activeYear}>
     <div className="lol-page min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-4 md:p-6 text-white">
       <div className="w-full">
         <div className="flex items-center gap-3 mb-8">
@@ -4169,6 +4208,7 @@ const PredictionPage = () => {
         />
       )}
     </div>
+    </MatchYearContext.Provider>
   );
 };
 

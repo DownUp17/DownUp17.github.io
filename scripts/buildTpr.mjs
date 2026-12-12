@@ -83,11 +83,11 @@ if (unknown.length) throw new Error(`Leaguepedia에 없는 팀명(ALIAS 보완 �
 // 공식 발표됐지만 Leaguepedia에 아직 반영 안 된 계약 (사용자 지정). Leaguepedia가 따라오면 해당 항목 삭제.
 const MANUAL = [
   { ID: 'Viper', OverviewPage: 'Viper (Park Do-hyeon)', Team: 'Kiwoom DRX', Role: 'Bot' }, // 2026-12-04 KRX 공식 발표
-  // KRX만 예외: 스토브리그 '유력' 선수로 예측 (사용자 지정 2026-12-04, lckStove2027.json 기준) — 발표되면 위 계약 항목으로 옮길 것
-  { ID: 'Haetae', OverviewPage: 'Haetae', Team: 'Kiwoom DRX', Role: 'Top', predicted: true },
-  { ID: 'Lucid', OverviewPage: 'Lucid (Choi Yong-hyeok)', Team: 'Kiwoom DRX', Role: 'Jungle', predicted: true },
-  { ID: 'Scout', OverviewPage: 'Scout', Team: 'Kiwoom DRX', Role: 'Mid', predicted: true },
-  { ID: 'Duro', OverviewPage: 'Duro', Team: 'Kiwoom DRX', Role: 'Support', predicted: true },
+  // 2026-12-04 KRX 공식 발표(인벤·쿠키뉴스) — 예측에서 계약으로 전환
+  { ID: 'Haetae', OverviewPage: 'Haetae', Team: 'Kiwoom DRX', Role: 'Top'},
+  { ID: 'Lucid', OverviewPage: 'Lucid (Choi Yong-hyeok)', Team: 'Kiwoom DRX', Role: 'Jungle'},
+  { ID: 'Scout', OverviewPage: 'Scout', Team: 'Kiwoom DRX', Role: 'Mid'},
+  { ID: 'Duro', OverviewPage: 'Duro', Team: 'Kiwoom DRX', Role: 'Support'},
 ];
 const players = [...MANUAL, ...(await cargo({
   tables: 'Players', fields: 'ID,OverviewPage,Team,Role,IsSubstitute',

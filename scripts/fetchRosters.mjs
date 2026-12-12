@@ -219,6 +219,8 @@ async function main() {
 
   const rosters = {};
   const shorts = Object.keys(TEAM_IDS);
+  // 같은 약칭의 2군(활동 중) — 로스터는 1·2군 공용이라 2군 선수도 합쳐서 표시(academy: true)
+  const allTeams = (await api('getTeams?hl=ko-KR').catch(() => null))?.data?.teams || [];
 
   for (const short of shorts) {
     const id = TEAM_IDS[short];
@@ -262,6 +264,13 @@ async function main() {
       const c27 = new Set((STOVE27.teams.find((t) => t.short === team.code)?.players ? Object.values(STOVE27.teams.find((t) => t.short === team.code).players).flat() : []).filter((p) => p?.basis === '계약').map((p) => p.name.trim().toLowerCase()));
       if (c27.size) { for (const p of players) p.starter = c27.has(p.name.toLowerCase()); players.sort((a, b) => (ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role)) || (b.starter - a.starter)); }
       for (const p of players) delete p._role;
+      const have = new Set(players.map((p) => p.id));
+      for (const at of allTeams.filter((x) => x.code === team.code && x.id !== team.id && x.status === 'active')) {
+        for (const p of (at.players ?? []).filter((q) => ROLE_ORDER.includes(q.role) && !have.has(q.id) && !/test\d*$/i.test(q.summonerName))) {
+          have.add(p.id);
+          players.push({ id: p.id, name: NAME_FIX[p.summonerName] || p.summonerName, firstName: p.firstName || '', lastName: p.lastName || '', role: p.role, image: (p.image || '').replace(/^http:\/\//, 'https://'), starter: false, academy: true, academyTeam: at.name });
+        }
+      }
 
       // getTeams 팀 정보(공식 로고·배경·소속 리그·활동 상태) — 팀 페이지 로고 대체·리그 표기용
       const https = (u) => (u || '').replace(/^http:\/\//, 'https://');
@@ -290,7 +299,8 @@ async function main() {
       const img = https2(t.image);
       if (!byName[t.name]) byName[t.name] = img;
       const prev = byCode[t.code];
-      if (!prev || (prev.status !== 'active' && t.status === 'active')) byCode[t.code] = { name: t.name, image: img, status: t.status };
+      const acad = (x) => /academy|challengers|youth|junior|itero|rookies|trainee/i.test(x.name); // 같은 약칭의 2군보다 1군 우선
+      if (!prev || (prev.status !== 'active' && t.status === 'active') || (prev.status === t.status && acad(prev) && !acad(t))) byCode[t.code] = { name: t.name, image: img, status: t.status };
     }
     const slim = Object.fromEntries(Object.entries(byCode).map(([c, v]) => [c, [v.name, v.image]]));
     writeFileSync(resolve(__dirname, '../client/src/data/lolTeamsAll.json'), JSON.stringify({ updatedAt: new Date().toISOString().slice(0, 10), byCode: slim, byName }) + '\n');

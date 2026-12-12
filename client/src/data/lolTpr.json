@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T07:25:41.035Z",
+  "generatedAt": "2026-12-12T14:30:07.375Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
@@ -1285,39 +1285,6 @@
       "eloGames": 0
     },
     {
-      "short": "LNG",
-      "name": "Suzhou LNG Esports",
-      "league": "LPL",
-      "tpr": 1236,
-      "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
-      "players": [
-        {
-          "role": "Top",
-          "name": "sheer",
-          "prevTeam": "LNG",
-          "prevYear": 2026,
-          "prevGpr": 1236,
-          "games": 56,
-          "teamGames": 56,
-          "weight": 1
-        },
-        {
-          "role": "Mid",
-          "name": "Nia",
-          "prevTeam": "LNG",
-          "prevYear": 2026,
-          "prevGpr": 1236,
-          "games": 14,
-          "teamGames": 56,
-          "weight": 0.25
-        }
-      ],
-      "base": 1236,
-      "eloGames": 0
-    },
-    {
       "short": "CFO",
       "name": "CTBC Flying Oyster",
       "league": "LCP",
@@ -2147,6 +2114,11 @@
       "filled": 1
     },
     {
+      "short": "LNG",
+      "league": "LPL",
+      "filled": 1
+    },
+    {
       "short": "LYON",
       "league": "LCS",
       "filled": 0
@@ -2192,5 +2164,5 @@
       "filled": 0
     }
   ],
-  "eloUpdatedAt": "2026-12-11T07:25:41.468Z"
+  "eloUpdatedAt": "2026-12-12T14:30:08.226Z"
 }
