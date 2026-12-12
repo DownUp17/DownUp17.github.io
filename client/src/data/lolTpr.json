@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T14:30:07.375Z",
+  "generatedAt": "2026-12-12T14:43:18.733Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
@@ -305,7 +305,6 @@
       "league": "LCK",
       "tpr": 1466,
       "complete": true,
-      "predicted": true,
       "roles": 5,
       "coverage": "4/5",
       "players": [
@@ -315,7 +314,6 @@
           "prevTeam": "T1 Esports Academy",
           "prevYear": 2026,
           "prevGpr": null,
-          "predicted": true,
           "games": 0,
           "teamGames": 0,
           "weight": 1
@@ -326,7 +324,6 @@
           "prevTeam": "DK",
           "prevYear": 2026,
           "prevGpr": 1427,
-          "predicted": true,
           "games": 150,
           "teamGames": 153,
           "weight": 0.98
@@ -337,7 +334,6 @@
           "prevTeam": "NS",
           "prevYear": 2026,
           "prevGpr": 1216,
-          "predicted": true,
           "games": 95,
           "teamGames": 95,
           "weight": 1
@@ -358,7 +354,6 @@
           "prevTeam": "GEN",
           "prevYear": 2026,
           "prevGpr": 1610,
-          "predicted": true,
           "games": 134,
           "teamGames": 134,
           "weight": 1
@@ -2164,5 +2159,5 @@
       "filled": 0
     }
   ],
-  "eloUpdatedAt": "2026-12-12T14:30:08.226Z"
+  "eloUpdatedAt": "2026-12-12T14:43:19.636Z"
 }
