@@ -101,6 +101,35 @@ app.get('/api/lol/live', async (req, res) => {
   }
 });
 
+// 6. LoL 전적 검색 (KR 서버) — Riot ID(이름#태그) → 랭크 + 최근 20경기
+const riot = async (url) => {
+  const r = await fetch(url, { headers: { 'X-Riot-Token': process.env.RIOT_API_KEY } });
+  if (!r.ok) { const e = new Error(`Riot ${r.status}`); e.status = r.status; throw e; }
+  return r.json();
+};
+app.get('/api/lol/summoner', async (req, res) => {
+  if (!process.env.RIOT_API_KEY) return res.status(503).json({ message: 'RIOT_API_KEY 미설정' });
+  const [name, tag] = String(req.query.id || '').split('#').map(s => s.trim());
+  if (!name || !tag) return res.status(400).json({ message: '이름#태그 형식으로 입력하세요.' });
+  try {
+    const acc = await riot(`https://asia.api.riotgames.com/riot/account/v1/accounts/by-riot-id/${encodeURIComponent(name)}/${encodeURIComponent(tag)}`);
+    const [ranks, ids] = await Promise.all([
+      riot(`https://kr.api.riotgames.com/lol/league/v4/entries/by-puuid/${acc.puuid}`),
+      riot(`https://asia.api.riotgames.com/lol/match/v5/matches/by-puuid/${acc.puuid}/ids?count=20`),
+    ]);
+    const matches = await Promise.all(ids.map(id => riot(`https://asia.api.riotgames.com/lol/match/v5/matches/${id}`).then(m => {
+      const p = m.info.participants.find(x => x.puuid === acc.puuid);
+      return { id, queueId: m.info.queueId, duration: m.info.gameDuration, endedAt: m.info.gameEndTimestamp,
+        champion: p.championName, championId: p.championId, win: p.win, kills: p.kills, deaths: p.deaths, assists: p.assists,
+        cs: p.totalMinionsKilled + p.neutralMinionsKilled, position: p.teamPosition };
+    })));
+    res.set('Cache-Control', 'public, max-age=60');
+    res.json({ gameName: acc.gameName, tagLine: acc.tagLine, ranks, matches });
+  } catch (err) {
+    res.status(err.status === 404 ? 404 : 502).json({ message: err.status === 404 ? '소환사를 찾을 수 없습니다.' : '전적을 가져오지 못했습니다.', detail: err.message });
+  }
+});
+
 // Vercel 배포용 export
 module.exports = app;
 

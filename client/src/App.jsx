@@ -12,6 +12,8 @@ import AbilityDetailPage from './pages/AbilityDetailPage';
 import PredictionPage from './pages/PredictionPage';
 import TeamPage from './pages/TeamPage';
 import PlayerPage from './pages/PlayerPage';
+import LolStatsPage from './pages/LolStatsPage';
+import lolEsportsLogo from './assets/lolesports-logo.png';
 // 자료실·챔피언 페이지는 기록 데이터(수 MB)가 커서 들어갈 때만 불러옴
 const LibraryPage = React.lazy(() => import('./pages/LibraryPage'));
 const ChampionPage = React.lazy(() => import('./pages/ChampionPage'));
@@ -409,13 +411,14 @@ const MainHome = ({ articles, searchQuery, setSearchQuery }) => (
 
 const ALL_SPORTS = [
   { key: 'pokemon', label: '포켓몬', icon: Swords, color: '#005596', beta: true },
-  { key: 'lol', label: 'LoL Esports', icon: Gamepad2, color: '#C8963E' },
+  { key: 'lol', label: 'LoL Esports', icon: Gamepad2, img: lolEsportsLogo, color: '#C8963E' },
+  { key: 'lolstats', label: 'LoL', icon: Search, color: '#0AC8B9', beta: true },
 ];
 // beta 환경이 아니면 beta 종목(포켓몬)을 제외한다.
 const SPORTS = ALL_SPORTS.filter(s => IS_BETA || !s.beta);
 
 // 종목 전환 시 이동할 기본 페이지
-const SPORT_HOME = { pokemon: '/', lol: '/lol/prediction' };
+const SPORT_HOME = { pokemon: '/', lol: '/lol/prediction', lolstats: '/lol/stats' };
 
 const SportSwitcher = ({ sport, setSport }) => {
   const [open, setOpen] = useState(false);
@@ -439,7 +442,7 @@ const SportSwitcher = ({ sport, setSport }) => {
         className="flex items-center gap-2 pl-3 pr-2 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 transition-all text-sm font-bold text-gray-700"
         style={{ color: current.color }}
       >
-        <Icon size={16} />
+        {current.img ? <img src={current.img} alt="" width={16} height={16} /> : <Icon size={16} />}
         <span>{current.label}</span>
         <ChevronDown size={15} className={`text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -455,7 +458,7 @@ const SportSwitcher = ({ sport, setSport }) => {
                 className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold transition-colors ${active ? 'bg-gray-50' : 'hover:bg-gray-50'}`}
                 style={{ color: s.color }}
               >
-                <SIcon size={17} />
+                {s.img ? <img src={s.img} alt="" width={17} height={17} /> : <SIcon size={17} />}
                 <span className="flex-1 text-left">{s.label}</span>
                 {active && <Check size={16} className="text-gray-400" />}
               </button>
@@ -506,6 +509,8 @@ const App = () => {
                   <Link to="/battle" className="hover:text-[#005596] transition-colors">배틀 정보</Link>
                   <Link to="/community" className="hover:text-[#005596] transition-colors">커뮤니티</Link>
                 </>
+              ) : sport === 'lolstats' ? (
+                <Link to="/lol/stats" className="hover:text-[#0AC8B9] transition-colors">전적 검색</Link>
               ) : (
                 <><Link to="/lol/prediction" className="hover:text-[#C8963E] transition-colors">대회진행</Link><Link to="/lol/library" className="hover:text-[#C8963E] transition-colors">데이터베이스</Link></>
               )}
@@ -524,7 +529,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={sport === 'pokemon'
             ? <MainHome articles={articles} searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-            : <Navigate to="/lol/prediction" replace />} />
+            : <Navigate to={SPORT_HOME[sport] || '/lol/prediction'} replace />} />
 
           {/* 포켓몬 라우트는 beta 환경에서만 등록 (totaldu에서는 비노출) */}
           {IS_BETA && (
@@ -553,6 +558,7 @@ const App = () => {
           <Route path="/lol/prediction/player/:playerId" element={<PlayerPage />} />
           <Route path="/lol/library" element={<React.Suspense fallback={null}><LibraryPage /></React.Suspense>} />
           <Route path="/lol/library/champion/:name" element={<React.Suspense fallback={null}><ChampionPage /></React.Suspense>} />
+          {IS_BETA && <Route path="/lol/stats" element={<LolStatsPage />} />}
           <Route path="/lol/prediction" element={<PredictionPage />} />
           <Route path="/lol/prediction/:tab" element={<PredictionPage />} />
         </Routes>
