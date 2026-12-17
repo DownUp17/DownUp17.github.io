@@ -665,6 +665,15 @@
       "id": "99566404585387054",
       "players": [
         {
+          "id": "110660139298018837",
+          "name": "Kangin",
+          "firstName": "Kangin",
+          "lastName": "Choi",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/1769090667320_image6-2026-01-22T150401.262.png",
+          "starter": false
+        },
+        {
           "id": "106267599829820917",
           "name": "Lucid",
           "firstName": "Yonghyeok",
@@ -672,6 +681,15 @@
           "role": "jungle",
           "image": "https://static.lolesports.com/players/1778842716183_LCK_DK_Lucid_F.PNG",
           "starter": true
+        },
+        {
+          "id": "109619813466553788",
+          "name": "DDoiV",
+          "firstName": "Moonyoung",
+          "lastName": "Bang",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/1769089231683_image6-2026-01-22T143929.578.png",
+          "starter": false
         },
         {
           "id": "98767975951139628",
@@ -707,6 +725,24 @@
           "lastName": "Tran",
           "role": "bottom",
           "image": "https://static.lolesports.com/players/1769088600339_image6-2026-01-22T142919.845.png",
+          "starter": false
+        },
+        {
+          "id": "107454956790371682",
+          "name": "Duro",
+          "firstName": "Mingyu",
+          "lastName": "Ju",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1778842969792_LCK_GEN_Duro_F.PNG",
+          "starter": true
+        },
+        {
+          "id": "108205129853202408",
+          "name": "Minous",
+          "firstName": "Minwoo",
+          "lastName": "Kang",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1769088440171_image6-2026-01-22T142652.779.png",
           "starter": false
         }
       ],
