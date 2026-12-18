@@ -159,3 +159,15 @@ html:has(.lol-page) {
 html:has(.lol-page)::-webkit-scrollbar-track {
   background: #161f33;
 }
+
+/* LoL 순위표: 마지막 행 구분선 제거, 헤더는 바닥선에 맞춤 */
+.lol-page tbody tr:last-child { border-bottom-color: transparent; }
+.lol-page thead th { vertical-align: bottom; }
+
+/* LoL(어두운) 페이지에선 하단 푸터도 어둡게 — 흰 띠로 끊기지 않게 */
+html:has(.lol-page) .site-footer { background: #0a1428; border-top-color: rgba(255,255,255,0.06); }
+html:has(.lol-page) .site-footer .ft-badge { background: #fff; color: #0a1428; }
+html:has(.lol-page) .site-footer .ft-ink { color: #fff; }
+html:has(.lol-page) .site-footer .ft-muted { color: rgba(255,255,255,0.35); }
+html:has(.lol-page) .site-footer .ft-link { color: rgba(255,255,255,0.55); border-color: rgba(255,255,255,0.1); }
+html:has(.lol-page) .site-footer .ft-link:hover { color: #fff; border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }

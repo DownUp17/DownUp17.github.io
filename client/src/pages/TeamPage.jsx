@@ -160,7 +160,7 @@ const TeamPage = () => {
                       <div>골드/분 {statOf(p).gpm}</div>
                     </div>
                   )}
-                  {p.academy ? <span className="mt-1 text-[10px] font-bold text-sky-300/70 border border-sky-300/30 rounded px-1">2군</span> : p.starter === false && <span className="mt-1 text-[10px] font-bold text-white/40 border border-white/15 rounded px-1">후보</span>}
+                  {!p.academy && p.starter === false && <span className="mt-1 text-[10px] font-bold text-white/40 border border-white/15 rounded px-1">후보</span>}
                 </div>
               ))}</div>))}
             </div>

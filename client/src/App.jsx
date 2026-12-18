@@ -501,8 +501,6 @@ const App = () => {
     <BrowserRouter>
       <div className="min-h-screen bg-[#F9FAFB] flex flex-col font-sans">
         <header className="sticky top-0 z-50 h-16 bg-white/75 backdrop-blur-xl backdrop-saturate-150 border-b border-[#0F1222]/[0.06]">
-          {/* 종목 상징색 1px 라인 — 헤더의 유일한 강조 */}
-          <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: `linear-gradient(90deg, transparent, ${nav.accent} 30%, ${nav.accent} 70%, transparent)` }} />
           <div className="max-w-7xl mx-auto px-4 md:px-6 h-full w-full flex items-center gap-6">
             <Link to="/" className="flex items-center gap-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4" style={{ outlineColor: nav.accent }}>
               <span className="bg-[#0F1222] text-white px-2 py-0.5 rounded-md text-[11px] font-black tracking-[0.18em]">TOTAL</span>
@@ -567,28 +565,30 @@ const App = () => {
           <Route path="/lol/prediction/:tab" element={<PredictionPage />} />
         </Routes>
 
-        <footer className="relative z-10 mt-auto py-12 bg-white text-center border-t border-gray-100">
-          <div className="flex items-center justify-center gap-6 mb-4">
-            <span className="flex items-center gap-1.5 text-gray-400 text-xs">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-                <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.364l-6.545-4.636v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.273l6.545-4.636 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
-              </svg>
-              totaldu17@gmail.com
-            </span>
-            <a href="https://x.com/down_up17" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gray-400 hover:text-gray-600 transition-colors text-xs">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-              down_up17
-            </a>
-            <a href="https://instagram.com/total_du" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gray-400 hover:text-gray-600 transition-colors text-xs">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
-              </svg>
-              total_du
-            </a>
+        <footer className="site-footer relative z-10 mt-auto bg-white border-t border-[#0F1222]/[0.06]">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 py-8 flex flex-col sm:flex-row items-center sm:justify-between gap-5">
+            <div className="flex flex-col items-center sm:items-start gap-1.5">
+              <span className="flex items-center gap-1.5">
+                <span className="ft-badge bg-[#0F1222] text-white px-1.5 py-px rounded text-[9px] font-black tracking-[0.18em]">TOTAL</span>
+                <span className="ft-ink text-base font-black tracking-[-0.03em] text-[#0F1222]">DU</span>
+              </span>
+              <p className="ft-muted text-xs text-[#0F1222]/40">© 2026 TotalDU</p>
+            </div>
+            <nav aria-label="연락처" className="flex flex-wrap items-center justify-center gap-2">
+              {[
+                ['mailto:totaldu17@gmail.com', 'totaldu17@gmail.com', 'M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.364l-6.545-4.636v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.273l6.545-4.636 1.528-1.145C21.69 2.28 24 3.434 24 5.457z'],
+                ['https://x.com/down_up17', 'down_up17', 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'],
+                ['https://instagram.com/total_du', 'total_du', 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z'],
+              ].map(([href, label, d]) => (
+                <a key={href} href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+                  className="ft-link flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#0F1222]/[0.08] text-xs font-medium text-[#0F1222]/55 hover:text-[#0F1222] hover:border-[#0F1222]/20 hover:bg-[#0F1222]/[0.03] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8963E]">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true"><path d={d} /></svg>
+                  {label}
+                </a>
+              ))}
+            </nav>
           </div>
-          <p className="text-gray-400 text-sm font-medium">2026 TotalDU</p>        </footer>
+        </footer>
       </div>
     </BrowserRouter>
   );

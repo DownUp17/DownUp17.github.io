@@ -67,9 +67,9 @@ const GprTable = ({ showIntro = true, selectedTeam, onTeamClick }) => {
       )}
     </div>
     <div className="overflow-x-auto">
-      <table className="w-full text-sm border-collapse">
+      <table className="w-full text-sm border-collapse tabular-nums">
         <thead>
-          <tr className="text-white/40 text-xs border-b border-white/10">
+          <tr className="text-white/35 text-[11px] tracking-[0.04em] border-b border-white/[0.08]">
             <th className="text-center font-bold py-2 px-2 w-10">#</th>
             <th className="text-left font-bold py-2 pr-2">팀</th>
             <th className="text-center font-bold py-2 px-2">리그</th>
@@ -84,7 +84,7 @@ const GprTable = ({ showIntro = true, selectedTeam, onTeamClick }) => {
             return (
               <tr
                 key={t.short}
-                className={`border-b border-white/5 cursor-pointer transition-colors ${selectedTeam === t.short ? 'bg-white/10' : 'hover:bg-white/5'}`}
+                className={`border-b border-white/[0.04] cursor-pointer transition-colors ${selectedTeam === t.short ? 'bg-white/10' : 'hover:bg-white/5'}`}
                 onClick={() => onTeamClick?.(t.short)}
               >
                 <td className="py-2 px-2 text-center text-white/40 font-mono">{gprRankByShort[t.short]}</td>
