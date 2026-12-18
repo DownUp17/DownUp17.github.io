@@ -2,10 +2,12 @@
 //   로고 이력은 같은 그림 재업로드를 제거하고, 바뀐 시점을 대회 시즌(연도.스플릿 1~3)으로 묶어 둔다.
 import data from '../data/lolTeamEra.json';
 
-// 세부 대회명 → 그 해 스플릿 순서(1: 연초 · 2: 중반 · 3: 하반기/국제전). 모르면 3(그 해 마지막 로고).
+// 세부 대회명 → 그 해 스플릿 순서(1: 연초 · 2: 중반 · 3: 하반기/국제전 · 4: 연말 개막 Winter). 모르면 3(그 해 마지막 로고).
+//   Winter(2012·2013 LCK)는 11월 개막(Champions Winter 2012-13·2013-14)이라 그 해 11월 개명 뒤 이름을 써야 함.
 export const splitOf = (sub) => {
   if (!sub) return 3;
-  if (/LCK CUP|Split 1|Spring|Kickoff|Versus|Lock-?In|Winter|Opening|Etapa 1|Copa/i.test(sub)) return 1;
+  if (/Winter/i.test(sub)) return 4;
+  if (/LCK CUP|Split 1|Spring|Kickoff|Versus|Lock-?In|Opening|Etapa 1|Copa/i.test(sub)) return 1;
   if (/Split 2|Summer|Mid|Road to MSI|Closing|Etapa 2|First Stand/i.test(sub)) return 2;
   return 3;
 };
@@ -32,7 +34,7 @@ export const finalTeamName = (name) => {
 };
 
 // 그 시즌(연도·스플릿) 당시 팀 이름 — Leaguepedia TeamRenames를 거꾸로 따라감. eraNames: 현재 이름 → [[개명일, 이전 이름], …](최신순)
-const SPLIT_DATE = { 1: '-01-15', 2: '-05-15', 3: '-10-01' }; // 스플릿 시작 무렵
+const SPLIT_DATE = { 1: '-01-15', 2: '-05-15', 3: '-10-01', 4: '-12-01' }; // 스플릿 시작 무렵
 export const eraTeamName = (name, year, split = 3) => {
   const hs = data.eraNames?.[name?.trim()];
   if (!hs || !year) return null;

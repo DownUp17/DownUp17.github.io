@@ -356,7 +356,7 @@ const matchPrediction = (a, b) => {
 const MsiSlot = ({ s, predPct, onTeamClick, teamOverride }) => {
   // MSI(토너먼트) 진출 = 금색, 하위 라운드 승자 = 파랑, 탈락 = 빨강 배경
   const accent = s?.msi ? '#E8C77E' : s?.win ? '#60A5FA' : null;
-  const bg = s?.msi ? 'rgba(232,199,126,0.16)' : s?.win ? 'rgba(96,165,250,0.14)' : s?.elim ? 'rgba(248,113,113,0.18)' : 'transparent';
+  const bg = s?.msi ? 'rgba(232,199,126,0.16)' : s?.win ? 'rgba(96,165,250,0.24)' : s?.elim ? 'rgba(248,113,113,0.18)' : 'transparent';
   const label = s?.seed || s?.label || '';
   const ov = (s?.short && teamOverride?.[s.short]) || {};
   const tag = ov.tag || s?.short;
@@ -453,7 +453,7 @@ const DemaciaBracket = ({ columns, teams, msiSet, msiMatchIds, elimSet, elimMatc
           {showDate && (m.day || m.time) && <span className="text-white/30 normal-case font-normal ml-auto">{[m.day?.replace(/^(\d+)-(\d+)$/, '$1/$2'), m.time].filter(Boolean).join(' ')}</span>}
         </span>
         )}
-        <div data-card-id={m.id} className="relative rounded-lg bg-[#111a2d] border border-white/[0.08] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_20px_-12px_rgba(0,0,0,0.8)]">
+        <div data-card-id={m.id} className="relative rounded-lg bg-[#232733] border border-white/[0.14] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_20px_-12px_rgba(0,0,0,0.8)]">
           <MsiSlot s={toSlot(m.a, aWin, pred ? null : m.scoreA, m.aFlag, m.id)} predPct={pred?.pA} onTeamClick={onTeamClick} teamOverride={teamOverride} />
           <div className="h-px bg-white/10"><MatchButton a={{ short: aShort, score: m.scoreA }} b={{ short: bShort, score: m.scoreB }} /></div>
           <MsiSlot s={toSlot(m.b, bWin, pred ? null : m.scoreB, m.bFlag, m.id)} predPct={pred?.pB} onTeamClick={onTeamClick} teamOverride={teamOverride} />
@@ -518,7 +518,7 @@ const DemaciaBracket = ({ columns, teams, msiSet, msiMatchIds, elimSet, elimMatc
     const sorted = list.slice().sort((x, y) => wins[y] - wins[x] || losses[x] - losses[y] || diff[y] - diff[x]);
     const rows = sorted.length > 0 ? sorted.map((short) => ({ short, w: wins[short], l: losses[short], d: diff[short] })) : [null, null, null];
     return (
-      <div className="mt-1 relative rounded-lg bg-[#111a2d] border border-white/[0.08] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_20px_-12px_rgba(0,0,0,0.8)]">
+      <div className="mt-1 relative rounded-lg bg-[#232733] border border-white/[0.14] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_20px_-12px_rgba(0,0,0,0.8)]">
         <div className="px-2.5 py-1.5 bg-white/10 text-[10px] font-black text-white/70 uppercase tracking-wider">순위표</div>
         {rows.map((r, i) => {
           const rank = i + 1;
@@ -777,7 +777,31 @@ const alignSlotsToConnectors = (rounds, conns) => {
   }
   return out;
 };
-const MsiBracket = ({ rounds: roundsIn, totalRows, connectors: connData, cardPrefix = '', wrapScroll = true, onTeamClick, groupGap = false, teamOverride }) => {
+// totalRows/startRow 없는 대진(예: FST 녹아웃)도 공통 그리드 템플릿으로 — 1라운드는 2칸 간격,
+//   다음 라운드는 경기 수가 절반이면 두 이전 경기 사이 가운데, 같으면 같은 줄, 그 외엔 세로 가운데 정렬.
+const autoGridRows = (rounds) => {
+  let prev = null;
+  const out = rounds.map((r) => {
+    const n = r.matches.length;
+    const rows = r.matches.map((m, i) => {
+      if (!prev) return i * 2;
+      if (prev.length === 2 * n) return (prev[2 * i] + prev[2 * i + 1]) / 2;
+      if (prev.length === n) return prev[i];
+      const mid = (prev[0] + prev[prev.length - 1]) / 2;
+      return mid - (n - 1) + i * 2;
+    });
+    const lo = Math.min(...rows, 0);
+    prev = rows.map((x) => x - lo);
+    return { ...r, matches: r.matches.map((m, i) => ({ ...m, startRow: prev[i] })) };
+  });
+  return { rounds: out, totalRows: Math.max(...out.flatMap((r) => r.matches.map((m) => m.startRow))) + 1 };
+};
+console.assert(autoGridRows([{ matches: [{}, {}] }, { matches: [{}] }]).rounds[1].matches[0].startRow === 1, 'autoGridRows');
+
+const MsiBracket = ({ rounds: roundsIn0, totalRows: totalRows0, connectors: connData, cardPrefix = '', wrapScroll = true, onTeamClick, groupGap = false, teamOverride }) => {
+  const auto = useMemo(() => (!totalRows0 && !groupGap && roundsIn0?.length ? autoGridRows(roundsIn0) : null), [roundsIn0, totalRows0, groupGap]);
+  const roundsIn = auto ? auto.rounds : roundsIn0;
+  const totalRows = auto ? auto.totalRows : totalRows0;
   const rounds = useMemo(() => markFinalLosers(alignSlotsToConnectors(roundsIn, connData)), [roundsIn, connData]);
   const useGrid = !!totalRows;
   const colH = useGrid ? gridSlotTop(totalRows - 1) + 2 * ACTUAL_SLOT_H + 2 : undefined;
@@ -916,7 +940,7 @@ const MsiBracket = ({ rounds: roundsIn, totalRows, connectors: connData, cardPre
                 const card = (
                   <div data-card={`${ri}-${mi}`} {...(cardPrefix && { 'data-xcard': `${cardPrefix}${ri}-${mi}` })}
                     style={groupGap ? { marginTop: isGroupStart ? 0 : 8 } : undefined}
-                    className="relative rounded-lg bg-[#111a2d] border border-white/[0.08] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_20px_-12px_rgba(0,0,0,0.8)]">
+                    className="relative rounded-lg bg-[#232733] border border-white/[0.14] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_20px_-12px_rgba(0,0,0,0.8)]">
                     {!groupGap && (m.title || m.time) && (
                       <div data-title="" className="px-2.5 py-1.5 bg-white/[0.03] border-b border-white/[0.06] text-[10px] font-bold tracking-[0.06em] text-white/55 flex items-center gap-2">
                         <span>{m.title}</span>
@@ -959,7 +983,7 @@ const MsiBracket = ({ rounds: roundsIn, totalRows, connectors: connData, cardPre
                   <div
                     data-card={`${ri}-${mi}`}
                     {...(cardPrefix && { 'data-xcard': `${cardPrefix}${ri}-${mi}` })}
-                    className="relative rounded-lg bg-[#111a2d] border border-white/[0.08] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_20px_-12px_rgba(0,0,0,0.8)]"
+                    className="relative rounded-lg bg-[#232733] border border-white/[0.14] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_20px_-12px_rgba(0,0,0,0.8)]"
                     style={{ position: 'absolute', top: cardTop, left: 0, right: 0 }}>
                     <MsiSlot s={m.a} predPct={pred?.pA} onTeamClick={onTeamClick} teamOverride={teamOverride} />
                     <div className="h-px bg-white/10"><MatchButton a={m.a} b={m.b} /></div>
@@ -2027,7 +2051,7 @@ const SimulationView = ({ comp, sub, stage, finished: finishedProp, onTeamClick 
               <span className="text-[10px] font-bold text-white/40 uppercase tracking-wider px-0.5 mb-1 flex items-baseline gap-1.5">
                 <span>{m.id}</span><span className="ml-auto text-white/30 normal-case font-normal">{[[m.day?.replace(/^(\d+)-(\d+)$/, (_, mo, d) => `${+mo}/${+d}`), m.time].filter(Boolean).join(' '), m.format].filter(Boolean).join(' · ')}</span>
               </span>
-              <div className="relative rounded-lg bg-[#111a2d] border border-white/[0.08] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_20px_-12px_rgba(0,0,0,0.8)]">
+              <div className="relative rounded-lg bg-[#232733] border border-white/[0.14] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_20px_-12px_rgba(0,0,0,0.8)]">
                 {slot(m.a, m.scoreA, aWin, pA)}
                 <div className="h-px bg-white/10" />
                 {slot(m.b, m.scoreB, bWin, pB)}
@@ -3371,24 +3395,44 @@ const LEC27_WINTER = `2027-01-15 16:00 VIT GX|2027-01-15 18:15 MKOI KC|2027-01-1
   .sort((x, y) => x.at - y.at);
 console.assert(LEC27_WINTER.length === 45, 'LEC 2027 윈터 45경기');
 // lolPastEditions(API 생성)의 2027 LEC는 빈 틀이 '종료'로 잡혀 덮어씀
-// shortcut: 플레이오프(상위 6팀 더블 엘리) 대진 순서 미발표 — 발표되면 brackets에 추가
+// 플레이오프: Leaguepedia 형식(1~4위 승자조, 5·6위 패자조 시작, 전 경기 Bo5)
+// shortcut: 승자조 1R 짝(1v4·2v3)과 패자조 배정은 미발표라 시드순 가정 — 발표되면 교체
+const LEC27_PO = { totalRows: 6, rounds: [
+  { title: '승자조 1R', matches: [m27('M1 승자조 1R', '1위', '4위', 0), m27('M2 승자조 1R', '2위', '3위', 2)] },
+  { title: '', matches: [m27('M3 승자조 결승', 'M1 승자', 'M2 승자', 1), m27('M4 패자조 1R', '5위', 'M2 패자', 3), m27('M5 패자조 1R', '6위', 'M1 패자', 5)] },
+  { title: '', matches: [m27('M6 패자조 2R', 'M4 승자', 'M5 승자', 4)] },
+  { title: '', matches: [m27('M7 패자조 결승', 'M3 패자', 'M6 승자', 3)] },
+  { title: '', matches: [m27('결승', 'M3 승자', 'M7 승자', 2)] },
+], connectors: [[0, 0, 'mid', 1, 0, 'a'], [0, 1, 'mid', 1, 0, 'b'], [1, 1, 'mid', 2, 0, 'a'], [1, 2, 'mid', 2, 0, 'b'], [2, 0, 'mid', 3, 0, 'b'], [1, 0, 'mid', 4, 0, 'a'], [3, 0, 'mid', 4, 0, 'b']] };
 const LEC27_TEAMS = ['FNC', 'G2', 'GX', 'KC', 'MKOI', 'NAVI', 'SHFT', 'SK', 'TH', 'VIT'].map((team) => ({ rank: 1, team, w: 0, l: 0, gw: 0, gl: 0 }));
 (PAST_STANDINGS['2027'] ??= {}).lec = {
-  Winter: { name: '윈터 · 10팀 싱글 라운드로빈(Bo3) → 상위 6팀 더블 엘리미네이션 플레이오프(Bo5)', upcoming: true,
-    regLabel: '정규시즌', rows: LEC27_TEAMS, schedule: LEC27_WINTER, brackets: [] },
+  Winter: { name: '윈터 · 10팀 싱글 라운드로빈(Bo3) → 상위 6팀 더블 엘리미네이션 플레이오프(1~4위 승자조·5·6위 패자조 시작, Bo5)', upcoming: true,
+    regLabel: '정규시즌', rows: LEC27_TEAMS, schedule: LEC27_WINTER, brackets: [{ label: '플레이오프', bracket: LEC27_PO }] },
   // shortcut: 스프링·서머 형식 미발표 — 발표되면 형식·대진 추가
   Spring: { name: '스프링 · 형식 미발표', upcoming: true, regLabel: '정규시즌', rows: LEC27_TEAMS, brackets: [] },
   Summer: { name: '서머 · 형식 미발표', upcoming: true, regLabel: '정규시즌', rows: LEC27_TEAMS, brackets: [] },
 };
 PAST_SUBTABS['2027'].lec = ['Winter', 'Spring', 'Summer'];
 // 2027 CBLOL 컵 — 8팀 싱글 라운드로빈(Bo1) → 플레이-인. 일정: Leaguepedia MatchSchedule(UTC→KST)
-// shortcut: 플레이-인 이후 대진·형식 미발표 — 발표되면 brackets에 추가
+// 플레이-인·플레이오프: Leaguepedia 형식. shortcut: 승자조 1R 짝(3위v6시드·4위v5시드)·2R 배정과 패자조 구성은 미발표라 가정 — 발표되면 교체
+const CBLOL27_PI = { totalRows: 4, rounds: [
+  { title: '플레이-인 (Bo3)', matches: [m27('5시드 결정전', '5위', '6위', 0), m27('1R', '7위', '8위', 2)] },
+  { title: '', matches: [m27('라스트 찬스 (Bo5)', '5시드 결정전 패자', '1R 승자', 1)] },
+], connectors: [[0, 0, 'mid', 1, 0, 'a'], [0, 1, 'mid', 1, 0, 'b']] };
+const CBLOL27_PO = { totalRows: 6, rounds: [
+  { title: '승자조 1R (Bo3)', matches: [m27('A', '3위', '6시드', 0), m27('B', '4위', '5시드', 2)] },
+  { title: '승자조 2R (Bo3)', matches: [m27('C', '1위', 'B 승자', 0), m27('D', '2위', 'A 승자', 2), m27('E 패자조 1R', 'A 패자', 'B 패자', 4)] },
+  { title: '', matches: [m27('F 승자조 결승', 'C 승자', 'D 승자', 1), m27('G 패자조 1R', 'C 패자', 'D 패자', 3)] },
+  { title: '', matches: [m27('H 패자조 2R', 'E 승자', 'G 승자', 4)] },
+  { title: '', matches: [m27('I 패자조 결승', 'F 패자', 'H 승자', 3)] },
+  { title: '', matches: [m27('결승', 'F 승자', 'I 승자', 2)] },
+], connectors: [[0, 0, 'mid', 1, 1, 'b'], [0, 1, 'mid', 1, 0, 'b'], [1, 0, 'mid', 2, 0, 'a'], [1, 1, 'mid', 2, 0, 'b'], [1, 2, 'mid', 3, 0, 'a'], [2, 1, 'mid', 3, 0, 'b'], [3, 0, 'mid', 4, 0, 'b'], [2, 0, 'mid', 5, 0, 'a'], [4, 0, 'mid', 5, 0, 'b']] };
 const CBLOL27_CUP = `2027-01-23 16:00 LOS FUR|2027-01-23 17:00 KBM PAIN|2027-01-23 18:00 FX KEYD|2027-01-23 19:00 LOUD PAIN|2027-01-23 20:00 RED KEYD|2027-01-24 16:00 FUR LOUD|2027-01-24 17:00 PAIN FX|2027-01-24 18:00 LOUD RED|2027-01-24 19:00 KEYD LOS|2027-01-24 20:00 FX KBM|2027-01-30 16:00 PAIN KEYD|2027-01-30 17:00 RED FUR|2027-01-30 18:00 KBM LOUD|2027-01-30 19:00 LOS RED|2027-01-30 20:00 FUR FX|2027-01-31 16:00 RED KBM|2027-01-31 17:00 KEYD FUR|2027-01-31 18:00 KBM LOS|2027-01-31 19:00 LOUD FX|2027-01-31 20:00 LOS PAIN|2027-02-06 16:00 KEYD LOUD|2027-02-06 17:00 FX LOS|2027-02-06 18:00 PAIN RED|2027-02-06 19:00 FUR KBM|2027-02-07 16:00 RED FX|2027-02-07 17:00 LOUD LOS|2027-02-07 18:00 PAIN FUR|2027-02-07 19:00 KBM KEYD`
   .split('|').map((x) => { const [d, t, a, b] = x.split(' '); const k = new Date(`${d}T${t}:00Z`); k.setUTCHours(k.getUTCHours() + 9); return { at: +k, day: `${k.getUTCMonth() + 1}/${k.getUTCDate()} (${'일월화수목금토'[k.getUTCDay()]})`, time: k.toISOString().slice(11, 16), a, b }; });
 console.assert(CBLOL27_CUP.length === 28, 'CBLOL 2027 컵 28경기');
 PAST_STANDINGS['2027'].cblol = {
-  Cup: { name: '컵 · 8팀 싱글 라운드로빈(Bo1) → 플레이-인', upcoming: true, regLabel: '정규시즌',
-    rows: ['FX', 'FUR', 'KBM', 'KEYD', 'LOS', 'LOUD', 'PAIN', 'RED'].map((team) => ({ rank: 1, team, w: 0, l: 0, gw: 0, gl: 0 })), schedule: CBLOL27_CUP, brackets: [] },
+  Cup: { name: '컵 · 8팀 싱글 라운드로빈(Bo1) → 5~8위 플레이-인(Bo3·Bo5) → 6팀 더블 엘리미네이션 플레이오프(상위 2팀 승자조 2R 시작, 승자조 1·2R Bo3, 나머지 Bo5)', upcoming: true, regLabel: '정규시즌',
+    rows: ['FX', 'FUR', 'KBM', 'KEYD', 'LOS', 'LOUD', 'PAIN', 'RED'].map((team) => ({ rank: 1, team, w: 0, l: 0, gw: 0, gl: 0 })), schedule: CBLOL27_CUP, brackets: [{ label: '플레이-인', bracket: CBLOL27_PI }, { label: '플레이오프', bracket: CBLOL27_PO }] },
 };
 PAST_SUBTABS['2027'].cblol = ['Cup'];
 // 과거 연도의 리그 서브탭 목록(없으면 단일 대회).
@@ -3813,8 +3857,8 @@ const PredictionPage = () => {
     ov.XEN = { ...(ov.XEN || {}), tag: 'XS' };
     // PROP: 약칭 PO.
     ov.PROP = { ...(ov.PROP || {}), tag: 'PO' };
-    // SSW: 2013 이하는 Samsung Galaxy Ozone(SSO).
-    if (activeYear <= 2013) ov.SSW = { tag: 'SSO', name: 'Samsung Galaxy Ozone', logo: samsungOzoneLogo };
+    // SSW: 2013 이하는 Samsung Galaxy Ozone(SSO). 단 2013 Winter(2013-11 개막)는 이미 Samsung Galaxy White.
+    if (activeYear < 2013 || (activeYear === 2013 && activeSub !== 'Winter')) ov.SSW = { tag: 'SSO', name: 'Samsung Galaxy Ozone', logo: samsungOzoneLogo };
     // AWAR: 약칭 AWA.
     ov.AWAR = { ...(ov.AWAR || {}), tag: 'AWA' };
     // DARK: 약칭 Dark.
