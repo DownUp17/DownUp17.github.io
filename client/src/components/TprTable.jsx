@@ -6,20 +6,21 @@ import gpr from '../data/lolGpr.json';
 import { TeamLogo } from './GprTable';
 import { textOn, lighten } from '../utils/colorContrast';
 
-const ROLE_KO = { Top: '탑', Jungle: '정글', Mid: '미드', Bot: '원딜', Support: '서폿' };
 const leagueColor = Object.fromEntries(gpr.regions.map((r) => [r.key, r.color]));
 const ranked = [...(tpr.teams || [])].sort((a, b) => b.tpr - a.tpr);
 const maxScore = Math.max(...ranked.map((t) => t.tpr));
 const minScore = Math.min(...ranked.map((t) => t.tpr)); // 최저 팀 = 막대 0%
 const rankOf = {};
 ranked.forEach((t, i) => { rankOf[t.short] = i > 0 && ranked[i - 1].tpr === t.tpr ? rankOf[ranked[i - 1].short] : i + 1; });
+// 참가 예정 팀 중 영입 선수가 없어 TPR을 못 낸 팀 → 표 맨 아래 '-'로 표시
+const plannedPending = (tpr.pending || []).filter((t) => t.planned).map((t) => ({ ...t, tpr: null, players: [], coverage: '0/0', roles: 0 }));
 const leagues = [...gpr.regions].sort((a, b) => b.score - a.score).filter((r) => ranked.some((t) => t.league === r.key));
-const rosterText = (t) => t.players.map((p) => `${ROLE_KO[p.role] || p.role} ${p.name}${p.prevGpr != null ? `${p.predicted ? ' [예측]' : ''} (${p.prevTeam} ${p.prevYear} ${p.prevGpr}${p.teamGames ? ` · ${p.games}/${p.teamGames}경기` : ''}${p.weight < 1 ? ` · 반영 ${Math.round(p.weight * 100)}%` : ''})` : ' (GPR 없음)'}`).join('\n');
+const rosterText = (t) => t.players.map((p) => `${p.name}${p.prevGpr != null ? `${p.predicted ? ' [예측]' : ''} (${p.prevTeam} ${p.prevYear} ${p.prevGpr}${p.teamGames ? ` · ${p.games}/${p.teamGames}경기` : ''}${p.weight < 1 ? ` · 반영 ${Math.round(p.weight * 100)}%` : ''})` : ' (GPR 없음)'}`).join('\n');
 
 export default function TprTable({ logoOf, selectedTeam, onTeamClick }) {
   const [selected, setSelected] = useState([]);
   const toggle = (k) => setSelected((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
-  const visible = selected.length ? ranked.filter((t) => selected.includes(t.league)) : ranked;
+  const visible = [...ranked, ...plannedPending].filter((t) => !selected.length || selected.includes(t.league));
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2">
@@ -54,12 +55,13 @@ export default function TprTable({ logoOf, selectedTeam, onTeamClick }) {
               return (
                 <tr key={t.short} title={rosterText(t)} onClick={() => onTeamClick?.(t.short)}
                   className={`border-b border-white/[0.04] cursor-pointer transition-colors ${selectedTeam === t.short ? 'bg-white/10' : 'hover:bg-white/5'}`}>
-                  <td className="py-2 px-2 text-center text-white/40 font-mono">{rankOf[t.short]}</td>
+                  <td className="py-2 px-2 text-center text-white/40 font-mono">{rankOf[t.short] ?? '-'}</td>
                   <td className="py-2 pr-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <TeamLogo src={logoOf?.(t.short)} />
                       <span className="font-bold text-white/90 truncate">{t.name}</span>
                       <span className="text-white/40 text-xs shrink-0">{t.short}</span>
+                      {t.planned && <span className="text-[10px] font-bold text-violet-300/80 border border-violet-300/30 rounded px-1 shrink-0" title="2027 리그 참가 예정 — 공식 발표 전(언론 보도 기준)">예정</span>}
                     </div>
                   </td>
                   <td className="py-2 px-2 text-center">
@@ -68,9 +70,9 @@ export default function TprTable({ logoOf, selectedTeam, onTeamClick }) {
                   <td className="py-2 px-3">
                     <div className="flex items-center gap-2">
                       <div className="flex-1 h-3.5 bg-white/5 rounded-full overflow-hidden min-w-[60px]">
-                        <div className="h-full rounded-full" style={{ width: `${((t.tpr - minScore) / (maxScore - minScore || 1)) * 100}%`, backgroundColor: col }} />
+                        <div className="h-full rounded-full" style={{ width: `${t.tpr == null ? 0 : ((t.tpr - minScore) / (maxScore - minScore || 1)) * 100}%`, backgroundColor: col }} />
                       </div>
-                      <span className="font-mono font-black tabular-nums w-10 text-right" style={{ color: lighten(col) }}>{t.tpr}</span>
+                      <span className="font-mono font-black tabular-nums w-10 text-right" style={{ color: lighten(col) }}>{t.tpr ?? '-'}</span>
                     </div>
                   </td>
                   <td className="py-2 px-2 text-center text-white/50 font-mono whitespace-nowrap">

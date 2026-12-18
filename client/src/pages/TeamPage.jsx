@@ -17,7 +17,7 @@ import extraPlayers from '../data/lolExtraPlayers.json';
 import stove from '../data/lckStove2027.json';
 
 const gprTeamMap = Object.fromEntries(gprTeamsData.teams.map(t => [t.short, t]));
-const leagueColorMap = Object.fromEntries(gpr.regions.map(r => [r.key, r.color]));
+const leagueColorMap = Object.fromEntries(gpr.regions.map(r => [r.key.toLowerCase(), r.color]));
 
 
 const ROLE_ORDER = ['top', 'jungle', 'mid', 'bottom', 'support'];
@@ -88,37 +88,37 @@ const TeamPage = () => {
   return (
     <div className="lol-page relative overflow-hidden min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-6 md:p-12 text-white">
       <ChampionBackground bgKey={teamShort} resetKey={teamShort} />
-      <div className="relative max-w-2xl mx-auto">
+      <div className="relative max-w-3xl mx-auto text-left">
 
         {/* 뒤로가기 */}
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-1 text-white/40 hover:text-white/70 transition-colors text-sm font-bold mb-8"
+          className="inline-flex items-center gap-1 h-8 pl-2 pr-3 rounded-full border border-white/10 bg-black/20 backdrop-blur-sm text-white/55 hover:text-white hover:border-white/25 transition-colors text-xs font-bold mb-10 focus-visible:outline-2 focus-visible:outline-[#C8963E]"
         >
           <ChevronLeft size={16} />
           돌아가기
         </button>
 
         {/* 팀 헤더 */}
-        <div className="flex items-center gap-5 mb-8 pb-8" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="flex items-center gap-5 md:gap-6 mb-10 pb-8 border-b border-white/[0.08]">
           {(team.logo || roster?.team?.image) && (
-            <img src={team.logo || roster.team.image} alt={team.short} className="w-20 h-20 object-contain shrink-0" />
-          )}
-          <div>
-            <div className="flex items-center gap-3 flex-wrap mb-1">
-              <h1 className="text-2xl md:text-3xl font-black text-white">{team.name}</h1>
-              <span
-                className="text-sm font-black px-2.5 py-1 rounded-lg"
-                style={{ backgroundColor: leagueColor, color: textOn(leagueColor) }}
-              >
-                {leagueLogo[team.league?.toUpperCase()] && <img src={leagueLogo[team.league.toUpperCase()]} alt="" className="inline-block w-4 h-4 object-contain mr-1 -mt-0.5" />}
-                {team.league}
-              </span>
+            <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <img src={team.logo || roster.team.image} alt={team.short} className="w-14 h-14 md:w-16 md:h-16 object-contain" />
             </div>
-            <div className="flex items-center gap-4 text-sm text-white/50">
-              <span>GPR <span className="font-black text-white/80">{team.score}</span></span>
-              {team.w != null && <span>{team.w}승 {team.l}패</span>}
-              {roster?.team?.homeLeague?.region && <span>{roster.team.homeLeague.region}</span>}
+          )}
+          <div className="min-w-0">
+            <span
+              className="inline-flex items-center gap-1 text-[11px] font-black tracking-[0.1em] px-2 py-0.5 rounded-md mb-2 border border-white/15"
+              style={{ backgroundColor: leagueColor, color: textOn(leagueColor) }}
+            >
+              {leagueLogo[team.league?.toUpperCase()] && <img src={leagueLogo[team.league.toUpperCase()]} alt="" className="w-3.5 h-3.5 object-contain" />}
+              {team.league}
+            </span>
+            <h1 className="text-3xl md:text-[40px] leading-[1.1] font-black tracking-[-0.03em] text-white">{team.name}</h1>
+            <div className="flex items-center gap-2 mt-3 flex-wrap text-xs tabular-nums">
+              <span className="px-2.5 h-7 inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-white/50">GPR <span className="font-bold text-white">{team.score}</span></span>
+              {team.w != null && <span className="px-2.5 h-7 inline-flex items-center rounded-full bg-white/[0.06] border border-white/[0.08] text-white/80 font-bold">{team.w}승 {team.l}패</span>}
+              {roster?.team?.homeLeague?.region && <span className="px-2.5 h-7 inline-flex items-center rounded-full bg-white/[0.06] border border-white/[0.08] text-white/50">{roster.team.homeLeague.region}</span>}
             </div>
           </div>
         </div>
@@ -126,16 +126,16 @@ const TeamPage = () => {
         {/* 주전 선수 — 역할 순서대로 가로 일렬 배치 */}
         {starters.length > 0 ? (
           <div>
-            <h2 className="text-xs font-black text-white/30 uppercase tracking-widest mb-3">{c27 ? '선수' : '로스터'}</h2>
+            <h2 className="text-[11px] font-bold tracking-[0.15em] text-white/40 mb-4">{c27 ? '선수' : '로스터'}</h2>
             <div className="grid grid-cols-5 gap-2 sm:gap-3 items-start">
               {columns.map((col, ci) => (<div key={ci} className="flex flex-col gap-2 sm:gap-3">{col.map(p => (
                 <div
                   key={p.name}
                   onClick={p.id ? () => navigate(`/lol/prediction/player/${p.id}`) : undefined}
-                  className={`flex flex-col items-center text-center p-2 sm:p-3 rounded-xl${p.id ? ' cursor-pointer transition-colors hover:bg-white/10' : ''}`}
-                  style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}
+                  {...(p.id && { role: 'link', tabIndex: 0, onKeyDown: (e) => { if (e.key === 'Enter') navigate(`/lol/prediction/player/${p.id}`); } })}
+                  className={`flex flex-col items-center text-center p-2 sm:p-3 rounded-2xl bg-[#232733]/80 backdrop-blur-sm border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]${p.id ? ' cursor-pointer transition-all hover:-translate-y-0.5 hover:border-white/20 hover:bg-[#2a2f3d]/90 focus-visible:outline-2 focus-visible:outline-[#C8963E]' : ''}`}
                 >
-                  <div className="w-full aspect-square max-w-[72px] rounded-xl overflow-hidden bg-white/5 mb-2">
+                  <div className="w-full aspect-square max-w-[80px] rounded-xl overflow-hidden bg-white/5 mb-2.5">
                     {p.image ? (
                       <img
                         src={p.image}
@@ -147,7 +147,7 @@ const TeamPage = () => {
                       <div className="w-full h-full flex items-center justify-center text-white/20 text-xs">?</div>
                     )}
                   </div>
-                  <span className="font-black text-white text-sm sm:text-base leading-tight truncate max-w-full">{p.name}</span>
+                  <span className="font-black text-white text-sm sm:text-base leading-tight tracking-[-0.01em] truncate max-w-full">{p.name}</span>
                   <span
                     className="mt-1.5 text-[10px] sm:text-xs font-black px-2 py-0.5 rounded-lg"
                     style={{ backgroundColor: leagueColor + '25', color: leagueColor }}
@@ -155,7 +155,7 @@ const TeamPage = () => {
                     <RoleIcon role={p.role} size={16} className="align-middle" />
                   </span>
                   {statOf(p) && (
-                    <div className="mt-2 text-[10px] sm:text-xs text-white/50 leading-snug font-mono">
+                    <div className="mt-2 pt-2 w-full border-t border-white/[0.06] text-[10px] sm:text-xs text-white/45 leading-snug tabular-nums">
                       <div>KDA <span className="text-white/85 font-bold">{statOf(p).kda}</span></div>
                       <div>골드/분 {statOf(p).gpm}</div>
                     </div>
@@ -172,8 +172,8 @@ const TeamPage = () => {
         {/* 우승 경력 */}
         {titles.length > 0 && (
           <div className="mt-10">
-            <h2 className="text-xs font-black text-white/30 uppercase tracking-widest mb-3">우승 경력</h2>
-            <div className="flex flex-col gap-2">
+            <h2 className="text-[11px] font-bold tracking-[0.15em] text-white/40 mb-4">우승 경력 <span className="text-white/25 tabular-nums">{titles.length}</span></h2>
+            <div className="grid sm:grid-cols-2 gap-2">
               {titles.map((t, i) => {
                 const fg = t.gradient ? '#fff' : (t.color ? textOn(t.color) : 'rgba(255,255,255,0.9)');
                 const bg = t.gradient
@@ -195,7 +195,7 @@ const TeamPage = () => {
                     tabIndex={href ? 0 : undefined}
                     onClick={href ? () => { navigate(href); window.scrollTo(0, 0); } : undefined}
                     onKeyDown={href ? (e) => { if (e.key === 'Enter') { navigate(href); window.scrollTo(0, 0); } } : undefined}
-                    className={`p-3 rounded-xl${href ? ' cursor-pointer transition-opacity hover:opacity-80' : ''}`}
+                    className={`px-3.5 py-3 rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]${href ? ' cursor-pointer transition-all hover:brightness-110 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white' : ''}`}
                     style={{ ...bg, border: `1px solid ${t.gradient ? 'transparent' : 'rgba(255,255,255,0.12)'}` }}
                   >
                     <span className="font-bold text-sm" style={{ color: fg }}>{t.name}</span>
@@ -206,7 +206,7 @@ const TeamPage = () => {
           </div>
         )}
 
-        <p className="text-white/20 text-[11px] text-right mt-8">
+        <p className="text-white/25 text-[11px] text-right mt-10 pt-4 border-t border-white/[0.06]">
           출처: lolesports.com · {rosters.updatedAt} 기준
         </p>
       </div>

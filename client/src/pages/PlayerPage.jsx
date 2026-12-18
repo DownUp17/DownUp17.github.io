@@ -159,7 +159,7 @@ for (const tm of stove2027.teams || []) for (const [role, v] of Object.entries(t
   CONTRACT_INFO[pl.name.toLowerCase()] = { name: pl.name, role, note: '' };
 }
 // TPR(전 리그 2027 확정 로스터) 선수도 — 팀은 임시 페이지에서만 사용
-for (const tm of tpr.teams || []) for (const pl of tm.players || []) CONTRACT_INFO[pl.name.toLowerCase()] ??= { name: pl.name, role: { Bot: 'bottom', Support: 'support' }[pl.role] || pl.role.toLowerCase(), note: '', short: tm.short };
+for (const tm of (tpr.teams || []).filter((t) => !t.planned)) for (const pl of tm.players || []) CONTRACT_INFO[pl.name.toLowerCase()] ??= { name: pl.name, role: { Bot: 'bottom', Support: 'support' }[pl.role] || pl.role.toLowerCase(), note: '', short: tm.short };
 // LoL Hall of Legends 헌액 선수(2024 Faker · 2025 Uzi · 2026 Caps)
 const HALL_OF_LEGENDS = new Set(['faker', 'uzi', 'caps']);
 // 선수 ID → { player, teamShort }

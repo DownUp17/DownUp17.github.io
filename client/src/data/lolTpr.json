@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:32:17.960Z",
+  "generatedAt": "2026-12-18T08:45:26.693Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
@@ -528,7 +528,7 @@
       "tpr": 1357,
       "complete": false,
       "roles": 4,
-      "coverage": "5/5",
+      "coverage": "4/5",
       "players": [
         {
           "role": "Top",
@@ -543,12 +543,12 @@
         {
           "role": "Top",
           "name": "YiNova",
-          "prevTeam": "AL",
-          "prevYear": 2025,
-          "prevGpr": 1562,
-          "games": 3,
-          "teamGames": 176,
-          "weight": 0.009
+          "prevTeam": "XLG",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 22,
+          "teamGames": 22,
+          "weight": 1
         },
         {
           "role": "Jungle",
@@ -1970,6 +1970,50 @@
       "eloGames": 0
     },
     {
+      "short": "TE",
+      "name": "Trace Esports",
+      "league": "LPL",
+      "planned": true,
+      "tpr": 1191,
+      "complete": false,
+      "roles": 3,
+      "coverage": "3/3",
+      "players": [
+        {
+          "role": "Jungle",
+          "name": "Sponge",
+          "prevTeam": "NS",
+          "prevYear": 2026,
+          "prevGpr": 1216,
+          "games": 95,
+          "teamGames": 95,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "charlotte",
+          "prevTeam": "OMG",
+          "prevYear": 2025,
+          "prevGpr": 1218,
+          "games": 93,
+          "teamGames": 136,
+          "weight": 0.342
+        },
+        {
+          "role": "Support",
+          "name": "Peter",
+          "prevTeam": "DNS",
+          "prevYear": 2026,
+          "prevGpr": 1140,
+          "games": 62,
+          "teamGames": 95,
+          "weight": 0.653
+        }
+      ],
+      "base": 1191,
+      "eloGames": 0
+    },
+    {
       "short": "LOUD",
       "name": "LOUD",
       "league": "CBLOL",
@@ -2405,7 +2449,14 @@
       "short": "LEV",
       "league": "CBLOL",
       "filled": 0
+    },
+    {
+      "short": "XLG",
+      "league": "LPL",
+      "planned": true,
+      "name": "Xi Lai Gaming",
+      "filled": 0
     }
   ],
-  "eloUpdatedAt": "2026-12-18T08:32:19.200Z"
+  "eloUpdatedAt": "2026-12-18T08:45:28.431Z"
 }

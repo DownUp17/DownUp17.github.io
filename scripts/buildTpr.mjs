@@ -27,7 +27,10 @@ const ALIAS = {
   LOS: 'LØS', LEV: 'Leviatan',
 };
 
-const gpr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'client', 'src', 'data', 'gprTeams.json'), 'utf8')).teams; // 팀 목록·이름·리그만 사용
+const gprBase = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'client', 'src', 'data', 'gprTeams.json'), 'utf8')).teams; // 팀 목록·이름·리그만 사용
+// 2027 LPL 신규 참가 예정(공식 발표 전, 시나·Sheep Esports 보도) — TPR 표에만 '예정'으로 노출. 공식 발표·GPR 등록 시 삭제
+const PLANNED = [{ short: 'TE', name: 'Trace Esports', league: 'LPL', planned: true }, { short: 'XLG', name: 'Xi Lai Gaming', league: 'LPL', planned: true }];
+const gpr = [...gprBase, ...PLANNED.filter((p) => !gprBase.some((t) => t.short === p.short))];
 
 // 시즌별 월즈 종료 GPR (팀 코드 → 점수). 파싱은 fetchGpr.mjs와 같은 RSC 페이로드 방식.
 const gprCache = {};
@@ -55,7 +58,19 @@ const lpName = (t) => ALIAS[t.short] || t.name;
 const byLp = new Map(gpr.map((t) => [lpName(t).toLowerCase(), t])); // Cargo 비교는 대소문자 무시
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// 끝난 시즌의 출전 기록(ScoreboardPlayers, 조회 기간이 오늘 이전)은 바뀌지 않으므로 파일에 저장해 재사용
+const CACHE_FILE = path.join(__dirname, 'data', 'tprCargoCache.json');
+const cache = fs.existsSync(CACHE_FILE) ? JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')) : {};
+const today = new Date().toISOString().slice(0, 10);
+const cacheable = (p) => p.tables.includes('ScoreboardPlayers') && (p.where.match(/\d{4}-\d{2}-\d{2}/g) || ['9999']).every((d) => d <= today);
 async function cargo(params) {
+  const key = JSON.stringify(params);
+  if (cacheable(params) && cache[key]) return cache[key];
+  const rows = await cargoFetch(params);
+  if (cacheable(params)) { cache[key] = rows; fs.writeFileSync(CACHE_FILE, JSON.stringify(cache)); }
+  return rows;
+}
+async function cargoFetch(params) {
   for (let attempt = 0; attempt < 6; attempt++) {
     const url = 'https://lol.fandom.com/api.php?' + new URLSearchParams({ action: 'cargoquery', format: 'json', limit: '500', ...params });
     let j;
@@ -208,7 +223,7 @@ for (const { t, ps } of drafts) {
   const tpr = known.length ? Math.round(known.reduce((s, p) => s + p.prevGpr * p.weight, 0) / wSum) : null;
   if (tpr == null) continue; // 계약 확정 선수가 없거나 전원 GPR 없음·미출전 → pending
   const roles = ROLES.filter((role) => ps.some((p) => p.role === role)).length;
-  teams.push({ short: t.short, name: t.name, league: t.league, tpr, complete: confirmed.includes(t), ...(ps.some((p) => p.predicted) && { predicted: true }), roles, coverage: `${known.length}/${ps.length}`, players: ps });
+  teams.push({ short: t.short, name: t.name, league: t.league, ...(t.planned && { planned: true }), tpr, complete: confirmed.includes(t), ...(ps.some((p) => p.predicted) && { predicted: true }), roles, coverage: `${known.length}/${ps.length}`, players: ps });
 }
 teams.sort((a, b) => (b.tpr ?? -1) - (a.tpr ?? -1));
 
@@ -217,7 +232,7 @@ for (const t of teams) console.assert(!t.complete || t.roles === 5, `TPR 자체�
 const pending = gpr.filter((t) => !teams.some((x) => x.short === t.short)).map((t) => {
   const ps = ROLES.flatMap((role) => roster.get(t.short)?.[role] || []);
   return {
-    short: t.short, league: t.league, filled: ROLES.filter((role) => roster.get(t.short)?.[role]?.length >= 1).length,
+    short: t.short, league: t.league, ...(t.planned && { planned: true, name: t.name }), filled: ROLES.filter((role) => roster.get(t.short)?.[role]?.length >= 1).length,
     // 5포지션이 찼어도 2027 발표가 안 난 선수(계약 만료 후 미발표 등)가 있으면 미확정
     ...(filled.includes(t) && { unannounced: ps.filter((p) => !committed(p)).map((p) => p.ID) }),
   };
