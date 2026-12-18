@@ -1,6 +1,6 @@
 // client/src/App.jsx
 import React, { useState, useEffect, useRef } from 'react';
-import { BrowserRouter, Routes, Route, Link, useNavigate, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, NavLink, useNavigate, Navigate } from 'react-router-dom';
 import { Search, Menu, User, LogIn, ChevronRight, ChevronDown, Info, BookOpen, Globe, FileText, Sparkles, Zap, Timer, Gamepad2, Swords, Check } from 'lucide-react';
 import TypeChartPage from './pages/TypeChartPage';
 import BattleLayout from './pages/BattleLayout';
@@ -470,6 +470,13 @@ const SportSwitcher = ({ sport, setSport }) => {
   );
 };
 
+// 종목별 상단 바 메뉴·상징색
+const NAV = {
+  pokemon: { accent: '#005596', links: [['/pokedex', '포켓몬 도감'], ['/party', '추천 파티'], ['/battle', '배틀 정보'], ['/community', '커뮤니티']] },
+  lol: { accent: '#C8963E', links: [['/lol/prediction', '대회진행'], ['/lol/library', '데이터베이스']] },
+  lolstats: { accent: '#0AC8B9', links: [['/lol/stats', '전적 검색']] },
+};
+
 const App = () => {
   const [articles, setArticles] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -477,6 +484,7 @@ const App = () => {
     if (!IS_BETA) return 'lol';                       // 공개 환경은 LoL 고정
     return localStorage.getItem('sport') || 'pokemon';
   });
+  const nav = NAV[sport] || NAV.lol;
 
   useEffect(() => {
     localStorage.setItem('sport', sport);
@@ -492,36 +500,32 @@ const App = () => {
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-[#F9FAFB] flex flex-col font-sans">
-        <header className="bg-white/80 backdrop-blur-md border-b border-gray-100 h-20 flex items-center sticky top-0 z-50">
-          <div className="max-w-7xl mx-auto px-4 w-full flex justify-between items-center">
-            <div className="flex items-center gap-4">
-              <Link to="/" className="text-2xl font-black text-[#005596] flex items-center gap-2">
-                <span className="bg-[#005596] text-white px-3 py-1 rounded-xl text-sm tracking-widest uppercase">Total</span>
-                <span>DU</span>
-              </Link>
-              {SPORTS.length > 1 && <SportSwitcher sport={sport} setSport={setSport} />}
-            </div>
-            <nav className="hidden lg:flex items-center space-x-10 font-bold text-gray-600">
-              {sport === 'pokemon' ? (
-                <>
-                  <Link to="/pokedex" className="hover:text-[#005596] transition-colors">포켓몬 도감</Link>
-                  <Link to="/party" className="hover:text-[#005596] transition-colors">추천 파티</Link>
-                  <Link to="/battle" className="hover:text-[#005596] transition-colors">배틀 정보</Link>
-                  <Link to="/community" className="hover:text-[#005596] transition-colors">커뮤니티</Link>
-                </>
-              ) : sport === 'lolstats' ? (
-                <Link to="/lol/stats" className="hover:text-[#0AC8B9] transition-colors">전적 검색</Link>
-              ) : (
-                <><Link to="/lol/prediction" className="hover:text-[#C8963E] transition-colors">대회진행</Link><Link to="/lol/library" className="hover:text-[#C8963E] transition-colors">데이터베이스</Link></>
-              )}
+        <header className="sticky top-0 z-50 h-16 bg-white/75 backdrop-blur-xl backdrop-saturate-150 border-b border-[#0F1222]/[0.06]">
+          {/* 종목 상징색 1px 라인 — 헤더의 유일한 강조 */}
+          <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: `linear-gradient(90deg, transparent, ${nav.accent} 30%, ${nav.accent} 70%, transparent)` }} />
+          <div className="max-w-7xl mx-auto px-4 md:px-6 h-full w-full flex items-center gap-6">
+            <Link to="/" className="flex items-center gap-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4" style={{ outlineColor: nav.accent }}>
+              <span className="bg-[#0F1222] text-white px-2 py-0.5 rounded-md text-[11px] font-black tracking-[0.18em]">TOTAL</span>
+              <span className="text-[22px] font-black tracking-[-0.03em] text-[#0F1222]">DU</span>
+            </Link>
+            {SPORTS.length > 1 && <><span className="h-5 w-px bg-[#0F1222]/10" /><SportSwitcher sport={sport} setSport={setSport} /></>}
+            <nav className="hidden lg:flex items-center gap-1 ml-auto h-full">
+              {nav.links.map(([to, label]) => (
+                <NavLink key={to} to={to} className={({ isActive }) => `relative h-full flex items-center px-4 text-[15px] font-semibold tracking-[-0.01em] transition-colors focus-visible:outline-none focus-visible:bg-[#0F1222]/[0.04] ${isActive ? 'text-[#0F1222]' : 'text-[#0F1222]/55 hover:text-[#0F1222]'}`}>
+                  {({ isActive }) => (<>
+                    {label}
+                    <span className={`absolute left-4 right-4 bottom-0 h-[2px] rounded-full transition-opacity ${isActive ? 'opacity-100' : 'opacity-0'}`} style={{ background: nav.accent }} />
+                  </>)}
+                </NavLink>
+              ))}
             </nav>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 ml-auto lg:ml-4">
               {IS_BETA && (
-                <button className="hidden sm:flex items-center gap-2 text-sm font-bold text-gray-700 bg-gray-50 px-5 py-2.5 rounded-full border border-gray-200 hover:bg-gray-100 transition-all">
-                  <LogIn size={16} /> 로그인
+                <button className="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-white bg-[#0F1222] px-4 h-9 rounded-full hover:bg-[#0F1222]/85 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2" style={{ outlineColor: nav.accent }}>
+                  <LogIn size={15} /> 로그인
                 </button>
               )}
-              <button className="lg:hidden p-2 text-gray-600"><Menu size={28} /></button>
+              <button aria-label="메뉴" className="lg:hidden p-2 rounded-lg text-[#0F1222]/70 hover:bg-[#0F1222]/[0.05]"><Menu size={22} /></button>
             </div>
           </div>
         </header>

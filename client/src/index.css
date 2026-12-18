@@ -150,3 +150,12 @@ html:has(.lol-page)::-webkit-scrollbar-thumb {
 html:has(.lol-page)::-webkit-scrollbar-thumb:hover {
   background: rgba(232, 199, 126, 0.75);
 }
+
+/* 페이지 스크롤바는 흰 html 배경 위라 반투명 트랙이 밝게 보임 → 대진표 트랙(#0a1428 위 5% 흰색)과 같은 불투명색 */
+html:has(.lol-page) {
+  scrollbar-color: rgba(232, 199, 126, 0.5) #161f33;
+  background: #0a1428;
+}
+html:has(.lol-page)::-webkit-scrollbar-track {
+  background: #161f33;
+}

@@ -13,6 +13,8 @@ if (!KEY) throw new Error('.env에 GRID_API_KEY 없음');
 const CACHE = resolve(root, 'scripts/data/gridCache.json');
 const OUTDIR = resolve(root, 'client/src/data/matches');
 const teamMap = JSON.parse(readFileSync(resolve(root, 'client/src/data/gridTeamMap.json'), 'utf8')).teams;
+// GRID 아이템 id는 UUID → Data Dragon 번호. shortcut: 맵에 없는 신규 아이템은 표시 안 됨, 패치로 새 아이템 나오면 맵 갱신
+const itemMap = JSON.parse(readFileSync(resolve(root, 'scripts/data/gridItems.json'), 'utf8'));
 const MAJOR = /^(LCK|LPL|LEC|LCS|LTA|LCP|CBLOL|PCS|VCS|LJL)\b|MSI|Mid-Season|World|First Stand/i;
 const MINOR = /Challengers|Academy|GRID-TEST|\bCL\b|Youth|Amateur/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -103,7 +105,7 @@ for (const [id, games] of Object.entries(cache.series)) {
       p: t.players.map((p) => {
         const dm = [dayOf(s.at), dayOf(new Date(Date.parse(s.at) + 864e5).toISOString())].map((d) => dmg.get(d + '|' + norm(p.name) + '|' + norm(p.character?.name))).find((x) => x != null);
         all++; if (dm != null) hit++;
-        return { n: p.name, ch: p.character?.name, k: p.kills, d: p.deaths, a: p.killAssistsGiven, g: p.netWorth, v: Math.round(p.visionScore || 0), dm: dm ?? null, it: (p.inventory?.items || []).map((x) => +x.id).filter(Boolean) };
+        return { n: p.name, ch: p.character?.name, k: p.kills, d: p.deaths, a: p.killAssistsGiven, g: p.netWorth, v: Math.round(p.visionScore || 0), dm: dm ?? null, it: (p.inventory?.items || []).map((x) => itemMap[x.id]).filter(Boolean) };
       }),
     })),
   }));

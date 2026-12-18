@@ -207,7 +207,7 @@ const PlayerPage = () => {
   }
   // 로스터 밖 선수(2군 등)는 경기 데이터 이름에 팀 약칭이 붙어 있음("T1A Cloud") → 닉네임만
   // 경기 데이터 이름은 팀 약칭이 붙어 있음("T1A Cloud", 띄어쓰기 없는 "OMGJuhan") → 닉네임만
-  const p = found?.player || extra || { name: stripTag(s.name), role: s.role };
+  const p = found?.player || extra || { name: stripTag(s.name), role: s.role, ...extraPlayers.players?.[playerId] };
   const team = found ? gprTeamMap[found.teamShort] : null;
   const teamLogo = team?.logo || found?.roster?.team?.image;
   const realName = [p.lastName, p.firstName].filter(Boolean).join(' ');
@@ -311,7 +311,7 @@ const PlayerPage = () => {
               <Stat label="DMG 비중" value={pct(st.dmgShare)} />
               <Stat label="킬 관여" value={pct(st.kp)} />
               {/* 챔피언에게 가한 피해/분(Leaguepedia, 주요 리그·국제대회) — 해당 연도 기록 없으면 숨김 */}
-              {(() => { const g = champDamage.players?.[stripTag(p.name).trim().toLowerCase()]?.[sel]; return g && <Stat label="DMG/분" value={g.dpm.toLocaleString()} sub={`주요 대회 ${g.g}경기`} />; })()}
+              {(() => { const g = champDamage.players?.[stripTag(p.name).trim().toLowerCase()]?.[sel]; return g && <Stat label="DMG/분" value={g.dpm.toLocaleString()} sub={<>주요 대회 {g.g}경기 · <a href="https://lol.fandom.com" target="_blank" rel="noreferrer" className="underline">Leaguepedia</a> (CC BY-SA)</>} />; })()}
             </div>
 
 

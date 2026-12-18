@@ -2,7 +2,51 @@
   "source": "Leaguepedia Players·Tenures (2026-11-23)",
   "rule": "현재 로스터에 없지만 복귀가 확정·유력한 선수(스토브리그 2027 계약/가능성) + 로스터에 없는 명예의 전당 선수",
   "players": {
-    "deft": { "name": "Deft", "firstName": "Hyuk-kyu", "lastName": "Kim", "role": "bottom", "note": "군 전역 후 복귀" },
-    "uzi": { "name": "Uzi", "firstName": "Zi-Hao", "lastName": "Jian", "role": "bottom", "note": "은퇴" }
+    "deft": {
+      "name": "Deft",
+      "firstName": "Hyuk-kyu",
+      "lastName": "Kim",
+      "role": "bottom",
+      "note": "군 전역 후 복귀"
+    },
+    "uzi": {
+      "name": "Uzi",
+      "firstName": "Zi-Hao",
+      "lastName": "Jian",
+      "role": "bottom",
+      "note": "은퇴"
+    },
+    "105501790021137688": {
+      "name": "Clear",
+      "firstName": "Hyunmin",
+      "lastName": "Song",
+      "role": "top",
+      "image": "https://static.lolesports.com/players/1769091426725_LCK_BFX_Clear_F.png",
+      "note": "2027 계약 · lolesports 현재 로스터에 없음"
+    },
+    "113560604011392262": {
+      "name": "Haetae",
+      "firstName": "Suhyeon",
+      "lastName": "Sim",
+      "role": "top",
+      "image": "https://static.lolesports.com/players/1769083792191_image6-2026-01-22T130909.603.png",
+      "note": "2027 계약 · lolesports 현재 로스터에 없음"
+    },
+    "107454956790371682": {
+      "name": "Duro",
+      "firstName": "Mingyu",
+      "lastName": "Ju",
+      "role": "support",
+      "image": "https://static.lolesports.com/players/1778842969792_LCK_GEN_Duro_F.PNG",
+      "note": "2027 계약 · lolesports 현재 로스터에 없음"
+    },
+    "108205130568869560": {
+      "name": "Frog",
+      "firstName": "Minhoi",
+      "lastName": "Lee",
+      "role": "top",
+      "image": "https://static.lolesports.com/players/1769088684062_image6-2026-01-22T143101.541.png",
+      "note": "2027 계약 · lolesports 현재 로스터에 없음"
+    }
   }
 }

@@ -90,7 +90,7 @@ const MatchModal = ({ s, onClose }) => {
             </table>
           </div>
         ))}
-        <p className="text-[10px] text-white/30">출처: GRID(Riot Open Access) · 챔피언 피해량 Leaguepedia</p>
+        <p className="text-[10px] text-white/30">출처: GRID(Riot Open Access) · 챔피언 피해량 <a href="https://lol.fandom.com" target="_blank" rel="noreferrer" className="underline">Leaguepedia</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer" className="underline">CC BY-SA</a>)</p>
       </div>
     </div>
   );

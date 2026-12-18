@@ -3206,7 +3206,7 @@ const m27 = (title, a, b, startRow) => ({ title, a: tbd27(a), b: tbd27(b), start
 // 영상 예시 권역 팀(나머지 팀 권역은 추후 확정)
 const LPL27_HOME = { 베이징: 'JDG', 상하이: 'IG', 쑤저우: 'LNG', 시안: 'WE' };
 const LPL27_CUP = {
-  name: '리그컵 · LPL 팀 + 도시영웅쟁패전 진출팀 · 4개 권역 그룹(베이징·상하이·쑤저우·시안) 홈 경기장 조별 풀리그, 조 1·2위 진출 → 8강 권역 교차 홈·어웨이 → 4강부터 더블 엘리 · 권역 예시 베이징 JDG·상하이 IG·쑤저우 LNG·시안 WE(나머지 팀 권역 추후 확정)', upcoming: true,
+  name: '리그컵 · LPL 팀 + 도시영웅쟁패전 진출팀 · 4개 권역 그룹(베이징·상하이·쑤저우·시안) 홈 경기장 조별 풀리그, 조 1·2위 진출 → 8강 권역 교차 홈·어웨이 → 4강부터 더블 엘리', upcoming: true,
   regLabel: '그룹 스테이지', parallelGroups: true,
   // 경기 전 → 전원 공동 1위(0-0). shortcut: 참가 16팀(조당 4팀) 가정, 조 편성 발표 시 실제 팀으로 교체
   rows: ['베이징', '상하이', '쑤저우', '시안'].flatMap((g) => [LPL27_HOME[g], 'TBD', 'TBD', 'TBD'].map((team) => ({ rank: 1, team, w: 0, l: 0, group: `${g} 그룹` }))),
@@ -3223,7 +3223,7 @@ const LPL27_CUP = {
 // 정규시즌 → 1·2위 등봉조 · 3·4위 풍기조 · 5·6위 기사조 순위결정전(落位赛) → 플레이오프 (fmkorea 글 이미지 기준)
 // 스프링 조: 베이징·상하이 / 쑤저우·시안, 서머는 조 재편성: 베이징·쑤저우 / 상하이·시안 (LPL 공식 영상)
 const lpl27League = (season, relegation, groups = relegation ? ['베이징·상하이 조', '쑤저우·시안 조'] : ['베이징·쑤저우 조', '상하이·시안 조']) => ({
-  name: `${season} · 권역을 2개 조(${groups.join(' / ')})로 묶어 조별 싱글 라운드로빈 → 등봉조·풍기조·기사조 순위결정전 → 더블 엘리 플레이오프${relegation ? ' · 결승 진출 2팀 MSI(스페인 발렌시아) · 나머지 10팀 순위대로 배정 · 두 조 최하위는 열반조(附加赛) 잔류전' : ' · 두 조 최하위 직행 탈락'} · 리그컵과 같은 팀·권역`, upcoming: true,
+  name: `${season} · 권역을 2개 조(${groups.join(' / ')})로 묶어 조별 싱글 라운드로빈 → 등봉조·풍기조·기사조 순위결정전 → 더블 엘리 플레이오프${relegation ? ' · 결승 진출 2팀 MSI 진출 · 나머지 10팀 순위대로 배정 · 두 조 최하위는 열반조(附加赛) 잔류전' : ' · 두 조 최하위 직행 탈락'} · 리그컵과 같은 팀·권역`, upcoming: true,
   regLabel: '정규시즌', parallelGroups: true,
   // 경기 전 → 전원 공동 1위(0-0). shortcut: 조당 8팀 가정, 팀 확정 시 교체
   rows: groups.flatMap((g) => [...Object.entries(LPL27_HOME).filter(([c]) => g.includes(c)).map(([, t]) => t), ...Array(6).fill('TBD')].map((team) => ({ rank: 1, team, w: 0, l: 0, group: g }))),
@@ -3353,12 +3353,26 @@ const LEC27_WINTER = `2027-01-15 16:00 VIT GX|2027-01-15 18:15 MKOI KC|2027-01-1
   .sort((x, y) => x.at - y.at);
 console.assert(LEC27_WINTER.length === 45, 'LEC 2027 윈터 45경기');
 // lolPastEditions(API 생성)의 2027 LEC는 빈 틀이 '종료'로 잡혀 덮어씀
+// shortcut: 플레이오프(상위 6팀 더블 엘리) 대진 순서 미발표 — 발표되면 brackets에 추가
+const LEC27_TEAMS = ['FNC', 'G2', 'GX', 'KC', 'MKOI', 'NAVI', 'SHFT', 'SK', 'TH', 'VIT'].map((team) => ({ rank: 1, team, w: 0, l: 0 }));
 (PAST_STANDINGS['2027'] ??= {}).lec = {
-  Winter: { name: '윈터 · 10팀 싱글 라운드로빈(전 경기 Bo3, 1/16~2/22 KST) → 상위 6팀 더블 엘리 플레이오프(전 경기 Bo5, 2/27~) · 결승 3/14 · 베를린 Riot Games Arena', upcoming: true,
-    regLabel: '정규시즌', rows: ['FNC', 'G2', 'GX', 'KC', 'MKOI', 'NAVI', 'SHFT', 'SK', 'TH', 'VIT'].map((team) => ({ rank: 1, team, w: 0, l: 0 })),
-    brackets: [], schedule: LEC27_WINTER },
+  Winter: { name: '윈터 · 10팀 싱글 라운드로빈(Bo3) → 상위 6팀 더블 엘리미네이션 플레이오프(Bo5)', upcoming: true,
+    regLabel: '정규시즌', rows: LEC27_TEAMS, schedule: LEC27_WINTER, brackets: [] },
+  // shortcut: 스프링·서머 형식 미발표 — 발표되면 형식·대진 추가
+  Spring: { name: '스프링 · 형식 미발표', upcoming: true, regLabel: '정규시즌', rows: LEC27_TEAMS, brackets: [] },
+  Summer: { name: '서머 · 형식 미발표', upcoming: true, regLabel: '정규시즌', rows: LEC27_TEAMS, brackets: [] },
 };
-PAST_SUBTABS['2027'].lec = ['Winter'];
+PAST_SUBTABS['2027'].lec = ['Winter', 'Spring', 'Summer'];
+// 2027 CBLOL 컵 — 8팀 싱글 라운드로빈(Bo1) → 플레이-인. 일정: Leaguepedia MatchSchedule(UTC→KST)
+// shortcut: 플레이-인 이후 대진·형식 미발표 — 발표되면 brackets에 추가
+const CBLOL27_CUP = `2027-01-23 16:00 LOS FUR|2027-01-23 17:00 KBM PAIN|2027-01-23 18:00 FX KEYD|2027-01-23 19:00 LOUD PAIN|2027-01-23 20:00 RED KEYD|2027-01-24 16:00 FUR LOUD|2027-01-24 17:00 PAIN FX|2027-01-24 18:00 LOUD RED|2027-01-24 19:00 KEYD LOS|2027-01-24 20:00 FX KBM|2027-01-30 16:00 PAIN KEYD|2027-01-30 17:00 RED FUR|2027-01-30 18:00 KBM LOUD|2027-01-30 19:00 LOS RED|2027-01-30 20:00 FUR FX|2027-01-31 16:00 RED KBM|2027-01-31 17:00 KEYD FUR|2027-01-31 18:00 KBM LOS|2027-01-31 19:00 LOUD FX|2027-01-31 20:00 LOS PAIN|2027-02-06 16:00 KEYD LOUD|2027-02-06 17:00 FX LOS|2027-02-06 18:00 PAIN RED|2027-02-06 19:00 FUR KBM|2027-02-07 16:00 RED FX|2027-02-07 17:00 LOUD LOS|2027-02-07 18:00 PAIN FUR|2027-02-07 19:00 KBM KEYD`
+  .split('|').map((x) => { const [d, t, a, b] = x.split(' '); const k = new Date(`${d}T${t}:00Z`); k.setUTCHours(k.getUTCHours() + 9); return { at: +k, day: `${k.getUTCMonth() + 1}/${k.getUTCDate()} (${'일월화수목금토'[k.getUTCDay()]})`, time: k.toISOString().slice(11, 16), a, b }; });
+console.assert(CBLOL27_CUP.length === 28, 'CBLOL 2027 컵 28경기');
+PAST_STANDINGS['2027'].cblol = {
+  Cup: { name: '컵 · 8팀 싱글 라운드로빈(Bo1) → 플레이-인', upcoming: true, regLabel: '정규시즌',
+    rows: ['FX', 'FUR', 'KBM', 'KEYD', 'LOS', 'LOUD', 'PAIN', 'RED'].map((team) => ({ rank: 1, team, w: 0, l: 0 })), schedule: CBLOL27_CUP, brackets: [] },
+};
+PAST_SUBTABS['2027'].cblol = ['Cup'];
 // 과거 연도의 리그 서브탭 목록(없으면 단일 대회).
 // 대회 선택형(예: 2024 LCP=PCS/VCS)은 이벤트별 서브탭 목록({ev:[...]}) → 선택된 이벤트 기준.
 const pastSubTabs = (key, year, ev) => {
