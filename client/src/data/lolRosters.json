@@ -422,6 +422,15 @@
           "starter": true
         },
         {
+          "id": "115609835379287175",
+          "name": "Hwichan",
+          "firstName": "Hwichan",
+          "lastName": "Jeong",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1769085699169_image6-2026-01-22T134118.726.png",
+          "starter": false
+        },
+        {
           "id": "115740899104327635",
           "name": "Cracker",
           "firstName": "Jeongwook",
@@ -656,6 +665,15 @@
       "id": "99566404585387054",
       "players": [
         {
+          "id": "113560604011392262",
+          "name": "Haetae",
+          "firstName": "Suhyeon",
+          "lastName": "Sim",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/1769083792191_image6-2026-01-22T130909.603.png",
+          "starter": true
+        },
+        {
           "id": "110660139298018837",
           "name": "Kangin",
           "firstName": "Kangin",
@@ -698,6 +716,15 @@
           "lastName": "Choi",
           "role": "mid",
           "image": "https://static.lolesports.com/players/1769088738370_image6-2026-01-22T143158.433.png",
+          "starter": false
+        },
+        {
+          "id": "99566405655227893",
+          "name": "Naehyun",
+          "firstName": "Naehyun",
+          "lastName": "You",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/cga_naehyun.png",
           "starter": false
         },
         {
