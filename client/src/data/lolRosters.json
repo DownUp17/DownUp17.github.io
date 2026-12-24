@@ -14,6 +14,24 @@
           "starter": true
         },
         {
+          "id": "117839723199195244",
+          "name": "Achael",
+          "firstName": "Jaewon",
+          "lastName": "Shin",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": false
+        },
+        {
+          "id": "117839734967822479",
+          "name": "Bean2",
+          "firstName": "Jongwan",
+          "lastName": "Kim",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": false
+        },
+        {
           "id": "111658291900451423",
           "name": "Sharvel",
           "firstName": "Kim",
@@ -21,6 +39,15 @@
           "role": "jungle",
           "image": "https://static.lolesports.com/players/default-headshot.png",
           "starter": true
+        },
+        {
+          "id": "107492072900515430",
+          "name": "Winner",
+          "firstName": "JOOSUNG",
+          "lastName": "Woo",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/1769088522766_image6-2026-01-22T142810.865.png",
+          "starter": false
         },
         {
           "id": "99871276342168416",
@@ -32,6 +59,15 @@
           "starter": true
         },
         {
+          "id": "117839723125532775",
+          "name": "Hinata",
+          "firstName": "Juchan",
+          "lastName": "Kang",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": false
+        },
+        {
           "id": "98767975906852059",
           "name": "Ruler",
           "firstName": "Jaehyeok",
@@ -39,6 +75,24 @@
           "role": "bottom",
           "image": "https://static.lolesports.com/players/1778842957393_LCK_GEN_Ruler_F.PNG",
           "starter": true
+        },
+        {
+          "id": "117839723026554923",
+          "name": "GGomZi",
+          "firstName": "Seo",
+          "lastName": "Jeong",
+          "role": "bottom",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": false
+        },
+        {
+          "id": "117839722921776471",
+          "name": "Felix",
+          "firstName": "Seungmin",
+          "lastName": "Lee",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": false
         },
         {
           "id": "111658337799244461",
