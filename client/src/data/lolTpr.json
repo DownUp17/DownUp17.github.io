@@ -1,52 +1,9 @@
 {
-  "generatedAt": "2026-12-18T08:45:26.693Z",
+  "generatedAt": "2026-12-26T05:42:44.157Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
   "teams": [
-    {
-      "short": "BLG",
-      "name": "Bilibili Gaming",
-      "league": "LPL",
-      "tpr": 1611,
-      "complete": false,
-      "roles": 3,
-      "coverage": "3/3",
-      "players": [
-        {
-          "role": "Jungle",
-          "name": "Xun",
-          "prevTeam": "BLG",
-          "prevYear": 2026,
-          "prevGpr": 1611,
-          "games": 196,
-          "teamGames": 196,
-          "weight": 1
-        },
-        {
-          "role": "Mid",
-          "name": "Knight",
-          "prevTeam": "BLG",
-          "prevYear": 2026,
-          "prevGpr": 1611,
-          "games": 196,
-          "teamGames": 196,
-          "weight": 1
-        },
-        {
-          "role": "Support",
-          "name": "ON",
-          "prevTeam": "BLG",
-          "prevYear": 2026,
-          "prevGpr": 1611,
-          "games": 196,
-          "teamGames": 196,
-          "weight": 1
-        }
-      ],
-      "base": 1611,
-      "eloGames": 0
-    },
     {
       "short": "HLE",
       "name": "Hanwha Life Esports",
@@ -237,6 +194,99 @@
       "eloGames": 0
     },
     {
+      "short": "BLG",
+      "name": "Bilibili Gaming",
+      "league": "LPL",
+      "tpr": 1495,
+      "complete": false,
+      "roles": 5,
+      "coverage": "6/8",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Bin",
+          "prevTeam": "BLG",
+          "prevYear": 2026,
+          "prevGpr": 1611,
+          "games": 166,
+          "teamGames": 196,
+          "weight": 0.847
+        },
+        {
+          "role": "Top",
+          "name": "Keshi",
+          "prevTeam": "TT",
+          "prevYear": 2026,
+          "prevGpr": 1208,
+          "games": 81,
+          "teamGames": 81,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Xun",
+          "prevTeam": "BLG",
+          "prevYear": 2026,
+          "prevGpr": 1611,
+          "games": 196,
+          "teamGames": 196,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Knight",
+          "prevTeam": "BLG",
+          "prevYear": 2026,
+          "prevGpr": 1611,
+          "games": 196,
+          "teamGames": 196,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "lingyo",
+          "prevTeam": "LGD Gaming Young Team",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Sanling",
+          "prevTeam": "Bilibili Gaming Junior",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Diable",
+          "prevTeam": "NS",
+          "prevYear": 2026,
+          "prevGpr": 1216,
+          "games": 54,
+          "teamGames": 95,
+          "weight": 0.568
+        },
+        {
+          "role": "Support",
+          "name": "ON",
+          "prevTeam": "BLG",
+          "prevYear": 2026,
+          "prevGpr": 1611,
+          "games": 196,
+          "teamGames": 196,
+          "weight": 1
+        }
+      ],
+      "base": 1495,
+      "eloGames": 0
+    },
+    {
       "short": "DK",
       "name": "Dplus KIA",
       "league": "LCK",
@@ -363,56 +413,56 @@
       "eloGames": 0
     },
     {
-      "short": "IG",
-      "name": "Invictus Gaming Meituan",
+      "short": "TT",
+      "name": "ThunderTalk Gaming",
       "league": "LPL",
-      "tpr": 1434,
+      "tpr": 1449,
       "complete": false,
       "roles": 4,
-      "coverage": "4/4",
+      "coverage": "2/4",
       "players": [
         {
           "role": "Top",
-          "name": "TheShy",
-          "prevTeam": "IG",
+          "name": "hui",
+          "prevTeam": "EDward Gaming Youth Team",
           "prevYear": 2026,
-          "prevGpr": 1434,
-          "games": 56,
-          "teamGames": 143,
-          "weight": 0.392
-        },
-        {
-          "role": "Jungle",
-          "name": "Wei",
-          "prevTeam": "IG",
-          "prevYear": 2026,
-          "prevGpr": 1434,
-          "games": 143,
-          "teamGames": 143,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
           "weight": 1
         },
         {
+          "role": "Jungle",
+          "name": "Beichuan",
+          "prevTeam": "BLG",
+          "prevYear": 2025,
+          "prevGpr": 1491,
+          "games": 79,
+          "teamGames": 189,
+          "weight": 0.209
+        },
+        {
           "role": "Mid",
-          "name": "Rookie",
-          "prevTeam": "IG",
+          "name": "Angel",
+          "prevTeam": "JDG",
           "prevYear": 2026,
-          "prevGpr": 1434,
-          "games": 99,
-          "teamGames": 143,
-          "weight": 0.692
+          "prevGpr": 1325,
+          "games": 13,
+          "teamGames": 185,
+          "weight": 0.07
         },
         {
           "role": "Support",
-          "name": "Meiko",
-          "prevTeam": "IG",
+          "name": "ZiYe",
+          "prevTeam": "Weibo Gaming Youth Team",
           "prevYear": 2026,
-          "prevGpr": 1434,
-          "games": 94,
-          "teamGames": 143,
-          "weight": 0.657
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
         }
       ],
-      "base": 1434,
+      "base": 1449,
       "eloGames": 0
     },
     {
@@ -482,10 +532,10 @@
       "short": "AL",
       "name": "Anyone's Legend",
       "league": "LPL",
-      "tpr": 1395,
-      "complete": false,
-      "roles": 3,
-      "coverage": "3/3",
+      "tpr": 1393,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/6",
       "players": [
         {
           "role": "Top",
@@ -498,6 +548,26 @@
           "weight": 0.394
         },
         {
+          "role": "Jungle",
+          "name": "Tian",
+          "prevTeam": "TES",
+          "prevYear": 2026,
+          "prevGpr": 1383,
+          "games": 107,
+          "teamGames": 150,
+          "weight": 0.713
+        },
+        {
+          "role": "Mid",
+          "name": "Shanks",
+          "prevTeam": "AL",
+          "prevYear": 2026,
+          "prevGpr": 1395,
+          "games": 142,
+          "teamGames": 142,
+          "weight": 1
+        },
+        {
           "role": "Bot",
           "name": "Hope",
           "prevTeam": "AL",
@@ -505,6 +575,16 @@
           "prevGpr": 1395,
           "games": 142,
           "teamGames": 142,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "LiangZ",
+          "prevTeam": null,
+          "prevYear": null,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
           "weight": 1
         },
         {
@@ -518,17 +598,100 @@
           "weight": 1
         }
       ],
-      "base": 1395,
+      "base": 1393,
+      "eloGames": 0
+    },
+    {
+      "short": "IG",
+      "name": "Invictus Gaming Meituan",
+      "league": "LPL",
+      "tpr": 1390,
+      "complete": true,
+      "roles": 5,
+      "coverage": "6/7",
+      "players": [
+        {
+          "role": "Top",
+          "name": "TheShy",
+          "prevTeam": "IG",
+          "prevYear": 2026,
+          "prevGpr": 1434,
+          "games": 56,
+          "teamGames": 143,
+          "weight": 0.392
+        },
+        {
+          "role": "Top",
+          "name": "Zika",
+          "prevTeam": "WBG",
+          "prevYear": 2026,
+          "prevGpr": 1329,
+          "games": 100,
+          "teamGames": 100,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Wei",
+          "prevTeam": "IG",
+          "prevYear": 2026,
+          "prevGpr": 1434,
+          "games": 143,
+          "teamGames": 143,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Rookie",
+          "prevTeam": "IG",
+          "prevYear": 2026,
+          "prevGpr": 1434,
+          "games": 99,
+          "teamGames": 143,
+          "weight": 0.692
+        },
+        {
+          "role": "Bot",
+          "name": "chesterbb",
+          "prevTeam": "Bilibili Gaming Junior",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Elk",
+          "prevTeam": "WBG",
+          "prevYear": 2026,
+          "prevGpr": 1329,
+          "games": 100,
+          "teamGames": 100,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Meiko",
+          "prevTeam": "IG",
+          "prevYear": 2026,
+          "prevGpr": 1434,
+          "games": 94,
+          "teamGames": 143,
+          "weight": 0.657
+        }
+      ],
+      "base": 1390,
       "eloGames": 0
     },
     {
       "short": "JDG",
       "name": "Beijing JDG Esports",
       "league": "LPL",
-      "tpr": 1357,
-      "complete": false,
-      "roles": 4,
-      "coverage": "4/5",
+      "tpr": 1345,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/6",
       "players": [
         {
           "role": "Top",
@@ -571,6 +734,16 @@
           "weight": 1
         },
         {
+          "role": "Bot",
+          "name": "About",
+          "prevTeam": "WE",
+          "prevYear": 2026,
+          "prevGpr": 1297,
+          "games": 151,
+          "teamGames": 151,
+          "weight": 1
+        },
+        {
           "role": "Support",
           "name": "Vampire",
           "prevTeam": "JDG",
@@ -581,7 +754,7 @@
           "weight": 1
         }
       ],
-      "base": 1357,
+      "base": 1345,
       "eloGames": 0
     },
     {
@@ -634,7 +807,7 @@
       "tpr": 1331,
       "complete": false,
       "roles": 5,
-      "coverage": "5/5",
+      "coverage": "5/6",
       "players": [
         {
           "role": "Top",
@@ -654,6 +827,16 @@
           "prevGpr": 1208,
           "games": 81,
           "teamGames": 81,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "XBY",
+          "prevTeam": "Top Esports Challenger",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
           "weight": 1
         },
         {
@@ -688,6 +871,49 @@
         }
       ],
       "base": 1331,
+      "eloGames": 0
+    },
+    {
+      "short": "LNG",
+      "name": "Suzhou LNG Esports",
+      "league": "LPL",
+      "tpr": 1327,
+      "complete": false,
+      "roles": 2,
+      "coverage": "2/3",
+      "players": [
+        {
+          "role": "Jungle",
+          "name": "xiaofang",
+          "prevTeam": "JDG",
+          "prevYear": 2026,
+          "prevGpr": 1325,
+          "games": 19,
+          "teamGames": 185,
+          "weight": 0.103
+        },
+        {
+          "role": "Support",
+          "name": "hanghang",
+          "prevTeam": "Top Esports Challenger",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "TheHank",
+          "prevTeam": "WBG",
+          "prevYear": 2026,
+          "prevGpr": 1329,
+          "games": 13,
+          "teamGames": 100,
+          "weight": 0.13
+        }
+      ],
+      "base": 1327,
       "eloGames": 0
     },
     {
@@ -943,6 +1169,79 @@
       "eloGames": 0
     },
     {
+      "short": "WBG",
+      "name": "Weibo Gaming",
+      "league": "LPL",
+      "tpr": 1298,
+      "complete": true,
+      "roles": 5,
+      "coverage": "4/6",
+      "players": [
+        {
+          "role": "Top",
+          "name": "HOYA",
+          "prevTeam": "TT",
+          "prevYear": 2025,
+          "prevGpr": 1258,
+          "games": 98,
+          "teamGames": 105,
+          "weight": 0.467
+        },
+        {
+          "role": "Jungle",
+          "name": "Guwon",
+          "prevTeam": "DFM",
+          "prevYear": 2025,
+          "prevGpr": 1171,
+          "games": 32,
+          "teamGames": 53,
+          "weight": 0.302
+        },
+        {
+          "role": "Mid",
+          "name": "Xiaohu",
+          "prevTeam": "WBG",
+          "prevYear": 2026,
+          "prevGpr": 1329,
+          "games": 100,
+          "teamGames": 100,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "GALA",
+          "prevTeam": "JDG",
+          "prevYear": 2026,
+          "prevGpr": 1325,
+          "games": 185,
+          "teamGames": 185,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Later",
+          "prevTeam": "Weibo Gaming Youth Team",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Ming",
+          "prevTeam": "Royal Never Give Up",
+          "prevYear": 2024,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 0.25
+        }
+      ],
+      "base": 1298,
+      "eloGames": 0
+    },
+    {
       "short": "SR",
       "name": "Shopify Rebellion",
       "league": "LCS",
@@ -1066,6 +1365,79 @@
         }
       ],
       "base": 1291,
+      "eloGames": 0
+    },
+    {
+      "short": "LGD",
+      "name": "LGD Gaming",
+      "league": "LPL",
+      "tpr": 1289,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/6",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Burdol",
+          "prevTeam": "LGD",
+          "prevYear": 2026,
+          "prevGpr": 1274,
+          "games": 90,
+          "teamGames": 110,
+          "weight": 0.818
+        },
+        {
+          "role": "Jungle",
+          "name": "Weiwei",
+          "prevTeam": "LNG",
+          "prevYear": 2026,
+          "prevGpr": 1236,
+          "games": 14,
+          "teamGames": 56,
+          "weight": 0.25
+        },
+        {
+          "role": "Mid",
+          "name": "Tangyuan",
+          "prevTeam": "LGD",
+          "prevYear": 2026,
+          "prevGpr": 1274,
+          "games": 110,
+          "teamGames": 110,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "xlun",
+          "prevTeam": "XLG",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 22,
+          "teamGames": 22,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Photic",
+          "prevTeam": "IG",
+          "prevYear": 2026,
+          "prevGpr": 1434,
+          "games": 49,
+          "teamGames": 143,
+          "weight": 0.343
+        },
+        {
+          "role": "Support",
+          "name": "Crisp",
+          "prevTeam": "LGD",
+          "prevYear": 2026,
+          "prevGpr": 1274,
+          "games": 62,
+          "teamGames": 110,
+          "weight": 0.564
+        }
+      ],
+      "base": 1289,
       "eloGames": 0
     },
     {
@@ -1195,39 +1567,6 @@
       "eloGames": 0
     },
     {
-      "short": "LGD",
-      "name": "LGD Gaming",
-      "league": "LPL",
-      "tpr": 1274,
-      "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
-      "players": [
-        {
-          "role": "Top",
-          "name": "Burdol",
-          "prevTeam": "LGD",
-          "prevYear": 2026,
-          "prevGpr": 1274,
-          "games": 90,
-          "teamGames": 110,
-          "weight": 0.818
-        },
-        {
-          "role": "Mid",
-          "name": "Tangyuan",
-          "prevTeam": "LGD",
-          "prevYear": 2026,
-          "prevGpr": 1274,
-          "games": 110,
-          "teamGames": 110,
-          "weight": 1
-        }
-      ],
-      "base": 1274,
-      "eloGames": 0
-    },
-    {
       "short": "LOS",
       "name": "LOS",
       "league": "CBLOL",
@@ -1324,66 +1663,13 @@
       "eloGames": 0
     },
     {
-      "short": "GAM",
-      "name": "GAM Esports",
-      "league": "LCP",
-      "tpr": 1257,
-      "complete": false,
-      "roles": 4,
-      "coverage": "4/4",
-      "players": [
-        {
-          "role": "Top",
-          "name": "Kiaya",
-          "prevTeam": "GAM",
-          "prevYear": 2026,
-          "prevGpr": 1258,
-          "games": 102,
-          "teamGames": 102,
-          "weight": 1
-        },
-        {
-          "role": "Jungle",
-          "name": "Sylvie",
-          "prevTeam": "NS",
-          "prevYear": 2024,
-          "prevGpr": 1251,
-          "games": 84,
-          "teamGames": 84,
-          "weight": 0.25
-        },
-        {
-          "role": "Bot",
-          "name": "Artemis",
-          "prevTeam": "GAM",
-          "prevYear": 2026,
-          "prevGpr": 1258,
-          "games": 102,
-          "teamGames": 102,
-          "weight": 1
-        },
-        {
-          "role": "Support",
-          "name": "Taki",
-          "prevTeam": "GAM",
-          "prevYear": 2026,
-          "prevGpr": 1258,
-          "games": 102,
-          "teamGames": 102,
-          "weight": 1
-        }
-      ],
-      "base": 1257,
-      "eloGames": 0
-    },
-    {
       "short": "MVK",
       "name": "MVK Esports",
       "league": "LCP",
       "tpr": 1250,
       "complete": false,
       "roles": 5,
-      "coverage": "5/5",
+      "coverage": "5/7",
       "players": [
         {
           "role": "Top",
@@ -1404,6 +1690,16 @@
           "games": 2,
           "teamGames": 94,
           "weight": 0.021
+        },
+        {
+          "role": "Jungle",
+          "name": "Umi",
+          "prevTeam": "MVK Esports Academy",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
         },
         {
           "role": "Mid",
@@ -1427,6 +1723,16 @@
         },
         {
           "role": "Support",
+          "name": "Callian",
+          "prevTeam": "MVK Esports Academy",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Support",
           "name": "SiuLoong",
           "prevTeam": "MVK",
           "prevYear": 2026,
@@ -1437,6 +1743,185 @@
         }
       ],
       "base": 1250,
+      "eloGames": 0
+    },
+    {
+      "short": "NAVI",
+      "name": "Natus Vincere",
+      "league": "LEC",
+      "tpr": 1245,
+      "complete": true,
+      "roles": 5,
+      "coverage": "6/7",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Zest",
+          "prevTeam": "LOS",
+          "prevYear": 2026,
+          "prevGpr": 1273,
+          "games": 120,
+          "teamGames": 120,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Rhilech",
+          "prevTeam": "NAVI",
+          "prevYear": 2026,
+          "prevGpr": 1198,
+          "games": 95,
+          "teamGames": 95,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Karis",
+          "prevTeam": "WE",
+          "prevYear": 2026,
+          "prevGpr": 1297,
+          "games": 151,
+          "teamGames": 151,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Larssen",
+          "prevTeam": "NAVI",
+          "prevYear": 2025,
+          "prevGpr": null,
+          "games": 8,
+          "teamGames": 8,
+          "weight": 0.5
+        },
+        {
+          "role": "Mid",
+          "name": "Poby",
+          "prevTeam": "NAVI",
+          "prevYear": 2026,
+          "prevGpr": 1198,
+          "games": 95,
+          "teamGames": 95,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Supa",
+          "prevTeam": "MKOI",
+          "prevYear": 2026,
+          "prevGpr": 1303,
+          "games": 119,
+          "teamGames": 119,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Parus",
+          "prevTeam": "NAVI",
+          "prevYear": 2026,
+          "prevGpr": 1198,
+          "games": 95,
+          "teamGames": 95,
+          "weight": 1
+        }
+      ],
+      "base": 1245,
+      "eloGames": 0
+    },
+    {
+      "short": "DCG",
+      "name": "Relove Deep Cross Gaming",
+      "league": "LCP",
+      "tpr": 1240,
+      "complete": false,
+      "roles": 2,
+      "coverage": "1/2",
+      "players": [
+        {
+          "role": "Jungle",
+          "name": "Pop9",
+          "prevTeam": null,
+          "prevYear": null,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Feng",
+          "prevTeam": "DCG",
+          "prevYear": 2026,
+          "prevGpr": 1240,
+          "games": 107,
+          "teamGames": 107,
+          "weight": 1
+        }
+      ],
+      "base": 1240,
+      "eloGames": 0
+    },
+    {
+      "short": "GZ",
+      "name": "Ground Zero Gaming",
+      "league": "LCP",
+      "tpr": 1240,
+      "complete": true,
+      "roles": 5,
+      "coverage": "2/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Hasu7",
+          "prevTeam": "SillySilly Gaming",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Xin",
+          "prevTeam": "CTBC Flying Oyster Academy",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "XiaoXiang",
+          "prevTeam": "DCG",
+          "prevYear": 2026,
+          "prevGpr": 1240,
+          "games": 1,
+          "teamGames": 107,
+          "weight": 0.009
+        },
+        {
+          "role": "Bot",
+          "name": "Hermes",
+          "prevTeam": "GZ",
+          "prevYear": 2025,
+          "prevGpr": null,
+          "games": 8,
+          "teamGames": 57,
+          "weight": 0.07
+        },
+        {
+          "role": "Support",
+          "name": "ShiauC",
+          "prevTeam": "DCG",
+          "prevYear": 2026,
+          "prevGpr": 1240,
+          "games": 107,
+          "teamGames": 107,
+          "weight": 1
+        }
+      ],
+      "base": 1240,
       "eloGames": 0
     },
     {
@@ -1473,28 +1958,28 @@
       "eloGames": 0
     },
     {
-      "short": "VIT",
-      "name": "Team Vitality",
-      "league": "LEC",
-      "tpr": 1236,
+      "short": "WE",
+      "name": "Xi'an Team WE",
+      "league": "LPL",
+      "tpr": 1238,
       "complete": false,
-      "roles": 4,
+      "roles": 3,
       "coverage": "3/4",
       "players": [
         {
           "role": "Top",
-          "name": "Gakgos",
-          "prevTeam": "FLY",
+          "name": "Wenbo",
+          "prevTeam": "BLG",
           "prevYear": 2026,
-          "prevGpr": 1307,
-          "games": 100,
-          "teamGames": 100,
-          "weight": 1
+          "prevGpr": 1611,
+          "games": 20,
+          "teamGames": 196,
+          "weight": 0.102
         },
         {
           "role": "Mid",
-          "name": "Guti",
-          "prevTeam": "T1 Esports Academy",
+          "name": "Care",
+          "prevTeam": "Ninjas in Pyjamas.CN",
           "prevYear": 2026,
           "prevGpr": null,
           "games": 0,
@@ -1502,27 +1987,90 @@
           "weight": 1
         },
         {
+          "role": "Mid",
+          "name": "Yxl",
+          "prevTeam": "BLG",
+          "prevYear": 2025,
+          "prevGpr": 1491,
+          "games": 9,
+          "teamGames": 189,
+          "weight": 0.024
+        },
+        {
           "role": "Bot",
-          "name": "Jopa",
-          "prevTeam": "SK",
+          "name": "Leave",
+          "prevTeam": "EDG",
           "prevYear": 2026,
-          "prevGpr": 1115,
-          "games": 58,
-          "teamGames": 58,
+          "prevGpr": 1194,
+          "games": 78,
+          "teamGames": 78,
+          "weight": 1
+        }
+      ],
+      "base": 1238,
+      "eloGames": 0
+    },
+    {
+      "short": "GAM",
+      "name": "GAM Esports",
+      "league": "LCP",
+      "tpr": 1231,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Kiaya",
+          "prevTeam": "GAM",
+          "prevYear": 2026,
+          "prevGpr": 1258,
+          "games": 102,
+          "teamGames": 102,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Sylvie",
+          "prevTeam": "NS",
+          "prevYear": 2024,
+          "prevGpr": 1251,
+          "games": 84,
+          "teamGames": 84,
+          "weight": 0.25
+        },
+        {
+          "role": "Mid",
+          "name": "Callme",
+          "prevTeam": "DSG",
+          "prevYear": 2026,
+          "prevGpr": 1145,
+          "games": 66,
+          "teamGames": 66,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Artemis",
+          "prevTeam": "GAM",
+          "prevYear": 2026,
+          "prevGpr": 1258,
+          "games": 102,
+          "teamGames": 102,
           "weight": 1
         },
         {
           "role": "Support",
-          "name": "Targamas",
-          "prevTeam": "KC",
-          "prevYear": 2025,
-          "prevGpr": 1336,
-          "games": 108,
-          "teamGames": 108,
-          "weight": 0.5
+          "name": "Taki",
+          "prevTeam": "GAM",
+          "prevYear": 2026,
+          "prevGpr": 1258,
+          "games": 102,
+          "teamGames": 102,
+          "weight": 1
         }
       ],
-      "base": 1236,
+      "base": 1231,
       "eloGames": 0
     },
     {
@@ -1596,6 +2144,69 @@
         }
       ],
       "base": 1228,
+      "eloGames": 0
+    },
+    {
+      "short": "VIT",
+      "name": "Team Vitality",
+      "league": "LEC",
+      "tpr": 1217,
+      "complete": true,
+      "roles": 5,
+      "coverage": "4/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Gakgos",
+          "prevTeam": "FLY",
+          "prevYear": 2026,
+          "prevGpr": 1307,
+          "games": 100,
+          "teamGames": 100,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Sheo",
+          "prevTeam": "SHFT",
+          "prevYear": 2026,
+          "prevGpr": 1128,
+          "games": 33,
+          "teamGames": 61,
+          "weight": 0.541
+        },
+        {
+          "role": "Mid",
+          "name": "Guti",
+          "prevTeam": "T1 Esports Academy",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Jopa",
+          "prevTeam": "SK",
+          "prevYear": 2026,
+          "prevGpr": 1115,
+          "games": 58,
+          "teamGames": 58,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Targamas",
+          "prevTeam": "KC",
+          "prevYear": 2025,
+          "prevGpr": 1336,
+          "games": 108,
+          "teamGames": 108,
+          "weight": 0.5
+        }
+      ],
+      "base": 1217,
       "eloGames": 0
     },
     {
@@ -1798,59 +2409,6 @@
       "eloGames": 0
     },
     {
-      "short": "NAVI",
-      "name": "Natus Vincere",
-      "league": "LEC",
-      "tpr": 1198,
-      "complete": false,
-      "roles": 3,
-      "coverage": "3/4",
-      "players": [
-        {
-          "role": "Jungle",
-          "name": "Rhilech",
-          "prevTeam": "NAVI",
-          "prevYear": 2026,
-          "prevGpr": 1198,
-          "games": 95,
-          "teamGames": 95,
-          "weight": 1
-        },
-        {
-          "role": "Mid",
-          "name": "Larssen",
-          "prevTeam": "NAVI",
-          "prevYear": 2025,
-          "prevGpr": null,
-          "games": 8,
-          "teamGames": 8,
-          "weight": 0.5
-        },
-        {
-          "role": "Mid",
-          "name": "Poby",
-          "prevTeam": "NAVI",
-          "prevYear": 2026,
-          "prevGpr": 1198,
-          "games": 95,
-          "teamGames": 95,
-          "weight": 1
-        },
-        {
-          "role": "Support",
-          "name": "Parus",
-          "prevTeam": "NAVI",
-          "prevYear": 2026,
-          "prevGpr": 1198,
-          "games": 95,
-          "teamGames": 95,
-          "weight": 1
-        }
-      ],
-      "base": 1198,
-      "eloGames": 0
-    },
-    {
       "short": "EDG",
       "name": "Edward Gaming",
       "league": "LPL",
@@ -1879,19 +2437,9 @@
       "league": "CBLOL",
       "tpr": 1193,
       "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
+      "roles": 1,
+      "coverage": "1/1",
       "players": [
-        {
-          "role": "Jungle",
-          "name": "STEPZ",
-          "prevTeam": "RED",
-          "prevYear": 2026,
-          "prevGpr": 1193,
-          "games": 66,
-          "teamGames": 100,
-          "weight": 0.66
-        },
         {
           "role": "Support",
           "name": "frosty",
@@ -1970,47 +2518,66 @@
       "eloGames": 0
     },
     {
-      "short": "TE",
-      "name": "Trace Esports",
-      "league": "LPL",
-      "planned": true,
-      "tpr": 1191,
-      "complete": false,
-      "roles": 3,
-      "coverage": "3/3",
+      "short": "SHFT",
+      "name": "Shifters",
+      "league": "LEC",
+      "tpr": 1190,
+      "complete": true,
+      "roles": 5,
+      "coverage": "4/5",
       "players": [
         {
+          "role": "Top",
+          "name": "Adam",
+          "prevTeam": "NAVI",
+          "prevYear": 2025,
+          "prevGpr": null,
+          "games": 8,
+          "teamGames": 8,
+          "weight": 0.5
+        },
+        {
           "role": "Jungle",
-          "name": "Sponge",
-          "prevTeam": "NS",
+          "name": "Daglas",
+          "prevTeam": "TH",
           "prevYear": 2026,
-          "prevGpr": 1216,
+          "prevGpr": 1080,
+          "games": 29,
+          "teamGames": 59,
+          "weight": 0.492
+        },
+        {
+          "role": "Mid",
+          "name": "Kamiloo",
+          "prevTeam": "TH",
+          "prevYear": 2025,
+          "prevGpr": 1164,
+          "games": 54,
+          "teamGames": 54,
+          "weight": 0.5
+        },
+        {
+          "role": "Bot",
+          "name": "SamD",
+          "prevTeam": "NAVI",
+          "prevYear": 2026,
+          "prevGpr": 1198,
           "games": 95,
           "teamGames": 95,
           "weight": 1
         },
         {
-          "role": "Mid",
-          "name": "charlotte",
-          "prevTeam": "OMG",
-          "prevYear": 2025,
-          "prevGpr": 1218,
-          "games": 93,
-          "teamGames": 136,
-          "weight": 0.342
-        },
-        {
           "role": "Support",
-          "name": "Peter",
-          "prevTeam": "DNS",
+          "name": "Fleshy",
+          "prevTeam": "VIT",
           "prevYear": 2026,
-          "prevGpr": 1140,
-          "games": 62,
-          "teamGames": 95,
-          "weight": 0.653
+          "prevGpr": 1250,
+          "games": 96,
+          "teamGames": 96,
+          "weight": 1
         }
       ],
-      "base": 1191,
+      "base": 1190,
       "eloGames": 0
     },
     {
@@ -2054,6 +2621,69 @@
         }
       ],
       "base": 1189,
+      "eloGames": 0
+    },
+    {
+      "short": "SK",
+      "name": "SK Gaming",
+      "league": "LEC",
+      "tpr": 1188,
+      "complete": true,
+      "roles": 5,
+      "coverage": "3/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Kryze",
+          "prevTeam": "Solary",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Zicssi",
+          "prevTeam": "Solary",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "SlowQ",
+          "prevTeam": "SK",
+          "prevYear": 2026,
+          "prevGpr": 1115,
+          "games": 26,
+          "teamGames": 58,
+          "weight": 0.448
+        },
+        {
+          "role": "Bot",
+          "name": "3XA",
+          "prevTeam": "SK",
+          "prevYear": 2024,
+          "prevGpr": 1244,
+          "games": 33,
+          "teamGames": 52,
+          "weight": 0.159
+        },
+        {
+          "role": "Support",
+          "name": "Lospa",
+          "prevTeam": "FNC",
+          "prevYear": 2026,
+          "prevGpr": 1211,
+          "games": 67,
+          "teamGames": 67,
+          "weight": 1
+        }
+      ],
+      "base": 1188,
       "eloGames": 0
     },
     {
@@ -2120,6 +2750,207 @@
       "eloGames": 0
     },
     {
+      "short": "TE",
+      "name": "Trace Esports",
+      "league": "LPL",
+      "planned": true,
+      "logo": "https://static.wikia.nocookie.net/lolesports_gamepedia_en/images/6/6c/Trace_Esportslogo_square.png/revision/latest?cb=20261126010519",
+      "tpr": 1179,
+      "complete": true,
+      "roles": 5,
+      "coverage": "4/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Juice",
+          "prevTeam": "Royal Club",
+          "prevYear": 2025,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 0.5
+        },
+        {
+          "role": "Jungle",
+          "name": "Sponge",
+          "prevTeam": "NS",
+          "prevYear": 2026,
+          "prevGpr": 1216,
+          "games": 95,
+          "teamGames": 95,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "charlotte",
+          "prevTeam": "OMG",
+          "prevYear": 2025,
+          "prevGpr": 1218,
+          "games": 93,
+          "teamGames": 136,
+          "weight": 0.342
+        },
+        {
+          "role": "Bot",
+          "name": "Starry",
+          "prevTeam": "OMG",
+          "prevYear": 2026,
+          "prevGpr": 1147,
+          "games": 27,
+          "teamGames": 34,
+          "weight": 0.794
+        },
+        {
+          "role": "Support",
+          "name": "Peter",
+          "prevTeam": "DNS",
+          "prevYear": 2026,
+          "prevGpr": 1140,
+          "games": 62,
+          "teamGames": 95,
+          "weight": 0.653
+        }
+      ],
+      "base": 1179,
+      "eloGames": 0
+    },
+    {
+      "short": "UP",
+      "name": "Ultra Prime",
+      "league": "LPL",
+      "tpr": 1169,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/6",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Zdz",
+          "prevTeam": "EDG",
+          "prevYear": 2026,
+          "prevGpr": 1194,
+          "games": 78,
+          "teamGames": 78,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Coward",
+          "prevTeam": "EDward Gaming Youth Team",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "re0",
+          "prevTeam": "OMG",
+          "prevYear": 2026,
+          "prevGpr": 1147,
+          "games": 21,
+          "teamGames": 34,
+          "weight": 0.618
+        },
+        {
+          "role": "Mid",
+          "name": "Saber",
+          "prevTeam": "UP",
+          "prevYear": 2026,
+          "prevGpr": 1137,
+          "games": 25,
+          "teamGames": 25,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "LP",
+          "prevTeam": "LNG",
+          "prevYear": 2025,
+          "prevGpr": 1263,
+          "games": 18,
+          "teamGames": 70,
+          "weight": 0.129
+        },
+        {
+          "role": "Support",
+          "name": "Jwei",
+          "prevTeam": "WBG",
+          "prevYear": 2026,
+          "prevGpr": 1329,
+          "games": 5,
+          "teamGames": 100,
+          "weight": 0.05
+        }
+      ],
+      "base": 1169,
+      "eloGames": 0
+    },
+    {
+      "short": "TH",
+      "name": "Team Heretics",
+      "league": "LEC",
+      "tpr": 1168,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Tracyn",
+          "prevTeam": "TH",
+          "prevYear": 2026,
+          "prevGpr": 1080,
+          "games": 59,
+          "teamGames": 59,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Razork",
+          "prevTeam": "FNC",
+          "prevYear": 2026,
+          "prevGpr": 1211,
+          "games": 67,
+          "teamGames": 67,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Jackies",
+          "prevTeam": "GX",
+          "prevYear": 2026,
+          "prevGpr": 1204,
+          "games": 91,
+          "teamGames": 91,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Hype",
+          "prevTeam": "TH",
+          "prevYear": 2026,
+          "prevGpr": 1080,
+          "games": 19,
+          "teamGames": 59,
+          "weight": 0.322
+        },
+        {
+          "role": "Support",
+          "name": "Jun",
+          "prevTeam": "GX",
+          "prevYear": 2026,
+          "prevGpr": 1204,
+          "games": 91,
+          "teamGames": 91,
+          "weight": 1
+        }
+      ],
+      "base": 1168,
+      "eloGames": 0
+    },
+    {
       "short": "DSG",
       "name": "Disguised",
       "league": "LCS",
@@ -2183,6 +3014,69 @@
       "eloGames": 0
     },
     {
+      "short": "PAIN",
+      "name": "paiN Gaming",
+      "league": "CBLOL",
+      "tpr": 1160,
+      "complete": true,
+      "roles": 5,
+      "coverage": "5/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Boal",
+          "prevTeam": "PAIN",
+          "prevYear": 2026,
+          "prevGpr": 1149,
+          "games": 35,
+          "teamGames": 65,
+          "weight": 0.538
+        },
+        {
+          "role": "Jungle",
+          "name": "STEPZ",
+          "prevTeam": "RED",
+          "prevYear": 2026,
+          "prevGpr": 1193,
+          "games": 66,
+          "teamGames": 100,
+          "weight": 0.66
+        },
+        {
+          "role": "Mid",
+          "name": "Namiru",
+          "prevTeam": "PAIN",
+          "prevYear": 2026,
+          "prevGpr": 1149,
+          "games": 15,
+          "teamGames": 65,
+          "weight": 0.231
+        },
+        {
+          "role": "Bot",
+          "name": "Rabelo",
+          "prevTeam": "LOUD",
+          "prevYear": 2026,
+          "prevGpr": 1189,
+          "games": 27,
+          "teamGames": 91,
+          "weight": 0.297
+        },
+        {
+          "role": "Support",
+          "name": "Trymbi",
+          "prevTeam": "SHFT",
+          "prevYear": 2026,
+          "prevGpr": 1128,
+          "games": 40,
+          "teamGames": 61,
+          "weight": 0.656
+        }
+      ],
+      "base": 1160,
+      "eloGames": 0
+    },
+    {
       "short": "SHG",
       "name": "Fukuoka SoftBank HAWKS",
       "league": "LCP",
@@ -2203,161 +3097,6 @@
         }
       ],
       "base": 1157,
-      "eloGames": 0
-    },
-    {
-      "short": "PAIN",
-      "name": "paiN Gaming",
-      "league": "CBLOL",
-      "tpr": 1149,
-      "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
-      "players": [
-        {
-          "role": "Top",
-          "name": "Boal",
-          "prevTeam": "PAIN",
-          "prevYear": 2026,
-          "prevGpr": 1149,
-          "games": 35,
-          "teamGames": 65,
-          "weight": 0.538
-        },
-        {
-          "role": "Mid",
-          "name": "Namiru",
-          "prevTeam": "PAIN",
-          "prevYear": 2026,
-          "prevGpr": 1149,
-          "games": 15,
-          "teamGames": 65,
-          "weight": 0.231
-        }
-      ],
-      "base": 1149,
-      "eloGames": 0
-    },
-    {
-      "short": "OMG",
-      "name": "Oh My God",
-      "league": "LPL",
-      "tpr": 1147,
-      "complete": false,
-      "roles": 1,
-      "coverage": "1/1",
-      "players": [
-        {
-          "role": "Jungle",
-          "name": "re0",
-          "prevTeam": "OMG",
-          "prevYear": 2026,
-          "prevGpr": 1147,
-          "games": 21,
-          "teamGames": 34,
-          "weight": 0.618
-        }
-      ],
-      "base": 1147,
-      "eloGames": 0
-    },
-    {
-      "short": "UP",
-      "name": "Ultra Prime",
-      "league": "LPL",
-      "tpr": 1137,
-      "complete": false,
-      "roles": 2,
-      "coverage": "2/2",
-      "players": [
-        {
-          "role": "Mid",
-          "name": "Saber",
-          "prevTeam": "UP",
-          "prevYear": 2026,
-          "prevGpr": 1137,
-          "games": 25,
-          "teamGames": 25,
-          "weight": 1
-        },
-        {
-          "role": "Support",
-          "name": "Xiaoxia",
-          "prevTeam": "UP",
-          "prevYear": 2026,
-          "prevGpr": 1137,
-          "games": 25,
-          "teamGames": 25,
-          "weight": 1
-        }
-      ],
-      "base": 1137,
-      "eloGames": 0
-    },
-    {
-      "short": "TH",
-      "name": "Team Heretics",
-      "league": "LEC",
-      "tpr": 1136,
-      "complete": false,
-      "roles": 3,
-      "coverage": "3/3",
-      "players": [
-        {
-          "role": "Top",
-          "name": "Tracyn",
-          "prevTeam": "TH",
-          "prevYear": 2026,
-          "prevGpr": 1080,
-          "games": 59,
-          "teamGames": 59,
-          "weight": 1
-        },
-        {
-          "role": "Jungle",
-          "name": "Razork",
-          "prevTeam": "FNC",
-          "prevYear": 2026,
-          "prevGpr": 1211,
-          "games": 67,
-          "teamGames": 67,
-          "weight": 1
-        },
-        {
-          "role": "Bot",
-          "name": "Hype",
-          "prevTeam": "TH",
-          "prevYear": 2026,
-          "prevGpr": 1080,
-          "games": 19,
-          "teamGames": 59,
-          "weight": 0.322
-        }
-      ],
-      "base": 1136,
-      "eloGames": 0
-    },
-    {
-      "short": "SK",
-      "name": "SK Gaming",
-      "league": "LEC",
-      "tpr": 1115,
-      "complete": false,
-      "roles": 1,
-      "coverage": "1/1",
-      "players": [
-        {
-          "role": "Mid",
-          "name": "SlowQ",
-          "prevTeam": "SK",
-          "prevYear": 2026,
-          "prevGpr": 1115,
-          "games": 26,
-          "teamGames": 58,
-          "weight": 0.448
-        }
-      ],
-      "base": 1115,
       "eloGames": 0
     },
     {
@@ -2386,29 +3125,9 @@
   ],
   "pending": [
     {
-      "short": "WBG",
-      "league": "LPL",
-      "filled": 1
-    },
-    {
       "short": "NIP",
       "league": "LPL",
       "filled": 0
-    },
-    {
-      "short": "DCG",
-      "league": "LCP",
-      "filled": 3
-    },
-    {
-      "short": "WE",
-      "league": "LPL",
-      "filled": 1
-    },
-    {
-      "short": "LNG",
-      "league": "LPL",
-      "filled": 1
     },
     {
       "short": "LYON",
@@ -2421,19 +3140,9 @@
       "filled": 2
     },
     {
-      "short": "TT",
+      "short": "OMG",
       "league": "LPL",
-      "filled": 1
-    },
-    {
-      "short": "SHFT",
-      "league": "LEC",
-      "filled": 1
-    },
-    {
-      "short": "GZ",
-      "league": "LCP",
-      "filled": 4
+      "filled": 0
     },
     {
       "short": "DFM",
@@ -2455,8 +3164,9 @@
       "league": "LPL",
       "planned": true,
       "name": "Xi Lai Gaming",
+      "logo": "https://static.wikia.nocookie.net/lolesports_gamepedia_en/images/1/13/Xi_Lai_Gaminglogo_square.png/revision/latest?cb=20260701195034",
       "filled": 0
     }
   ],
-  "eloUpdatedAt": "2026-12-18T08:45:28.431Z"
+  "eloUpdatedAt": "2026-12-26T05:42:47.237Z"
 }
