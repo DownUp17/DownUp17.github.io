@@ -3653,7 +3653,53 @@
     },
     "DCG": {
       "id": "107700204561086446",
-      "players": [],
+      "players": [
+        {
+          "id": "104573247991198730",
+          "name": "Driver",
+          "firstName": "Zong-Hua",
+          "lastName": "Shen",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/1744279578601_CFO_Driver.png",
+          "starter": true
+        },
+        {
+          "id": "115841984162908587",
+          "name": "Pop9",
+          "firstName": "YI-HAN",
+          "lastName": "WU",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/1769232940755_Pop9.png",
+          "starter": true
+        },
+        {
+          "id": "107705431058397645",
+          "name": "Pretender",
+          "firstName": "CHEUK LUN JASON",
+          "lastName": "NG",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1705749359359_FAKPretender.png",
+          "starter": true
+        },
+        {
+          "id": "111889105324133003",
+          "name": "ChiCh1",
+          "firstName": "CI SYUAN",
+          "lastName": "WU",
+          "role": "bottom",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": true
+        },
+        {
+          "id": "109642956405180458",
+          "name": "Feng ",
+          "firstName": "Jun-Feng",
+          "lastName": "Chen",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1769233007340_Feng.png",
+          "starter": true
+        }
+      ],
       "team": {
         "name": "Relove Deep Cross Gaming",
         "code": "DCG",
@@ -3894,7 +3940,53 @@
     },
     "GZ": {
       "id": "109675490370327425",
-      "players": [],
+      "players": [
+        {
+          "id": "114267982133472123",
+          "name": "Hasu7",
+          "firstName": "Bing-You",
+          "lastName": "Hong",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": true
+        },
+        {
+          "id": "113951627367857839",
+          "name": "Xin",
+          "firstName": "SHANG-HSIN",
+          "lastName": "YEH",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": true
+        },
+        {
+          "id": "103817013605434023",
+          "name": "XiaoXiang",
+          "firstName": "YI-XIANG",
+          "lastName": "LIAO",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/1769233082016_XiaoXiang.png",
+          "starter": true
+        },
+        {
+          "id": "116447754669246717",
+          "name": "Hermes",
+          "firstName": "YU JU",
+          "lastName": "LIN",
+          "role": "bottom",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": true
+        },
+        {
+          "id": "99566406485280528",
+          "name": "ShiauC",
+          "firstName": "Jia-Hao ",
+          "lastName": "Liu",
+          "role": "support",
+          "image": "https://static.lolesports.com/players/1769233035363_ShiauC.png",
+          "starter": true
+        }
+      ],
       "team": {
         "name": "Ground Zero Gaming",
         "code": "GZ",
