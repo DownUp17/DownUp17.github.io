@@ -12,6 +12,7 @@ import gpr from '../data/lolGpr.json';
 import { textOn } from '../utils/colorContrast';
 // 팀 상세 페이지와 같은 로스터(2027 시즌 전에는 계약 확정 선수만)
 import { contracted2027 } from '../pages/TeamPage';
+import { photoFocus } from '../utils/photoFocus';
 
 const gprTeamMap = Object.fromEntries(gprTeamsData.teams.map(t => [t.short, t]));
 const leagueColorMap = Object.fromEntries(gpr.regions.map(r => [r.key.toLowerCase(), r.color]));
@@ -103,7 +104,7 @@ const TeamPanel = ({ teamShort, onClose, onNavigate }) => {
                           style={{ opacity: p.starter === false ? 0.55 : 1 }}>
                           <div className="w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-white/5">
                             {p.image
-                              ? <img src={p.image} alt={p.name} className="w-full h-full object-cover object-top"
+                              ? <img src={p.image} alt={p.name} className="w-full h-full object-cover" style={photoFocus(p.image)}
                                   onError={e => { e.currentTarget.style.display = 'none'; }} />
                               : <div className="w-full h-full flex items-center justify-center text-white/20 text-xs">?</div>
                             }

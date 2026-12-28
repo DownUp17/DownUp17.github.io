@@ -25,6 +25,7 @@ import champDamage from '../data/lolChampDamage.json';
 import samsungBlueLogo from '../assets/samsung-blue.webp';
 import samsungWhiteLogo from '../assets/samsung-white.webp';
 import samsungOzoneLogo from '../assets/samsung-ozone.webp';
+import { photoFocus } from '../utils/photoFocus';
 
 const gprTeamMap = Object.fromEntries(gprTeamsData.teams.map((t) => [t.short, t]));
 // 같은 구단의 옛 이름은 한 팀으로 취급(예: SK Telecom T1 K·SK Telecom T1 → T1). 2군·아카데미는 별개.
@@ -268,7 +269,7 @@ const PlayerPage = () => {
         {/* 선수 헤더 */}
         <div className="flex items-center gap-5 pb-8 border-b border-white/[0.08] lg:flex-col lg:items-stretch lg:p-5 lg:rounded-2xl lg:border lg:bg-[#232733]/80">
           <div className="w-24 h-24 lg:w-full lg:h-auto lg:aspect-square rounded-2xl overflow-hidden bg-white/5 shrink-0">
-            {p.image && <img src={p.image} alt={p.name} className="w-full h-full object-cover object-top" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
+            {p.image && <img src={p.image} alt={p.name} className="w-full h-full object-cover" style={photoFocus(p.image)} onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
           </div>
           <div className="min-w-0">
             <h1 className="!my-0 !leading-normal text-2xl md:text-3xl lg:text-4xl font-black tracking-[-0.02em] text-white truncate">{p.name}</h1>

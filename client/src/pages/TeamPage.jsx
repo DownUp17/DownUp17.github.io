@@ -17,6 +17,7 @@ import tpr from '../data/lolTpr.json';
 import { PLANNED_TEAMS } from '../utils/plannedTeams';
 import extraPlayers from '../data/lolExtraPlayers.json';
 import stove from '../data/lckStove2027.json';
+import { photoFocus } from '../utils/photoFocus';
 
 const gprTeamMap = Object.fromEntries(gprTeamsData.teams.map(t => [t.short, t]));
 const leagueColorMap = Object.fromEntries(gpr.regions.map(r => [r.key.toLowerCase(), r.color]));
@@ -143,7 +144,8 @@ const TeamPage = () => {
                       <img
                         src={p.image}
                         alt={p.name}
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full object-cover"
+                        style={photoFocus(p.image)}
                         onError={e => { e.currentTarget.style.display = 'none'; }}
                       />
                     ) : (

@@ -8,6 +8,7 @@ import rosters from '../data/lolRosters.json';
 import gprTeamsData from '../data/gprTeams.json';
 import { textOn } from '../utils/colorContrast';
 import gpr from '../data/lolGpr.json';
+import { photoFocus } from '../utils/photoFocus';
 
 const gprTeamMap = Object.fromEntries(gprTeamsData.teams.map(t => [t.short, t]));
 const leagueColorMap = Object.fromEntries(gpr.regions.map(r => [r.key, r.color]));
@@ -21,7 +22,8 @@ const PlayerCard = ({ player, leagueColor }) => (
         <img
           src={player.image}
           alt={player.name}
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover"
+          style={photoFocus(player.image)}
           onError={e => { e.currentTarget.style.display = 'none'; }}
         />
       ) : (

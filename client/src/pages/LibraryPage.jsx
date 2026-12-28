@@ -1,4 +1,4 @@
-// LoL 자료실 — 연도별 선수·팀·챔피언 검색.
+// LoL 자료실 — 선수·팀·챔피언 검색. 모든 연도에서 찾고, 선수·팀은 마지막으로 뛴 시즌 기록을 표시.
 //   연도별 기록: Leaguepedia 경기 기록(lolChampStats.json, 1부 리그·국제대회).
 //   선수 페이지 연결·사진·포지션은 현재 로스터(lolRosters)·로스터 밖 선수(lolExtraPlayers) 이름 기준.
 import React, { useMemo, useState } from 'react';
@@ -13,9 +13,15 @@ import playerStats from '../data/lolPlayerStats.json';
 import { stripTag } from '../utils/stripTag';
 import { TeamLogo } from '../components/GprTable';
 import RoleIcon from '../components/RoleIcon';
-import { YearDropdown } from './PredictionPage';
 
 export const YEARS = Object.keys(stats.years).sort((a, b) => b - a);
+// 이름 → [마지막 시즌, 그 시즌 기록]
+const latestOf = (key) => { const out = {}; for (const y of YEARS) for (const [n, v] of Object.entries(stats.years[y][key])) out[n] ??= [y, v]; return Object.entries(out).map(([n, [y, v]]) => [n, v, y]); };
+const ALL_PLAYERS = latestOf('players');
+const ALL_TEAMS = latestOf('teams');
+const year = YEARS[0];
+const data = stats.years[year];
+const yearTag = (y) => (y && y !== year ? `${y} · ` : '');
 export const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
 const PLAYER_INFO = {}; // 이름 → { id, role, image }
 for (const r of Object.values(rosters.rosters)) for (const p of r.players) PLAYER_INFO[norm(p.name)] ??= p;
@@ -45,50 +51,45 @@ export const champPath = (c, year) => `/lol/library/champion/${encodeURIComponen
 
 export default function LibraryPage() {
   const [q, setQ] = useState('');
-  const [year, setYear] = useState(YEARS[0]);
-  const data = stats.years[year];
   const k = norm(q);
-  // 최신 시즌은 경기 기록이 없는 로스터·계약 선수(예: Carim)도 검색되게 0경기로 포함
+  // 경기 기록이 없는 로스터·계약 선수(예: Carim)도 검색되게 0경기로 포함
   const players = useMemo(() => {
     if (!k) return [];
-    const have = new Set(Object.keys(data.players).map((n) => norm(n.replace(/\s*\(.*\)$/, ''))));
-    const extra = year === YEARS[0] ? Object.values(PLAYER_INFO).filter((p) => !have.has(norm(p.name))).map((p) => [p.name.trim(), { n: 0, w: 0, c: [], t: '' }]) : [];
-    return [...Object.entries(data.players), ...extra].filter(([n]) => norm(n).includes(k)).sort((a, b) => b[1].n - a[1].n);
-  }, [k, data, year]);
-  const teams = useMemo(() => (k ? Object.entries(data.teams).filter(([n]) => norm(n).includes(k) || norm(TEAM_BY_NAME[norm(n)]?.short) === k).sort((a, b) => b[1][0] - a[1][0]) : []), [k, data]);
+    const have = new Set(ALL_PLAYERS.map(([n]) => norm(n.replace(/\s*\(.*\)$/, ''))));
+    const extra = Object.values(PLAYER_INFO).filter((p) => !have.has(norm(p.name))).map((p) => [p.name.trim(), { n: 0, w: 0, c: [], t: '' }]);
+    return [...ALL_PLAYERS, ...extra].filter(([n]) => norm(n).includes(k)).sort((a, b) => (b[2] || year) - (a[2] || year) || b[1].n - a[1].n);
+  }, [k]);
+  const teams = useMemo(() => (k ? ALL_TEAMS.filter(([n]) => norm(n).includes(k) || norm(TEAM_BY_NAME[norm(n)]?.short) === k).sort((a, b) => b[2] - a[2] || b[1][0] - a[1][0]) : []), [k]);
   // 밴만 되고 픽되지 않은 챔피언도 목록에 포함
   const champs = useMemo(() => [...Object.entries(data.champs), ...Object.keys(data.bans || {}).filter((c) => !data.champs[c]).map((c) => [c, { n: 0, w: 0, r: {} }]),
     // 그 해 픽·밴이 한 번도 없던 챔피언도 전체 목록(koNames, Data Dragon 기준)에 0으로 포함
     ...Object.keys(stats.koNames || {}).filter((k) => !Object.keys(data.champs).concat(Object.keys(data.bans || {})).some((c) => norm(c) === k)).map((k) => [k, { n: 0, w: 0, r: {} }])].filter(([n]) => !k || champMatch(n, k))
     // 밴픽률(픽+밴 ÷ 그 해 경기) 높은 순, 같으면 경기 수
-    .sort((a, b) => (b[1].n + (data.bans?.[b[0]] || 0)) - (a[1].n + (data.bans?.[a[0]] || 0)) || b[1].n - a[1].n), [k, data]);
+    .sort((a, b) => (b[1].n + (data.bans?.[b[0]] || 0)) - (a[1].n + (data.bans?.[a[0]] || 0)) || b[1].n - a[1].n), [k]);
 
   return (
     <div className="lol-page min-h-screen bg-gradient-to-br from-[#0a1428] via-[#1e2328] to-[#0a1428] p-4 md:p-6 text-white">
       <div className="max-w-3xl mx-auto flex flex-col gap-5">
         <h1 className="text-3xl md:text-4xl font-black text-white">LoL 데이터베이스</h1>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="ml-auto"><YearDropdown years={YEARS} value={year} onChange={setYear} ariaLabel="연도 선택" /></div>
-        </div>
         <label className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 px-4 py-3 focus-within:border-[#C8963E]">
           <Search size={18} className="text-white/40" />
           <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="선수·팀·챔피언 검색 (예: Faker, T1, 애쉬)"
             className="flex-1 bg-transparent outline-none text-white placeholder:text-white/30" />
         </label>
 
-        {!k && <p className="text-sm text-white/40">{year}년 경기 기록이 있는 선수 {Object.keys(data.players).length}명 · 팀 {Object.keys(data.teams).length}개 · 챔피언 {champs.length}개를 검색할 수 있습니다.</p>}
+        {!k && <p className="text-sm text-white/40">선수 {ALL_PLAYERS.length.toLocaleString()}명 · 팀 {ALL_TEAMS.length}개 · 챔피언 {champs.length}개를 검색할 수 있습니다.</p>}
             {k && !players.length && !teams.length && !champs.length && <p className="text-sm text-white/40">검색 결과가 없습니다.</p>}
             {teams.length > 0 && (
               <section>
                 <h2 className="text-sm font-black text-white/50 mb-2">팀 {teams.length}</h2>
-                {teams.map(([n, [g, w]]) => {
+                {teams.map(([n, [g, w], y]) => {
                   const t = TEAM_BY_NAME[norm(n)];
                   return (
                     <Row key={n} to={t && `/lol/prediction/team/${t.short}`}>
                       <TeamLogo src={t?.logo} size={24} />
                       <span className="font-bold text-white/90">{n}</span>
                       {t && <span className="text-xs text-white/40">{t.short}</span>}
-                      <span className="ml-auto text-xs text-white/50 font-mono">{g}경기 · 승률 {pct(w, g)}</span>
+                      <span className="ml-auto text-xs text-white/50 font-mono">{yearTag(y)}{g}경기 · 승률 {pct(w, g)}</span>
                     </Row>
                   );
                 })}
@@ -97,7 +98,7 @@ export default function LibraryPage() {
             {players.length > 0 && (
               <section>
                 <h2 className="text-sm font-black text-white/50 mb-2">선수 {players.length}</h2>
-                {players.map(([n, p]) => {
+                {players.map(([n, p, y]) => {
                   // Leaguepedia 동명이인 표기 "Doran (Choi Hyeon-joon)" → 닉네임만
                   const nick = n.replace(/\s*\(.*\)$/, '');
                   // 동명이인: 괄호 속 실명의 성이 사이트 선수의 성과 다르면 다른 사람(예: 2014 Cloud Hu Zhen-Wei ≠ 현 Cloud 문현호) — 링크·사진 없음
@@ -111,7 +112,7 @@ export default function LibraryPage() {
                       {info?.role && <RoleIcon role={info.role} size={14} className="opacity-60" />}
                       <span className="text-xs text-white/40 truncate">{p.t}</span>
                       <span className="ml-auto flex items-center gap-1">{p.c.slice(0, 3).map(([c]) => <ChampImg key={c} c={c} size={20} />)}</span>
-                      <span className="text-xs text-white/50 font-mono w-28 text-right shrink-0">{p.n ? `${p.n}경기 · ${pct(p.w, p.n)}` : '기록 없음'}</span>
+                      <span className="text-xs text-white/50 font-mono w-36 text-right shrink-0">{p.n ? `${yearTag(y)}${p.n}경기 · ${pct(p.w, p.n)}` : '기록 없음'}</span>
                     </Row>
                   );
                 })}
@@ -119,7 +120,7 @@ export default function LibraryPage() {
             )}
         {champs.length > 0 && (
           <section className="flex flex-col gap-1">
-            <div className="text-xs text-white/40 flex px-3 mb-1"><span className="font-black text-sm text-white/50">챔피언 {champs.length}</span><span className="ml-auto">승률 · 밴픽률 · 경기</span></div>
+            <div className="text-xs text-white/40 flex px-3 mb-1"><span className="font-black text-sm text-white/50">챔피언 {champs.length}</span><span className="ml-auto">{year} 승률 · 밴픽률 · 경기</span></div>
             {(k ? champs : champs.slice(0, 5)).map(([n, e]) => {
               const main = Object.entries(e.r).sort((a, b) => b[1][0] - a[1][0])[0]?.[0];
               return (

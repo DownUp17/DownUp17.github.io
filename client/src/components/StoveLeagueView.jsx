@@ -7,6 +7,7 @@ import rosters from '../data/lolRosters.json';
 import extraPlayers from '../data/lolExtraPlayers.json';
 import gprTeamsData from '../data/gprTeams.json';
 import standings from '../data/lolStandings.json';
+import { photoFocus } from '../utils/photoFocus';
 
 // 팀 순서 = 2026 LCK 최종 순위
 const rankOf = Object.fromEntries((standings.standings?.lck?.LCK?.finalStandings || []).map((r) => [r.team, r.rank]));
@@ -58,7 +59,7 @@ export default function StoveLeagueView({ logoOf, onTeamClick, onPlayerClick }) 
                     {s ? (
                       <>
                         <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg overflow-hidden bg-white/5">
-                          {p?.image && <img src={p.image} alt={s.name} className="w-full h-full object-cover object-top" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
+                          {p?.image && <img src={p.image} alt={s.name} className="w-full h-full object-cover" style={photoFocus(p.image)} onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
                         </div>
                         <span className="mt-1 text-[11px] sm:text-xs font-black text-white/90 truncate max-w-full">{s.name}</span>
                         <span className="text-[9px] sm:text-[10px] font-bold" style={{ color: b?.color }}>{b?.label}</span>
