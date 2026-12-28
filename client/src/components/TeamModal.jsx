@@ -31,7 +31,7 @@ const PlayerCard = ({ player, leagueColor }) => (
     <div className="text-center min-w-0">
       <div className="font-black text-white text-sm leading-tight">{player.name}</div>
       {(player.firstName || player.lastName) && (
-        <div className="text-white/40 text-[10px] leading-tight mt-0.5 truncate">
+        <div className="text-white/40 text-[10px] leading-normal mt-0.5 truncate">
           {[player.firstName, player.lastName].filter(Boolean).join(' ')}
         </div>
       )}

@@ -21,7 +21,7 @@ export default function Highlights({ playerId }) {
   return (
     <section className="mt-10">
       <h2 className="text-xs font-black text-white/50 mb-3">하이라이트</h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2 sm:gap-3">
         {list.map((h) => (
           <button key={`${h.v}-${h.s}`} type="button" onClick={() => setOpen(h)} aria-label={`${titleOf(h)} 재생 · ${h.c} · ${h.vs}전`}
             className="group text-left rounded-xl overflow-hidden border border-white/[0.08] bg-[#232733]/80 transition-all hover:-translate-y-0.5 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-[#C8963E]">

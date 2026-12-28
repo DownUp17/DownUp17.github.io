@@ -271,7 +271,7 @@ const PlayerPage = () => {
             {p.image && <img src={p.image} alt={p.name} className="w-full h-full object-cover object-top" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
           </div>
           <div className="min-w-0">
-            <h1 className="!my-0 text-2xl md:text-3xl lg:text-4xl font-black tracking-[-0.02em] text-white truncate">{p.name}</h1>
+            <h1 className="!my-0 !leading-normal text-2xl md:text-3xl lg:text-4xl font-black tracking-[-0.02em] text-white truncate">{p.name}</h1>
             {realName && <p className="text-white/50 text-sm mt-0.5">{realName}</p>}
             <div className="flex items-center gap-3 mt-2 text-sm text-white/60 flex-wrap">
               <span className="inline-flex items-center gap-1"><RoleIcon role={p.role} size={16} /></span>

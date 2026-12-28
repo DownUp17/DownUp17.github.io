@@ -150,7 +150,7 @@ const TeamPage = () => {
                       <div className="w-full h-full flex items-center justify-center text-white/20 text-xs">?</div>
                     )}
                   </div>
-                  <span className="font-black text-white text-sm sm:text-base leading-tight tracking-[-0.01em] truncate max-w-full">{p.name}</span>
+                  <span className="font-black text-white text-sm sm:text-base leading-normal tracking-[-0.01em] truncate max-w-full">{p.name}</span>
                   <span
                     className="mt-1.5 text-[10px] sm:text-xs font-black px-2 py-0.5 rounded-lg"
                     style={{ backgroundColor: leagueColor + '25', color: leagueColor }}

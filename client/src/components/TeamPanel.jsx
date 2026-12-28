@@ -70,7 +70,7 @@ const TeamPanel = ({ teamShort, onClose, onNavigate }) => {
               style={{ backgroundColor: leagueColor, color: textOn(leagueColor) }}>
               {team.league}
             </span>
-            <div className="font-black text-white text-lg leading-tight tracking-[-0.02em] truncate">{team.name}</div>
+            <div className="font-black text-white text-lg leading-normal tracking-[-0.02em] truncate">{team.name}</div>
             <div className="flex items-center gap-3 mt-1 text-xs text-white/45 tabular-nums">
               <span>{team.planned ? 'TPR' : 'GPR'} <span className="font-bold text-white/85">{(team.planned ? team.tpr : team.score) ?? '-'}</span></span>
               {team.planned && <span className="font-bold text-violet-300/80" title="2027 리그 참가 예정 — 공식 발표 전(언론 보도 기준)">예정</span>}
