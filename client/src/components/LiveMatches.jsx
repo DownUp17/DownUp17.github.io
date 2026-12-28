@@ -1,6 +1,7 @@
 // client/src/components/LiveMatches.jsx
 // 진행 중인 LoL 경기 — 백엔드(/api/lol/live, lolesports API 경유·20초 캐시)를 30초마다 조회.
 // 진행 중 경기가 없으면 아무것도 표시하지 않는다.
+import AutoContrastLogo from './AutoContrastLogo';
 import React, { useEffect, useState } from 'react';
 import { API_BASE } from '../utils/apiBase';
 
@@ -8,7 +9,7 @@ const POLL_MS = 30 * 1000;
 
 const TeamSide = ({ team, align, logo }) => (
   <div className={`flex items-center gap-2 min-w-0 ${align === 'right' ? 'flex-row-reverse text-right' : ''}`}>
-    {(logo || team?.image) && <img src={logo || team.image} alt={team?.code} className="w-7 h-7 object-contain shrink-0" />}
+    {(logo || team?.image) && <AutoContrastLogo src={logo || team.image} alt={team?.code} className="w-7 h-7 object-contain shrink-0" />}
     <span className="font-black text-white/90 truncate">{team?.code || '?'}</span>
   </div>
 );

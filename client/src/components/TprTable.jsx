@@ -58,7 +58,7 @@ export default function TprTable({ logoOf, selectedTeam, onTeamClick }) {
                   <td className="py-2 px-2 text-center text-white/40 font-mono">{rankOf[t.short] ?? '-'}</td>
                   <td className="py-2 pr-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <TeamLogo src={logoOf?.(t.short)} />
+                      <TeamLogo src={logoOf?.(t.short) || t.logo} />
                       <span className="font-bold text-white/90 truncate">{t.name}</span>
                       <span className="text-white/40 text-xs shrink-0">{t.short}</span>
                       {t.planned && <span className="text-[10px] font-bold text-violet-300/80 border border-violet-300/30 rounded px-1 shrink-0" title="2027 리그 참가 예정 — 공식 발표 전(언론 보도 기준)">예정</span>}

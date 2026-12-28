@@ -1,4 +1,5 @@
 // 2027 LCK 스토브리그 — 팀별 예상 주전 로스터(계약 정보 + 커뮤니티 썰 + 정황 종합). 근거 강도 5단계로 표기, 빈칸 없음.
+import AutoContrastLogo from './AutoContrastLogo';
 import React from 'react';
 import RoleIcon from './RoleIcon';
 import stove from '../data/lckStove2027.json';
@@ -40,7 +41,7 @@ export default function StoveLeagueView({ logoOf, onTeamClick, onPlayerClick }) 
         {teamsSorted.map((t) => (
           <div key={t.short} className="rounded-xl bg-white/5 border border-white/10 px-2 py-3 sm:px-2.5">
             <button onClick={() => onTeamClick?.(t.short)} className="flex items-center gap-2 mb-2 hover:brightness-125">
-              {logoOf?.(t.short) && <img src={logoOf(t.short)} alt="" className="w-6 h-6 object-contain" />}
+              {logoOf?.(t.short) && <AutoContrastLogo src={logoOf(t.short)} alt="" className="w-6 h-6 object-contain" />}
               <span className="font-black text-white/90 text-sm">{teamName[t.short] || t.short}</span>
             </button>
             <div className="grid grid-cols-5 gap-1.5 sm:gap-2">

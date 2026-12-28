@@ -1,4 +1,5 @@
 // client/src/components/TeamModal.jsx
+import AutoContrastLogo from './AutoContrastLogo';
 import React, { useEffect } from 'react';
 import { kespaOnly } from '../utils/kespaOnly';
 import RoleIcon from './RoleIcon';
@@ -78,7 +79,7 @@ const TeamModal = ({ teamShort, onClose }) => {
         {/* 헤더 */}
         <div className="flex items-center gap-4 p-5 pb-4" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
           {team.logo && (
-            <img src={team.logo} alt={team.short} className="w-12 h-12 object-contain shrink-0" />
+            <AutoContrastLogo src={team.logo} alt={team.short} className="w-12 h-12 object-contain shrink-0" />
           )}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">

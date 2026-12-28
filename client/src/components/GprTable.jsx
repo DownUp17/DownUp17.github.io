@@ -1,5 +1,6 @@
 // client/src/components/GprTable.jsx
 // GPR 팀별 점수(레이팅) 전체 랭킹 표 — 다크 배경 카드 안에서 사용
+import AutoContrastLogo from './AutoContrastLogo';
 import React, { useState } from 'react';
 import gpr from '../data/lolGpr.json';
 import gprTeams from '../data/gprTeams.json';
@@ -17,12 +18,11 @@ gprRanked.forEach((t, i) => {
     : i + 1;
 });
 
-// 로고 (로드 실패 시 숨김)
+// 로고 (로드 실패 시 숨김, 검은 로고는 흰색)
 export const TeamLogo = ({ src, size = 20 }) =>
   src ? (
-    <img
+    <AutoContrastLogo
       src={src}
-      alt=""
       width={size}
       height={size}
       className="object-contain shrink-0"

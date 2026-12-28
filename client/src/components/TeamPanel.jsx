@@ -1,9 +1,11 @@
 // client/src/components/TeamPanel.jsx
+import AutoContrastLogo from './AutoContrastLogo';
 import React, { useEffect } from 'react';
 import { kespaOnly } from '../utils/kespaOnly';
 import RoleIcon from './RoleIcon';
 import { X, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { PLANNED_TEAMS } from '../utils/plannedTeams';
 import rosters from '../data/lolRosters.json';
 import gprTeamsData from '../data/gprTeams.json';
 import gpr from '../data/lolGpr.json';
@@ -17,7 +19,7 @@ const leagueColorMap = Object.fromEntries(gpr.regions.map(r => [r.key.toLowerCas
 const ROLE_ORDER = ['top', 'jungle', 'mid', 'bottom', 'support'];
 
 const TeamPanel = ({ teamShort, onClose, onNavigate }) => {
-  const team = gprTeamMap[teamShort];
+  const team = gprTeamMap[teamShort] || PLANNED_TEAMS[teamShort];
   const roster = rosters.rosters[teamShort];
   const leagueColor = leagueColorMap[team?.league?.toLowerCase()] || '#888';
   const navigate = useNavigate();
@@ -60,7 +62,7 @@ const TeamPanel = ({ teamShort, onClose, onNavigate }) => {
         <div className="flex items-start gap-3 px-5 pt-5 pb-4 shrink-0 border-b border-white/[0.06]">
           {team.logo && (
             <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
-              <img src={team.logo} alt={team.short} className="w-8 h-8 object-contain" />
+              <AutoContrastLogo src={team.logo} alt={team.short} className="w-8 h-8 object-contain" />
             </div>
           )}
           <div className="flex-1 min-w-0">
@@ -70,7 +72,8 @@ const TeamPanel = ({ teamShort, onClose, onNavigate }) => {
             </span>
             <div className="font-black text-white text-lg leading-tight tracking-[-0.02em] truncate">{team.name}</div>
             <div className="flex items-center gap-3 mt-1 text-xs text-white/45 tabular-nums">
-              <span>GPR <span className="font-bold text-white/85">{team.score}</span></span>
+              <span>{team.planned ? 'TPR' : 'GPR'} <span className="font-bold text-white/85">{(team.planned ? team.tpr : team.score) ?? '-'}</span></span>
+              {team.planned && <span className="font-bold text-violet-300/80" title="2027 리그 참가 예정 — 공식 발표 전(언론 보도 기준)">예정</span>}
               {team.w != null && <span>{team.w}승 {team.l}패</span>}
             </div>
           </div>

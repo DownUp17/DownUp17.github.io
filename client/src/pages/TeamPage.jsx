@@ -1,4 +1,5 @@
 // client/src/pages/TeamPage.jsx
+import AutoContrastLogo from '../components/AutoContrastLogo';
 import React, { useEffect, useState } from 'react';
 import { kespaOnly, academyTeam } from '../utils/kespaOnly';
 import RoleIcon from '../components/RoleIcon';
@@ -13,6 +14,7 @@ import leaguesData from '../data/lolLeagues.json';
 import { textOn } from '../utils/colorContrast';
 import ChampionBackground from '../components/ChampionBackground';
 import tpr from '../data/lolTpr.json';
+import { PLANNED_TEAMS } from '../utils/plannedTeams';
 import extraPlayers from '../data/lolExtraPlayers.json';
 import stove from '../data/lckStove2027.json';
 
@@ -54,7 +56,7 @@ export const contracted2027 = (short) => {
 const TeamPage = () => {
   const { teamShort } = useParams();
   const navigate = useNavigate();
-  const team = gprTeamMap[teamShort];
+  const team = gprTeamMap[teamShort] || PLANNED_TEAMS[teamShort];
   const roster = rosters.rosters[teamShort];
   const leagueColor = leagueColorMap[team?.league?.toLowerCase()] || '#888';
   // 상세 페이지 진입 시 항상 최상단부터 표시(이전 페이지의 스크롤 위치가 남지 않게).
@@ -103,7 +105,7 @@ const TeamPage = () => {
         <div className="flex items-center gap-5 md:gap-6 mb-10 pb-8 border-b border-white/[0.08]">
           {(team.logo || roster?.team?.image) && (
             <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-              <img src={team.logo || roster.team.image} alt={team.short} className="w-14 h-14 md:w-16 md:h-16 object-contain" />
+              <AutoContrastLogo src={team.logo || roster.team.image} alt={team.short} className="w-14 h-14 md:w-16 md:h-16 object-contain" />
             </div>
           )}
           <div className="min-w-0">
@@ -116,7 +118,8 @@ const TeamPage = () => {
             </span>
             <h1 className="text-3xl md:text-[40px] leading-[1.1] font-black tracking-[-0.03em] text-white">{team.name}</h1>
             <div className="flex items-center gap-2 mt-3 flex-wrap text-xs tabular-nums">
-              <span className="px-2.5 h-7 inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-white/50">GPR <span className="font-bold text-white">{team.score}</span></span>
+              <span className="px-2.5 h-7 inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-white/50">{team.planned ? 'TPR' : 'GPR'} <span className="font-bold text-white">{(team.planned ? team.tpr : team.score) ?? '-'}</span></span>
+              {team.planned && <span className="px-2.5 h-7 inline-flex items-center rounded-full border border-violet-300/30 text-violet-300/80 font-bold" title="2027 리그 참가 예정 — 공식 발표 전(언론 보도 기준)">예정</span>}
               {team.w != null && <span className="px-2.5 h-7 inline-flex items-center rounded-full bg-white/[0.06] border border-white/[0.08] text-white/80 font-bold">{team.w}승 {team.l}패</span>}
               {roster?.team?.homeLeague?.region && <span className="px-2.5 h-7 inline-flex items-center rounded-full bg-white/[0.06] border border-white/[0.08] text-white/50">{roster.team.homeLeague.region}</span>}
             </div>
@@ -207,7 +210,7 @@ const TeamPage = () => {
         )}
 
         <p className="text-white/25 text-[11px] text-right mt-10 pt-4 border-t border-white/[0.06]">
-          출처: lolesports.com · {rosters.updatedAt} 기준
+          출처: {team.planned ? `Leaguepedia (CC BY-SA) · ${tpr.generatedAt.slice(0, 10)}` : `lolesports.com · ${rosters.updatedAt}`} 기준
         </p>
       </div>
     </div>
