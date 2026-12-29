@@ -12,7 +12,8 @@ const KIND = { 5: '펜타킬', 4: '쿼드라킬', 3: '트리플킬', 2: '더블�
 const COLOR = { 5: '#E8C77E', 4: '#C084FC', 3: '#60A5FA' };
 const dateOf = (at) => new Date(at).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium' });
 const metaOf = (h) => [h.tour, h.at && dateOf(h.at)].filter(Boolean).join(' · ');
-const titleOf = (h) => `${KIND[h.k]}${h.x ? ` vs ${h.x}` : ''}`;
+const nameOf = (h) => h.t || KIND[h.k]; // t: 펜타킬이 아닌 명장면 이름
+const titleOf = (h) => `${nameOf(h)}${h.x ? ` vs ${h.x}` : ''}`;
 const FEW = 6; // 처음에 보여줄 개수 — 2·3·6열 어디서든 줄이 꽉 참
 let dataP;
 
@@ -51,7 +52,7 @@ export default function Highlights({ playerId }) {
                     <span className="w-9 h-9 rounded-full bg-black/60 flex items-center justify-center">{h.v ? <Play size={16} fill="currentColor" className="text-white ml-0.5" /> : <ExternalLink size={15} className="text-white" />}</span>
                   </span>
                 )}
-                <span className="absolute left-1.5 top-1.5 px-1.5 py-0.5 rounded text-[11px] font-black bg-black/75" style={{ color: COLOR[h.k] || '#fff' }}>{KIND[h.k]}</span>
+                <span className="absolute left-1.5 top-1.5 px-1.5 py-0.5 rounded text-[11px] font-black bg-black/75" style={{ color: COLOR[h.k] || '#fff' }}>{nameOf(h)}</span>
                 {!live && <span className="absolute right-1.5 bottom-1.5 px-1 rounded text-[10px] bg-black/75 text-white/85">영상 없음</span>}
               </div>
               <div className="p-2 sm:p-2.5">

@@ -123,10 +123,59 @@ const tourOf = (o) => o.replace(/^(\d{4}) Season World Championship/, 'Worlds').
 // Leaguepedia는 대소문자만 바뀐 옛 이름을 현재 이름으로 적음 — 2024년까지는 BNK FearX, 2025년부터 BNK FEARX (2군 포함)
 const vsName = (n, at) => n.replace(/ \(.*\)$/, '').replace(/^BNK FEARX/, at && at < Date.UTC(2025, 0, 1) ? 'BNK FearX' : 'BNK FEARX');
 console.assert(vsName('BNK FEARX Academy', Date.UTC(2024, 10, 10)) === 'BNK FearX Academy' && vsName('BNK FEARX', Date.UTC(2025, 3, 1)) === 'BNK FEARX', '팀 이름 자체검사 실패');
-// Leaguepedia에 영상이 없는 경기를 직접 찾아 넣은 것(LPL 중계 채널 @lplchinese 세트별 영상, 킬 시각은 lolesports livestats로 확인) — 날짜|선수|챔피언
+// Leaguepedia에 영상이 없는 경기를 직접 찾아 넣은 것(대부분 LPL 중계 채널 @lplchinese 세트별 영상, 화면의 경기 시계로 위치 확인) — 날짜|선수|챔피언
 const MANUAL = {
   "2025-05-19|Peyz|Kai'Sa": { v: 'XnFKQuW8RgA', s: 1992, e: 2036 },
   "2025-08-11|Peyz|Kai'Sa": { v: 'O6SHXEvnXs8', s: 2066, e: 2110 },
+  '2026-02-25|Xiaohu|Aurora': { v: 'uHRaiH3C8Es', s: 1562, e: 1622 },
+  '2026-07-31|Hope (Wang Jie)|Ezreal': { v: 'lgJ06OauwqA', s: 1447, e: 1494 },
+  '2026-09-13|Hope (Wang Jie)|Miss Fortune': { v: 'l0nLaKFnMKo', s: 1794, e: 1834 },
+  '2026-05-30|Hope (Wang Jie)|Corki': { v: 'okc00-cgJhk', s: 2171, e: 2217 },
+  '2025-07-31|Elk|Varus': { v: 'Lvu4jQiJwaQ', s: 1910, e: 1948 },
+  '2024-08-30|Elk|Jhin': { v: 'WDYGoTivnCQ', s: 2256, e: 2299 },
+  '2021-01-02|Jiumeng|Caitlyn': { v: 'thWW4JKYTl8', s: 1926, e: 1980 },
+  '2026-09-18|GALA|Jinx': { v: 'F06P4dnZvJ8', s: 1989, e: 2019 },
+  '2026-08-07|GALA|Corki': { v: '0MqCqduHmZU', s: 1716, e: 1766 },
+  '2026-01-14|GALA|Yunara': { v: 'wN2Ku8Yz1NY', s: 1430, e: 1465 },
+  '2025-08-09|GALA|Varus': { v: 'Oy1qLz3s4rU', s: 1433, e: 1485 },
+  '2025-08-06|GALA|Yunara': { v: '4509-n0x83U', s: 1248, e: 1297 },
+  '2024-07-10|GALA|Ezreal': { v: 'pF2WEmsLttg', s: 0, e: 46 },
+  '2024-03-12|GALA|Smolder': { v: 'pPMBIM3qCec', s: 2254, e: 2292 },
+  '2026-08-13|Tangyuan|Akali': { v: 'Cd4CoH4IbrA', s: 1631, e: 1670 },
+  '2025-05-25|Leave|Zeri': { v: 'OwStY-Gd0Z0', s: 1819, e: 1849 },
+  '2025-08-19|Leave|Senna': { v: 'qZgvlCqkKzo', s: 2248, e: 2292 },
+  '2026-01-21|JiaQi|Miss Fortune': { v: 'NYSjOJ-7eMc', s: 2060, e: 2102 },
+  '2025-12-26|JiaQi|Jhin': { v: 'ekDHdDyGqM0', s: 758, e: 794 },
+  '2025-04-27|Scout|Lissandra': { v: 'NSnsfNXW6Yg', s: 1823, e: 1871 },
+  '2026-08-06|Heru|Locke': { v: 'qs9Kp-Eb4WM', s: 1870, e: 1914 },
+  '2026-05-03|Ahn (An Shan-Ye)|Ashe': { v: 'rjvQJehRKsk', s: 1229, e: 1264 },
+  '2023-03-19|Ahn (An Shan-Ye)|Zeri': { v: 'twEUFHHfE3Y', s: 0, e: 50 },
+  '2024-07-31|knight (Zhuo Ding)|Lucian': { v: '5oLWqytDuQM', s: 1629, e: 1677 },
+  '2025-05-05|Assum|Miss Fortune': { v: '4HkuuhQSGrk', s: 1488, e: 1527 },
+  '2025-05-11|Shaoye|Caitlyn': { v: '-UshACp5oMA', s: 2099, e: 2133 },
+  '2025-05-06|TheShy|Ambessa': { v: 'WU4mll1Pris', s: 1246, e: 1280 },
+  '2025-07-23|Kanavi|Trundle': { v: 'Q3pIhrjkXmk', s: 1679, e: 1721 },
+  '2026-08-15|Care|Diana': { v: 'xVUnnk3UfgA', s: 1438, e: 1482 },
+  '2026-08-06|Care|Cassiopeia': { v: 'CMcDLzslR78', s: 1679, e: 1731 },
+  '2026-07-23|Shanks|Sylas': { v: 'QyvxiPBnRVs', s: 2117, e: 2153 },
+  '2024-02-03|Creme|Tristana': { v: '4kEwe2GRYZM', s: 1586, e: 1618 },
+  '2024-02-26|Tian|Rell': { v: '-Y83TPPJO4o', s: 2128, e: 2171 },
+  "2024-12-29|JackeyLove|Kai'Sa": { v: '_TtvwRl7glg', s: 1766, e: 1806 },
+  '2025-12-18|About|Miss Fortune': { v: 'p2xK-ffRE6Q', s: 236, e: 276 },
+  '2025-10-09|Jiwoo|Corki': { v: 'nNrIN0ZW9NI', s: 1621, e: 1668 },
+  '2025-10-12|Diable|Zeri': { v: 'xv4t5DB1HDU', s: 1828, e: 1860 },
+  "2018-04-21|Uzi (Jian Zi-Hao)|Kai'Sa": { v: 'gBaxjRs2z_Y', s: 512, e: 552 },
+  '2016-03-10|Uzi (Jian Zi-Hao)|Vayne': { v: 'pp58rOnpAl0', s: 4548, e: 4594 },
+  '2015-06-25|Uzi (Jian Zi-Hao)|Vayne': { v: 'hs5dAxmh9uM', s: 256, e: 286 },
+  "2015-02-27|hu1|Rek'Sai": { v: 'WafOw1szfkE', s: 0, e: 44 },
+};
+// 펜타킬이 아닌 명장면 — 선수 페이지 id별로 직접 넣은 것. t: 카드에 보일 이름
+const SCENES = {
+  '98767991747728851': [ // Faker
+    { v: 'B8Gj5SSZjGY', s: 2494, e: 2530, t: '아지르 토스', c: 'Azir', vs: 'JD Gaming', tour: 'Worlds', at: Date.UTC(2023, 10, 12, 10) },
+    { v: '8vZPzRYFjeg', s: 2022, e: 2050, t: '사일러스 라칸 궁', c: 'Sylas', vs: 'Bilibili Gaming', tour: 'Worlds', at: Date.UTC(2024, 10, 2, 17) },
+    { v: 'iARmbtE5-Fw', s: 2800, e: 2850, t: '갈리오 궁 합류', c: 'Galio', vs: 'Bilibili Gaming', tour: 'Worlds', at: Date.UTC(2024, 10, 2, 18) },
+  ],
 };
 const START_LATE = 20; // fetchHighlights.mjs와 같은 보정
 const players = {}; const kind = { 직접: 0, 시각: 0, 계산: 0, 처음부터: 0, 외부: 0, 없음: 0 };
@@ -143,6 +192,7 @@ for (const r of mine) {
   else { clip = {}; kind.없음++; }
   for (const id of pagesOfLink[r.Link]) (players[id] ??= []).push({ ...clip, k: 5, c: champId(r.Champion), vs: vsName(r.TeamVs, at), tour: tourOf(r.OverviewPage), at });
 }
+for (const [id, l] of Object.entries(SCENES)) (players[id] ??= []).push(...l);
 // 비공개(403)·삭제(404)된 유튜브 영상은 눌러도 재생되지 않으므로 '영상 없음'으로
 const all = Object.values(players).flat(); const dead = new Set(); const queue = [...new Set(all.map((h) => h.v).filter(Boolean))];
 await Promise.all([...Array(6)].map(async () => {

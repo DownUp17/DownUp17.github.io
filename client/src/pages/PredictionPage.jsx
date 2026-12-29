@@ -23,6 +23,7 @@ import officialStandings from '../data/lolStandings.json';
 import pastEditionsData from '../data/lolPastEditions.json';
 import GprTable, { TeamLogo } from '../components/GprTable';
 import TeamPanel from '../components/TeamPanel';
+import ScheduleCalendar from '../components/ScheduleCalendar';
 import { textOn, lighten } from '../utils/colorContrast';
 import demaciaLogo from '../assets/dcgi.png'; // DCGI 공식 로고(lolesports getLeagues)
 import asiangamesLogo from '../assets/asiangames.svg';
@@ -2966,22 +2967,10 @@ const PastSplitView = ({ comp, data, stage, onTeamClick, teamOverride: teamOverr
         );
       })())}
 
-      {/* 경기 일정(schedule: [{ day, time, a, b }]) — 순위표 아래 접이식 */}
-      {data.schedule && (
-        <details className="rounded-xl bg-white/5 border border-white/10">
-          <summary className="cursor-pointer px-4 py-3 text-sm font-black text-[#E8C77E]">경기 일정 ({data.schedule.length}경기 · KST)</summary>
-          <div className="px-4 pb-4 max-w-md mx-auto">
-            {data.schedule.map((m, i) => (
-              <div key={i} className="flex items-center gap-2 py-1.5 border-b border-white/[0.04] text-xs">
-                <span className="w-20 text-white/40 shrink-0">{m.day !== data.schedule[i - 1]?.day ? m.day : ''}</span>
-                <span className="w-10 font-mono text-white/40">{m.time}</span>
-                <span className="flex-1 text-right font-bold text-white/85">{m.a}</span>
-                <span className="text-white/30">vs</span>
-                <span className="flex-1 font-bold text-white/85">{m.b}</span>
-              </div>
-            ))}
-          </div>
-        </details>
+      {/* 경기 일정(schedule: [{ at, time, a, b }]) — 정규시즌 순위표 아래 달력 */}
+      {stage === regLabel && data.schedule && (
+        <ScheduleCalendar key={data.name} schedule={data.schedule} logoOf={(c) => teamOverride?.[c]?.logo || logoByShort[c]}
+          nameOf={(c) => teamOverride?.[c]?.name || nameByShort[c] || c} codeOf={(c) => teamOverride?.[c]?.tag || c} />
       )}
 
       {bracketForStage && (
@@ -3389,9 +3378,9 @@ const DEFAULT_YEAR = { lpl: 2027 };
 const PAST_SUBTABS = pastEditionsData.subtabs || {};
 (PAST_SUBTABS['2027'] ??= {}).lpl ??= ['리그컵', '스프링', '잔류전', '서머'];
 PAST_SUBTABS['2027'].lck ??= ['LCK CUP', 'LCK', 'Road to MSI']; // 2025 표기 순서와 같게
-// 2027 LEC 윈터 — 10팀 싱글 라운드로빈(전 경기 Bo3) → 상위 6팀 더블 엘리 플레이오프(전 경기 Bo5). 라운드로빈은 순위표 + 하단 접이식 일정(Leaguepedia MatchSchedule, KST)
+// 2027 LEC 윈터 — 10팀 싱글 라운드로빈(전 경기 Bo3) → 상위 6팀 더블 엘리 플레이오프(전 경기 Bo5). 라운드로빈은 순위표 + 하단 달력 일정(Leaguepedia MatchSchedule, KST)
 const LEC27_WINTER = `2027-01-15 16:00 VIT GX|2027-01-15 18:15 MKOI KC|2027-01-16 16:00 SHFT NAVI|2027-01-16 18:15 G2 TH|2027-01-17 16:00 GX SK|2027-01-17 18:15 KC FNC|2027-01-18 16:00 TH SHFT|2027-01-18 18:15 FNC MKOI|2027-01-21 16:00 SHFT SK|2027-01-21 18:15 NAVI GX|2027-01-22 16:00 VIT FNC|2027-01-22 18:15 SK KC|2027-01-23 16:00 GX G2|2027-01-23 18:15 TH MKOI|2027-01-24 13:00 SK NAVI|2027-01-24 15:15 FNC SHFT|2027-01-24 17:30 MKOI VIT|2027-01-25 16:00 G2 SHFT|2027-01-25 18:15 KC TH|2027-01-28 16:00 VIT G2|2027-01-28 18:15 FNC TH|2027-01-29 16:00 SHFT VIT|2027-01-29 18:15 GX MKOI|2027-01-30 16:00 SK FNC|2027-01-30 18:15 NAVI KC|2027-01-31 13:00 GX SHFT|2027-01-31 15:15 MKOI NAVI|2027-01-31 17:30 G2 FNC|2027-02-01 16:00 TH SK|2027-02-01 18:15 KC GX|2027-02-04 16:00 SK MKOI|2027-02-04 18:15 FNC NAVI|2027-02-05 16:00 VIT TH|2027-02-05 18:15 G2 SK|2027-02-06 16:00 SHFT MKOI|2027-02-06 18:15 TH GX|2027-02-07 13:00 SK VIT|2027-02-07 15:15 GX FNC|2027-02-07 17:30 MKOI G2|2027-02-08 16:00 KC SHFT|2027-02-08 18:15 NAVI TH|2027-02-20 16:00 G2 NAVI|2027-02-20 18:15 VIT KC|2027-02-21 16:00 NAVI VIT|2027-02-21 18:15 KC G2`
-  .split('|').map((x) => { const [d, t, a, b] = x.split(' '); const k = new Date(`${d}T${t}:00Z`); k.setUTCHours(k.getUTCHours() + 9); return { at: +k, day: `${k.getUTCMonth() + 1}/${k.getUTCDate()} (${'일월화수목금토'[k.getUTCDay()]})`, time: k.toISOString().slice(11, 16), a, b }; })
+  .split('|').map((x) => { const [d, t, a, b] = x.split(' '); const k = new Date(`${d}T${t}:00Z`); k.setUTCHours(k.getUTCHours() + 9); return { at: +k, time: k.toISOString().slice(11, 16), a, b }; })
   .sort((x, y) => x.at - y.at);
 console.assert(LEC27_WINTER.length === 45, 'LEC 2027 윈터 45경기');
 // lolPastEditions(API 생성)의 2027 LEC는 빈 틀이 '종료'로 잡혀 덮어씀
@@ -3428,7 +3417,7 @@ const CBLOL27_PO = { totalRows: 6, rounds: [
   { title: '', matches: [m27('결승', 'F 승자', 'I 승자', 2)] },
 ], connectors: [[0, 0, 'mid', 1, 1, 'b'], [0, 1, 'mid', 1, 0, 'b'], [1, 0, 'mid', 2, 0, 'a'], [1, 1, 'mid', 2, 0, 'b'], [1, 2, 'mid', 3, 0, 'a'], [2, 1, 'mid', 3, 0, 'b'], [3, 0, 'mid', 4, 0, 'b'], [2, 0, 'mid', 5, 0, 'a'], [4, 0, 'mid', 5, 0, 'b']] };
 const CBLOL27_CUP = `2027-01-23 16:00 LOS FUR|2027-01-23 17:00 KBM PAIN|2027-01-23 18:00 FX KEYD|2027-01-23 19:00 LOUD PAIN|2027-01-23 20:00 RED KEYD|2027-01-24 16:00 FUR LOUD|2027-01-24 17:00 PAIN FX|2027-01-24 18:00 LOUD RED|2027-01-24 19:00 KEYD LOS|2027-01-24 20:00 FX KBM|2027-01-30 16:00 PAIN KEYD|2027-01-30 17:00 RED FUR|2027-01-30 18:00 KBM LOUD|2027-01-30 19:00 LOS RED|2027-01-30 20:00 FUR FX|2027-01-31 16:00 RED KBM|2027-01-31 17:00 KEYD FUR|2027-01-31 18:00 KBM LOS|2027-01-31 19:00 LOUD FX|2027-01-31 20:00 LOS PAIN|2027-02-06 16:00 KEYD LOUD|2027-02-06 17:00 FX LOS|2027-02-06 18:00 PAIN RED|2027-02-06 19:00 FUR KBM|2027-02-07 16:00 RED FX|2027-02-07 17:00 LOUD LOS|2027-02-07 18:00 PAIN FUR|2027-02-07 19:00 KBM KEYD`
-  .split('|').map((x) => { const [d, t, a, b] = x.split(' '); const k = new Date(`${d}T${t}:00Z`); k.setUTCHours(k.getUTCHours() + 9); return { at: +k, day: `${k.getUTCMonth() + 1}/${k.getUTCDate()} (${'일월화수목금토'[k.getUTCDay()]})`, time: k.toISOString().slice(11, 16), a, b }; });
+  .split('|').map((x) => { const [d, t, a, b] = x.split(' '); const k = new Date(`${d}T${t}:00Z`); k.setUTCHours(k.getUTCHours() + 9); return { at: +k, time: k.toISOString().slice(11, 16), a, b }; });
 console.assert(CBLOL27_CUP.length === 28, 'CBLOL 2027 컵 28경기');
 PAST_STANDINGS['2027'].cblol = {
   Cup: { name: '컵 · 8팀 싱글 라운드로빈(Bo1) → 5~8위 플레이-인(Bo3·Bo5) → 6팀 더블 엘리미네이션 플레이오프(상위 2팀 승자조 2R 시작, 승자조 1·2R Bo3, 나머지 Bo5)', upcoming: true, regLabel: '정규시즌',
