@@ -123,13 +123,20 @@ const tourOf = (o) => o.replace(/^(\d{4}) Season World Championship/, 'Worlds').
 // Leaguepedia는 대소문자만 바뀐 옛 이름을 현재 이름으로 적음 — 2024년까지는 BNK FearX, 2025년부터 BNK FEARX (2군 포함)
 const vsName = (n, at) => n.replace(/ \(.*\)$/, '').replace(/^BNK FEARX/, at && at < Date.UTC(2025, 0, 1) ? 'BNK FearX' : 'BNK FEARX');
 console.assert(vsName('BNK FEARX Academy', Date.UTC(2024, 10, 10)) === 'BNK FearX Academy' && vsName('BNK FEARX', Date.UTC(2025, 3, 1)) === 'BNK FEARX', '팀 이름 자체검사 실패');
+// Leaguepedia에 영상이 없는 경기를 직접 찾아 넣은 것(LPL 중계 채널 @lplchinese 세트별 영상, 킬 시각은 lolesports livestats로 확인) — 날짜|선수|챔피언
+const MANUAL = {
+  "2025-05-19|Peyz|Kai'Sa": { v: 'XnFKQuW8RgA', s: 1992, e: 2036 },
+  "2025-08-11|Peyz|Kai'Sa": { v: 'O6SHXEvnXs8', s: 2066, e: 2110 },
+};
 const START_LATE = 20; // fetchHighlights.mjs와 같은 보정
-const players = {}; const kind = { 시각: 0, 계산: 0, 처음부터: 0, 외부: 0, 없음: 0 };
+const players = {}; const kind = { 직접: 0, 시각: 0, 계산: 0, 처음부터: 0, 외부: 0, 없음: 0 };
 for (const r of mine) {
   const g = gameOf[keyOf(r)]; const v = videoId(r.Vod); const hit = g && cache[`${g.rid}|${r.Link}`];
   const at = Date.parse(g?.at ? `${g.at.replace(' ', 'T')}Z` : r.DateSort) || null;
   let clip;
-  if (timed(r)) { const s = startOf(r.Vod); clip = { v, s: Math.max(0, s - 5), e: s + 75 }; /* 첫 킬이 몇 초 먼저인 경우가 있어 5초 앞부터 */ kind.시각++; }
+  const manual = MANUAL[`${r.DateSort.slice(0, 10)}|${r.Link}|${r.Champion}`];
+  if (manual) { clip = manual; kind.직접++; }
+  else if (timed(r)) { const s = startOf(r.Vod); clip = { v, s: Math.max(0, s - 5), e: s + 75 }; /* 첫 킬이 몇 초 먼저인 경우가 있어 5초 앞부터 */ kind.시각++; }
   else if (hit) { const t = startOf(g.gs) - START_LATE; clip = { v: videoId(g.gs), s: Math.max(0, t + hit[0] - 12), e: t + hit[1] + 14 }; kind.계산++; }
   else if (v) { clip = { v }; kind.처음부터++; }
   else if (/^https?:/.test(r.Vod)) { clip = { u: r.Vod }; kind.외부++; }
