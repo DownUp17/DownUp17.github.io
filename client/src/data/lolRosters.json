@@ -557,6 +557,24 @@
           "starter": true
         },
         {
+          "id": "114697949393287385",
+          "name": "Nevid",
+          "firstName": "Minwoo",
+          "lastName": "Park",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/1769089783078_image6-2026-01-22T144919.671.png",
+          "starter": false
+        },
+        {
+          "id": "113543956179181753",
+          "name": "Jaehyuk",
+          "firstName": "Jaehyuk",
+          "lastName": "Kwon",
+          "role": "top",
+          "image": "https://static.lolesports.com/players/1769089631457_image6-2026-01-22T144643.456.png",
+          "starter": false
+        },
+        {
           "id": "101671284628761661",
           "name": "Kanavi",
           "firstName": "Jinhhyeok ",
@@ -564,6 +582,15 @@
           "role": "jungle",
           "image": "https://static.lolesports.com/players/1769089425886_LCK_HLE_Kanavi_F.PNG",
           "starter": true
+        },
+        {
+          "id": "116907472040667554",
+          "name": "Solid",
+          "firstName": "Hyunseo",
+          "lastName": "Nam",
+          "role": "jungle",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": false
         },
         {
           "id": "100725844988653773",
@@ -604,7 +631,7 @@
         },
         "image": "https://static.lolesports.com/teams/1673260049703_DPlusKIALOGO11.png",
         "alternativeImage": "https://static.lolesports.com/teams/1673260049704_DPlusKIALOGO2.png",
-        "backgroundImage": "https://static.lolesports.com/teams/DamwonGamingDWG.png"
+        "backgroundImage": ""
       }
     },
     "BFX": {
@@ -654,6 +681,15 @@
           "role": "mid",
           "image": "https://static.lolesports.com/players/1769091444387_LCK_BFX_VicLa_F.PNG",
           "starter": true
+        },
+        {
+          "id": "117869463159058060",
+          "name": "KalB",
+          "firstName": "Heewon",
+          "lastName": "Yang",
+          "role": "mid",
+          "image": "https://static.lolesports.com/players/default-headshot.png",
+          "starter": false
         },
         {
           "id": "109625890321208220",
