@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T05:42:44.157Z",
+  "generatedAt": "2026-12-28T16:22:21.116Z",
   "source": "Leaguepedia (lol.fandom.com) Players·Tenures·RosterChanges",
   "gprBase": "lolesports.com/gpr/{연도}/worlds (시즌별 월즈 종료 스냅샷)",
   "refDate": "2026-11-08",
@@ -758,6 +758,79 @@
       "eloGames": 0
     },
     {
+      "short": "LYON",
+      "name": "LYON",
+      "league": "LCS",
+      "tpr": 1336,
+      "complete": true,
+      "roles": 5,
+      "coverage": "6/6",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Castle",
+          "prevTeam": "LYON",
+          "prevYear": 2026,
+          "prevGpr": 1414,
+          "games": 3,
+          "teamGames": 136,
+          "weight": 0.022
+        },
+        {
+          "role": "Top",
+          "name": "Naak Nako",
+          "prevTeam": "VIT",
+          "prevYear": 2026,
+          "prevGpr": 1250,
+          "games": 96,
+          "teamGames": 96,
+          "weight": 1
+        },
+        {
+          "role": "Jungle",
+          "name": "Inspired",
+          "prevTeam": "LYON",
+          "prevYear": 2026,
+          "prevGpr": 1414,
+          "games": 127,
+          "teamGames": 136,
+          "weight": 0.934
+        },
+        {
+          "role": "Mid",
+          "name": "Saint",
+          "prevTeam": "LYON",
+          "prevYear": 2026,
+          "prevGpr": 1414,
+          "games": 136,
+          "teamGames": 136,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "Berserker",
+          "prevTeam": "LYON",
+          "prevYear": 2026,
+          "prevGpr": 1414,
+          "games": 136,
+          "teamGames": 136,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Impact",
+          "prevTeam": "SEN",
+          "prevYear": 2026,
+          "prevGpr": 1191,
+          "games": 90,
+          "teamGames": 90,
+          "weight": 1
+        }
+      ],
+      "base": 1336,
+      "eloGames": 0
+    },
+    {
       "short": "TSW",
       "name": "Team Secret Whales",
       "league": "LCP",
@@ -805,7 +878,7 @@
       "name": "Top Esports",
       "league": "LPL",
       "tpr": 1331,
-      "complete": false,
+      "complete": true,
       "roles": 5,
       "coverage": "5/6",
       "players": [
@@ -1305,6 +1378,69 @@
       "eloGames": 0
     },
     {
+      "short": "DCG",
+      "name": "Relove Deep Cross Gaming",
+      "league": "LCP",
+      "tpr": 1294,
+      "complete": true,
+      "roles": 5,
+      "coverage": "2/5",
+      "players": [
+        {
+          "role": "Top",
+          "name": "Driver",
+          "prevTeam": "CFO",
+          "prevYear": 2025,
+          "prevGpr": 1492,
+          "games": 65,
+          "teamGames": 120,
+          "weight": 0.271
+        },
+        {
+          "role": "Jungle",
+          "name": "Pop9",
+          "prevTeam": null,
+          "prevYear": null,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Mid",
+          "name": "Pretender",
+          "prevTeam": "Frank Esports",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Bot",
+          "name": "ChiCh1",
+          "prevTeam": "LIT Team",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
+          "role": "Support",
+          "name": "Feng",
+          "prevTeam": "DCG",
+          "prevYear": 2026,
+          "prevGpr": 1240,
+          "games": 107,
+          "teamGames": 107,
+          "weight": 1
+        }
+      ],
+      "base": 1294,
+      "eloGames": 0
+    },
+    {
       "short": "TLAW",
       "name": "Team Liquid Alienware",
       "league": "LCS",
@@ -1682,6 +1818,16 @@
           "weight": 0.84
         },
         {
+          "role": "Top",
+          "name": "Umi",
+          "prevTeam": "MVK Esports Academy",
+          "prevYear": 2026,
+          "prevGpr": null,
+          "games": 0,
+          "teamGames": 0,
+          "weight": 1
+        },
+        {
           "role": "Jungle",
           "name": "SanSan",
           "prevTeam": "MVK",
@@ -1690,16 +1836,6 @@
           "games": 2,
           "teamGames": 94,
           "weight": 0.021
-        },
-        {
-          "role": "Jungle",
-          "name": "Umi",
-          "prevTeam": "MVK Esports Academy",
-          "prevYear": 2026,
-          "prevGpr": null,
-          "games": 0,
-          "teamGames": 0,
-          "weight": 1
         },
         {
           "role": "Mid",
@@ -1826,39 +1962,6 @@
         }
       ],
       "base": 1245,
-      "eloGames": 0
-    },
-    {
-      "short": "DCG",
-      "name": "Relove Deep Cross Gaming",
-      "league": "LCP",
-      "tpr": 1240,
-      "complete": false,
-      "roles": 2,
-      "coverage": "1/2",
-      "players": [
-        {
-          "role": "Jungle",
-          "name": "Pop9",
-          "prevTeam": null,
-          "prevYear": null,
-          "prevGpr": null,
-          "games": 0,
-          "teamGames": 0,
-          "weight": 1
-        },
-        {
-          "role": "Support",
-          "name": "Feng",
-          "prevTeam": "DCG",
-          "prevYear": 2026,
-          "prevGpr": 1240,
-          "games": 107,
-          "teamGames": 107,
-          "weight": 1
-        }
-      ],
-      "base": 1240,
       "eloGames": 0
     },
     {
@@ -3130,11 +3233,6 @@
       "filled": 0
     },
     {
-      "short": "LYON",
-      "league": "LCS",
-      "filled": 0
-    },
-    {
       "short": "FNC",
       "league": "LEC",
       "filled": 2
@@ -3168,5 +3266,386 @@
       "filled": 0
     }
   ],
-  "eloUpdatedAt": "2026-12-26T05:42:47.237Z"
+  "left": {
+    "BLG": [
+      "viper",
+      "wenbo"
+    ],
+    "GEN": [
+      "canyon",
+      "kiin",
+      "lyn",
+      "duro"
+    ],
+    "T1": [
+      "doran",
+      "kkoma",
+      "mata",
+      "tom"
+    ],
+    "G2": [
+      "labrov",
+      "skewmond",
+      "brokenblade"
+    ],
+    "HLE": [
+      "homme",
+      "sin",
+      "kanavi",
+      "zeus",
+      "delight"
+    ],
+    "TES": [
+      "creme",
+      "poppy",
+      "tian",
+      "zhuo",
+      "369",
+      "jackeylove"
+    ],
+    "KT": [
+      "effort",
+      "jiwoo",
+      "sonstar",
+      "cuzz"
+    ],
+    "JDG": [
+      "gala",
+      "hongq",
+      "junjia",
+      "xiaobai",
+      "xiaofang"
+    ],
+    "AL": [
+      "bigwei",
+      "tarzan"
+    ],
+    "KC": [
+      "yike",
+      "reapered"
+    ],
+    "WBG": [
+      "ale",
+      "h4cker",
+      "keb",
+      "zhiqiuyi",
+      "elk",
+      "jwei",
+      "moham",
+      "xiaohao",
+      "zika",
+      "clearlove",
+      "shine",
+      "tselin",
+      "abu",
+      "cy",
+      "huangxin",
+      "li",
+      "medusa",
+      "yuni"
+    ],
+    "DK": [
+      "siwoo",
+      "career",
+      "lucid"
+    ],
+    "CFO": [
+      "doggo",
+      "pout",
+      "rest",
+      "shad0w",
+      "wulala"
+    ],
+    "FLY": [
+      "quad",
+      "gakgos",
+      "massu",
+      "apollo",
+      "gryffinn"
+    ],
+    "MKOI": [
+      "myrwn",
+      "alphari",
+      "supa",
+      "aagie"
+    ],
+    "TSW": [
+      "bie",
+      "warhorse"
+    ],
+    "IG": [
+      "assum",
+      "fury",
+      "helper",
+      "jiaqi"
+    ],
+    "C9": [
+      "thanatos",
+      "tactical",
+      "vulcan",
+      "arrow"
+    ],
+    "DCG": [
+      "flauren",
+      "hongsuo",
+      "lxz",
+      "refra1n",
+      "shiauc",
+      "xiaoxiang"
+    ],
+    "GAM": [
+      "gloryy",
+      "naul"
+    ],
+    "WE": [
+      "about",
+      "cube",
+      "erha",
+      "karis",
+      "tyrion"
+    ],
+    "BFX": [
+      "clear",
+      "daystar",
+      "kellin",
+      "raptor",
+      "taeyoon"
+    ],
+    "TLAW": [
+      "corejj",
+      "yeon"
+    ],
+    "LNG": [
+      "5t5",
+      "missing",
+      "nia",
+      "sheer",
+      "weiwei",
+      "ycx"
+    ],
+    "LYON": [
+      "dhokla",
+      "isles",
+      "reignover",
+      "rigby"
+    ],
+    "VIT": [
+      "arvindir",
+      "garih",
+      "hansen",
+      "mac",
+      "pad",
+      "lyncas",
+      "carzzy",
+      "fleshy",
+      "fiesta",
+      "naak nako",
+      "troubleinc",
+      "milan"
+    ],
+    "FNC": [
+      "razork",
+      "lospa",
+      "upset",
+      "gaax",
+      "odoamne",
+      "grabbz"
+    ],
+    "KRX": [
+      "aiming",
+      "andil",
+      "frog",
+      "joker",
+      "ucal",
+      "vincenzo",
+      "willer"
+    ],
+    "GX": [
+      "jackies",
+      "isma",
+      "jun",
+      "lot",
+      "noah",
+      "flakked",
+      "oscarinin"
+    ],
+    "FUR": [
+      "maestro",
+      "guigo",
+      "jojo"
+    ],
+    "BRO": [
+      "duke",
+      "pungyeon",
+      "crazycat"
+    ],
+    "NS": [
+      "crazy",
+      "diable",
+      "lehends",
+      "scout",
+      "sponge"
+    ],
+    "EDG": [
+      "leave",
+      "jiejie",
+      "zdz",
+      "liet",
+      "mni"
+    ],
+    "LGD": [
+      "shaoye",
+      "heng"
+    ],
+    "TT": [
+      "benny",
+      "feather",
+      "heru",
+      "junhao",
+      "keshi"
+    ],
+    "RED": [
+      "morttheus",
+      "fuuu",
+      "stepz"
+    ],
+    "NAVI": [
+      "maynter",
+      "samd",
+      "lopon",
+      "gotoone"
+    ],
+    "SEN": [
+      "impact",
+      "dayos"
+    ],
+    "SHFT": [
+      "boukada",
+      "paduck",
+      "rooster",
+      "sheo",
+      "striker",
+      "nuc",
+      "trymbi",
+      "arces",
+      "cabochard",
+      "jujutw0",
+      "menq",
+      "mew"
+    ],
+    "LOUD": [
+      "sephis",
+      "paclo",
+      "rabelo"
+    ],
+    "SR": [
+      "bvoy",
+      "contractz",
+      "damonte",
+      "fudge",
+      "reven",
+      "zeyzal",
+      "zinie",
+      "muramina"
+    ],
+    "OMG": [
+      "alley",
+      "banye",
+      "dorian",
+      "linfeng",
+      "viod",
+      "starry",
+      "re0",
+      "yondaime"
+    ],
+    "DSG": [
+      "callme",
+      "ido",
+      "kryra",
+      "lyonz",
+      "sajed",
+      "hawk"
+    ],
+    "LOS": [
+      "ackerman",
+      "zest",
+      "feisty"
+    ],
+    "GZ": [
+      "1jiang",
+      "betty",
+      "uniboy",
+      "husha",
+      "kaiwing",
+      "ratis",
+      "skywalk"
+    ],
+    "PAIN": [
+      "keine",
+      "hena",
+      "von",
+      "cariok",
+      "ceos"
+    ],
+    "UP": [
+      "hery",
+      "sasi",
+      "climber",
+      "xiaoxia",
+      "yuzhang"
+    ],
+    "SK": [
+      "duffman",
+      "jopa",
+      "lider",
+      "mikyx",
+      "skeanz",
+      "wunder"
+    ],
+    "TH": [
+      "mithy",
+      "daglas"
+    ],
+    "DFM": [
+      "momo",
+      "citrus",
+      "fisher",
+      "gismo",
+      "kakkun",
+      "paz",
+      "tana",
+      "woody"
+    ],
+    "DIG": [
+      "denathor",
+      "emi",
+      "fbi",
+      "jonathon",
+      "swiffer"
+    ],
+    "DNS": [
+      "clozer",
+      "life",
+      "millimas",
+      "peter",
+      "pyosik",
+      "sharvel"
+    ],
+    "FX": [
+      "prodelta",
+      "hauz",
+      "momochi"
+    ],
+    "LEV": [
+      "booki",
+      "devost",
+      "enga",
+      "kouke",
+      "lautaloval",
+      "shiku",
+      "strensh",
+      "kraan"
+    ]
+  },
+  "eloUpdatedAt": "2026-12-28T16:22:24.494Z"
 }

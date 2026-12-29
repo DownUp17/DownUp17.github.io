@@ -212,6 +212,22 @@ async function fetchStarters(matchId, teamCode, rosterNames) {
   return best && best.size >= 4 ? best : null;
 }
 
+// 선수 사진 보관 — lolesports 로스터에서 빠진 선수(이적·은퇴 등)는 사진·이름을 lolExtraPlayers.json에 남기고,
+//   로스터에 있어도 사진이 비면 예전 사진으로 채운다. 사진 파일이 아닌 lolesports 이미지 주소를 보관.
+const hasImage = (p) => !!p?.image && !/default-headshot/.test(p.image);
+const keepImages = (prev, next, extra) => {
+  const players = (r) => Object.values(r || {}).flatMap((t) => t.players || []);
+  const old = Object.fromEntries(players(prev).filter(hasImage).map((p) => [p.id, p]));
+  const now = new Set(players(next).map((p) => p.id));
+  for (const [id, { name, firstName, lastName, role, image }] of Object.entries(old)) if (!now.has(id)) extra[id] = { name, firstName, lastName, role, ...extra[id], image };
+  for (const p of players(next)) if (!hasImage(p)) { const k = old[p.id] || extra[p.id]; if (hasImage(k)) p.image = k.image; }
+};
+{
+  const next = { A: { players: [{ id: '2', name: 'b', image: '' }] } }; const extra = {};
+  keepImages({ A: { players: [{ id: '1', name: 'a', image: 'x1' }, { id: '2', name: 'b', image: 'x2' }] } }, next, extra);
+  console.assert(extra['1']?.image === 'x1' && !extra['2'] && next.A.players[0].image === 'x2', '사진 보관 자체검사 실패');
+}
+
 async function main() {
   console.log('Building recent match map...');
   const recentMatch = await buildRecentMatchMap();
@@ -316,6 +332,10 @@ async function main() {
   } catch (e) { console.log(`리그 정보 실패(무시): ${e.message}`); }
 
   const outPath = resolve(__dirname, '../client/src/data/lolRosters.json');
+  const extraPath = resolve(__dirname, '../client/src/data/lolExtraPlayers.json');
+  const extra = JSON.parse(readFileSync(extraPath, 'utf8'));
+  keepImages(JSON.parse(readFileSync(outPath, 'utf8')).rosters, rosters, extra.players);
+  writeFileSync(extraPath, JSON.stringify(extra, null, 2) + '\n');
   writeFileSync(outPath, JSON.stringify(out, null, 2));
   console.log(`\nSaved to ${outPath}`);
 }

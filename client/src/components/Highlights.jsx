@@ -1,31 +1,41 @@
 // 선수 페이지 하이라이트 — 펜타킬 장면 카드, 누르면 유튜브 영상을 그 위치부터 재생.
 //   데이터: data/lolPentakills.json (scripts/fetchPentakills.mjs, 2011년~). 용량이 커서 필요할 때만 불러옴.
 //   v+s: 그 장면부터 재생 · v만: 시각을 몰라 영상 처음부터 · u: 유튜브 밖 영상 링크 · 없음: 기록만
+//   sk: 선수가 그 경기에서 쓴 스킨 번호 — 확인된 경기만, 없으면 기본 일러스트
 //   멀티킬·솔로킬까지 다시 넣으려면 lolHighlights.json(scripts/fetchHighlights.mjs) 사용
 // shortcut: 유튜브는 영상 중간 장면의 썸네일을 제공하지 않아 챔피언 일러스트를 썸네일로 씀
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ExternalLink, Play } from 'lucide-react';
+import { ArrowRight, ExternalLink, Play } from 'lucide-react';
 
 const KIND = { 5: '펜타킬', 4: '쿼드라킬', 3: '트리플킬', 2: '더블킬', 1: '솔로킬' };
 const COLOR = { 5: '#E8C77E', 4: '#C084FC', 3: '#60A5FA' };
 const dateOf = (at) => new Date(at).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium' });
 const metaOf = (h) => [h.tour, h.at && dateOf(h.at)].filter(Boolean).join(' · ');
 const titleOf = (h) => `${KIND[h.k]}${h.x ? ` vs ${h.x}` : ''}`;
+const FEW = 6; // 처음에 보여줄 개수 — 2·3·6열 어디서든 줄이 꽉 참
 let dataP;
 
 export default function Highlights({ playerId }) {
   const [data, setData] = useState(null);
   const [open, setOpen] = useState(null);
+  const [all, setAll] = useState(false);
   useEffect(() => { (dataP ??= import('../data/lolPentakills.json')).then((m) => setData(m.default)).catch(() => {}); }, []);
-  useEffect(() => { setOpen(null); }, [playerId]);
+  useEffect(() => { setOpen(null); setAll(false); }, [playerId]);
   const list = data?.players?.[playerId]; // 최신순으로 저장돼 있음
   if (!list?.length) return null;
   return (
     <section className="mt-10">
-      <h2 className="text-xs font-black text-white/50 mb-3">하이라이트</h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2 sm:gap-3">
-        {list.map((h, i) => {
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="!my-0 text-xs font-black text-white/50">하이라이트</h2>
+        {list.length > FEW && (
+          <button type="button" onClick={() => setAll(!all)} aria-expanded={all} className="inline-flex items-center gap-1 text-xs font-bold text-white/60 hover:text-white transition-colors">
+            {all ? '접기' : <>모두보기 <ArrowRight size={13} /></>}
+          </button>
+        )}
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-3">
+        {(all ? list : list.slice(0, FEW)).map((h, i) => {
           const live = h.v || h.u;
           const Tag = h.v ? 'button' : h.u ? 'a' : 'div';
           const label = `${titleOf(h)} ${h.c} · ${h.vs}전`;
@@ -34,7 +44,7 @@ export default function Highlights({ playerId }) {
             <Tag key={i} {...act}
               className={`group block text-left rounded-xl overflow-hidden border border-white/[0.08] bg-[#232733]/80 ${live ? 'transition-all hover:-translate-y-0.5 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-[#C8963E]' : ''}`}>
               <div className="relative aspect-video bg-white/5">
-                <img src={`https://cdn.communitydragon.org/latest/champion/${h.c}/splash-art/centered`} alt="" loading="lazy"
+                <img src={`https://cdn.communitydragon.org/latest/champion/${h.c}/splash-art/centered${h.sk ? `/skin/${h.sk}` : ''}`} alt="" loading="lazy"
                   className={`w-full h-full object-cover object-[50%_25%] ${live ? '' : 'opacity-45'}`} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                 {live && (
                   <span className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/5 transition-colors">

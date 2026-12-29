@@ -34,7 +34,8 @@ const STOVE_UNTIL = '2027-01-14';
 const ALL_PLAYERS = [...Object.values(rosters.rosters).flatMap((r) => r.players || []), ...Object.entries(extraPlayers.players).map(([id, p]) => ({ ...p, id }))];
 const TPR_ROLE = { Top: 'top', Jungle: 'jungle', Mid: 'mid', Bot: 'bottom', Support: 'support' };
 // 다른 팀과 2027 '계약'이 확정된 선수(로스터에 남아 있어도 이 팀 2군으로 치지 않음)
-const signedElsewhere = (name, short) => stove.teams.some((t) => t.short !== short && Object.values(t.players).flat().some((x) => x?.basis === '계약' && x.name.trim().toLowerCase() === name.trim().toLowerCase()));
+const signedElsewhere = (name, short) => (tpr.teams || []).some((t) => t.short !== short && t.players.some((x) => !x.predicted && x.name.trim().toLowerCase() === name.trim().toLowerCase()))
+  || stove.teams.some((t) => t.short !== short && Object.values(t.players).flat().some((x) => x?.basis === '계약' && x.name.trim().toLowerCase() === name.trim().toLowerCase()));
 export const contracted2027 = (short) => {
   if (new Date().toISOString().slice(0, 10) >= STOVE_UNTIL) return null;
   // TPR 대상 팀이 아니면(계약 확정 선수 0명 등) 빈 로스터
@@ -77,7 +78,7 @@ const TeamPage = () => {
   const c27 = contracted2027(teamShort);
   // 로스터는 1·2군 공용 → 2군(2군 팀 소속·KeSPA CUP만 출전·2027 미계약)도 모두 표시, 포지션마다 1군 먼저.
   const all = roster?.players || [];
-  const pool = c27 ? [...c27, ...all.filter((x) => !c27.some((c) => c.name.toLowerCase() === x.name.trim().toLowerCase()) && !signedElsewhere(x.name, teamShort)).map((x) => ({ ...x, academy: true }))]
+  const pool = c27 ? [...c27, ...all.filter((x) => !c27.some((c) => c.name.toLowerCase() === x.name.trim().toLowerCase()) && !signedElsewhere(x.name, teamShort) && !tpr.left?.[teamShort]?.includes(x.name.trim().toLowerCase())).map((x) => ({ ...x, academy: true }))]
     : all.map((x) => (kespaOnly(x.id) ? { ...x, academy: true } : x));
   // 현재 로스터만 — 2군 표시 선수 중 경력(Leaguepedia) 마지막 팀이 다른 팀이면 이미 떠난 선수로 보고 제외
   const base = (roster?.team?.name || team.name || '').toLowerCase();

@@ -1,7 +1,7 @@
 // scripts/fetchPentakills.mjs — 2011년부터 모든 대회의 펜타킬(Leaguepedia Pentakills) → 선수 페이지 하이라이트.
 //   Vod의 t=는 펜타킬 20~40초 전을 가리킴(2021·2023~2025 경기 타임라인과 비교해 확인, 2026-12-29).
 //   Vod에 시각이 없으면 경기 시작 위치(VodGameStart) + 타임라인(V5·V4 data)의 킬 시각으로 계산. 계산 결과는 scripts/data/pentakillCache.json에 캐시.
-//   출력: client/src/data/lolPentakills.json { players: { 선수 페이지 ID: [{ v, s, e } | { v }(시각 모름) | { u }(유튜브 밖) | {}(영상 없음), k:5, c, vs, tour, at }] } }
+//   출력: client/src/data/lolPentakills.json { players: { 선수 페이지 ID: [{ v, s, e } | { v }(시각 모름) | { u }(유튜브 밖) | {}(영상 없음), k:5, c, sk?(스킨 번호), vs, tour, at }] } }
 // shortcut: 선수 페이지가 있는 선수만 저장 — 페이지가 늘면 다시 실행
 import fs from 'fs';
 import path from 'path';
@@ -120,6 +120,9 @@ fs.writeFileSync(CACHE, JSON.stringify(cache));
 const champId = (c) => c.replace(/^Wukong$/, 'MonkeyKing').replace(/ &.*$/, '').replace(/^Renata Glasc$/, 'Renata').replace(/[^A-Za-z]/g, '');
 const tourOf = (o) => o.replace(/^(\d{4}) Season World Championship/, 'Worlds').replace(/^\d{4} Mid-Season Invitational/, 'MSI').replace(/^\d{4} First Stand/, 'First Stand')
   .replace(/\/\d{4} Season\//, ' ').replace(/ Season$/, '').replace(/ Season(?= Playoffs)/, '').replace(/\//g, ' ');
+// Leaguepedia는 대소문자만 바뀐 옛 이름을 현재 이름으로 적음 — 2024년까지는 BNK FearX, 2025년부터 BNK FEARX (2군 포함)
+const vsName = (n, at) => n.replace(/ \(.*\)$/, '').replace(/^BNK FEARX/, at && at < Date.UTC(2025, 0, 1) ? 'BNK FearX' : 'BNK FEARX');
+console.assert(vsName('BNK FEARX Academy', Date.UTC(2024, 10, 10)) === 'BNK FearX Academy' && vsName('BNK FEARX', Date.UTC(2025, 3, 1)) === 'BNK FEARX', '팀 이름 자체검사 실패');
 const START_LATE = 20; // fetchHighlights.mjs와 같은 보정
 const players = {}; const kind = { 시각: 0, 계산: 0, 처음부터: 0, 외부: 0, 없음: 0 };
 for (const r of mine) {
@@ -131,8 +134,20 @@ for (const r of mine) {
   else if (v) { clip = { v }; kind.처음부터++; }
   else if (/^https?:/.test(r.Vod)) { clip = { u: r.Vod }; kind.외부++; }
   else { clip = {}; kind.없음++; }
-  for (const id of pagesOfLink[r.Link]) (players[id] ??= []).push({ ...clip, k: 5, c: champId(r.Champion), vs: r.TeamVs.replace(/ \(.*\)$/, ''), tour: tourOf(r.OverviewPage), at });
+  for (const id of pagesOfLink[r.Link]) (players[id] ??= []).push({ ...clip, k: 5, c: champId(r.Champion), vs: vsName(r.TeamVs, at), tour: tourOf(r.OverviewPage), at });
 }
+// 비공개(403)·삭제(404)된 유튜브 영상은 눌러도 재생되지 않으므로 '영상 없음'으로
+const all = Object.values(players).flat(); const dead = new Set(); const queue = [...new Set(all.map((h) => h.v).filter(Boolean))];
+await Promise.all([...Array(6)].map(async () => {
+  for (let v; (v = queue.pop());) {
+    const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(`https://www.youtube.com/watch?v=${v}`)).catch(() => null);
+    if (r?.status === 403 || r?.status === 404) dead.add(v);
+  }
+}));
+for (const h of all) if (dead.has(h.v)) { delete h.v; delete h.s; delete h.e; }
+// 선수가 실제로 쓴 스킨 번호 — LCK 2025년~ 중계의 경기 직전 AR 배너를 보고 직접 확인한 것만 (키: 영상|챔피언, 0 = 기본 스킨). 2024년까지의 배너와 다른 대회 화면은 늘 기본 일러스트라 알 수 없음
+const skins = read('scripts/data/pentakillSkins.json');
+for (const h of all) if (skins[`${h.v}|${h.c}`]) h.sk = skins[`${h.v}|${h.c}`];
 for (const l of Object.values(players)) l.sort((a, b) => (b.at || 0) - (a.at || 0));
 fs.writeFileSync(OUT, JSON.stringify({ updatedAt: new Date().toISOString().slice(0, 10), players }));
-console.log(`저장: 선수 ${Object.keys(players).length}명 · ${JSON.stringify(kind)}`);
+console.log(`저장: 선수 ${Object.keys(players).length}명 · ${JSON.stringify(kind)} · 재생 불가 영상 ${dead.size}`);

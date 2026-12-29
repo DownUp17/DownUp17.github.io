@@ -153,7 +153,7 @@ const careerName = (c) => ERA_CAREER_NAME[c.team]?.(c.nameTo ?? c.to) || c.team;
 const fmtYears = (c) => (c.from === c.to ? String(c.from) : `${c.from}-${c.to}`);
 const pct = (x) => (x == null ? '-' : `${Math.round(x * 100)}%`);
 
-// 2027 계약 확정(basis '계약') 선수 → 팀 약칭 (스토브리그 데이터, LCK만)
+// 2027 계약 확정(basis '계약') 선수 → 팀 약칭 (스토브리그 데이터)
 const CONTRACT_2027 = {};
 // esports ID 없는 계약 선수용 임시 페이지(/player/n-이름) — ID가 생기면 로스터 쪽 링크가 자동으로 실제 ID로 바뀜
 const CONTRACT_INFO = {};
@@ -161,10 +161,12 @@ for (const tm of stove2027.teams || []) for (const [role, v] of Object.entries(t
   CONTRACT_2027[pl.name.toLowerCase()] = tm.short;
   CONTRACT_INFO[pl.name.toLowerCase()] = { name: pl.name, role, note: '' };
 }
-// TPR(전 리그 2027 확정 로스터) 선수도 — 팀은 임시 페이지에서만 사용
-for (const tm of tpr.teams || []) for (const pl of tm.players || []) CONTRACT_INFO[pl.name.toLowerCase()] ??= { name: pl.name, role: { Bot: 'bottom', Support: 'support' }[pl.role] || pl.role.toLowerCase(), note: '', short: tm.short };
-// 참가 예정 팀(TE 등)은 전원 새로 영입한 선수 → 기존 선수 페이지에도 2027 소속으로 표시
-for (const tm of Object.values(PLANNED_TEAMS)) for (const pl of tm.players || []) CONTRACT_2027[pl.name.toLowerCase()] ??= tm.short;
+// 전 리그 2027 계약 확정 선수(TPR, Leaguepedia 기준) — LCK는 위 스토브리그 데이터 우선. 예측 선수는 제외
+for (const tm of tpr.teams || []) for (const pl of tm.players || []) {
+  const n = pl.name.toLowerCase();
+  CONTRACT_INFO[n] ??= { name: pl.name, role: { Bot: 'bottom', Support: 'support' }[pl.role] || pl.role.toLowerCase(), note: '', short: tm.short };
+  if (!pl.predicted) CONTRACT_2027[n] ??= tm.short;
+}
 // LoL Hall of Legends 헌액 선수(2024 Faker · 2025 Uzi · 2026 Caps)
 const HALL_OF_LEGENDS = new Set(['faker', 'uzi', 'caps']);
 // 선수 ID → { player, teamShort }
@@ -183,6 +185,9 @@ const Stat = ({ label, value, sub }) => (
     {sub && <div className="tabular-nums text-[11px] text-white/50 mt-0.5 lg:mt-1">{sub}</div>}
   </div>
 );
+
+// ID가 없던 선수(복귀·신규 계약)의 경력은 이름으로 저장돼 있음 → 나중에 lolesports ID가 생겨도(예: Deft) 이어지게 이름으로도 찾음
+const careerOf = (id, name) => playerCareers.players?.[id] || playerCareers.players?.[String(name || '').trim().toLowerCase()] || [];
 
 const PlayerPage = () => {
   const { playerId: rawId } = useParams();
@@ -217,7 +222,7 @@ const PlayerPage = () => {
   const teamLogo = team?.logo || found?.roster?.team?.image;
   const realName = [p.lastName, p.firstName].filter(Boolean).join(' ');
   // Worlds 우승 선수 → 우승 당시 팀의 배경(팀 페이지와 같은 이미지)
-  const career = mergeCareer((playerCareers.players?.[playerId] || []).filter((c) => !NON_LEAGUE_KR(c.team)));
+  const career = mergeCareer((careerOf(playerId, p.name)).filter((c) => !NON_LEAGUE_KR(c.team)));
   // 2027 소속 확정: 같은 팀이면 현재 팀 기간을 2027까지, 다른 팀이면 별도 표시
   const t27 = CONTRACT_2027[String(p.name || '').trim().toLowerCase()] || extra?.short; // 로스터 이름 끝 공백("Cloud ") 있음
   // 잔류 = 2027 팀이 지금 로스터 팀이고 경력 마지막 팀도 같은 구단일 때만. lolesports 로스터가 이미 새 팀으로 바뀐 이적생(예: BFX→KT)은 이적으로 처리
@@ -227,11 +232,11 @@ const PlayerPage = () => {
   // 다른 팀과 2027 계약이 확정됐으면 그 팀(2027)을 이적 목록 맨 위에 둔다
   const next27 = t27 && !stay27 && (found || extra || s) ? { team: (gprTeamMap[t27] || PLANNED_TEAMS[t27])?.name || t27, from: 2027, to: 2027 } : null;
   // 1군 로스터(lolesports)에 있어도 1군 출전이 KeSPA CUP뿐이면(예: Haetae — KeSPA CUP만 T1, 나머지 T1A) 1군 선수로 치지 않고 경력상 마지막 팀을 소속으로 표시, 후보 표시 없음
-  const rawCareer0 = playerCareers.players?.[playerId] || [];
+  const rawCareer0 = careerOf(playerId, p.name);
   const acadNow = !!(found && !next27 && kespaOnly(playerId));
   const acadC = acadNow && rawCareer0[rawCareer0.length - 1]; // 2군 이름 그대로(1군과 합쳐지기 전)
   // 연도별 기록: 올해는 lolesports(CtO 포함), 지난 시즌은 Leaguepedia. 동명이인은 그 해 경력 팀(같은 구단)으로 구분
-  const rawCareer = playerCareers.players?.[playerId] || [];
+  const rawCareer = careerOf(playerId, p.name);
   const pastOf = (y) => {
     const list = py?.years?.[y]?.[String(p.name || '').trim().toLowerCase()];
     if (!list) return null;
